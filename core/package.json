@@ -1,0 +1,17 @@
+{
+  "name": "skylore-core",
+  "version": "0.23.2",
+  "private": true,
+  "description": "Local team coordination for native agent sessions",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "skylore-team": "l0/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=3 test/l0/*.test.js test/l0/*/*.test.js test/l1/*.test.js test/l2/*.test.js",
+    "build:dock": "./tools/l0/build-dock.sh"
+  }
+}

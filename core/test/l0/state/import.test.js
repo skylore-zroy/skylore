@@ -1,0 +1,118 @@
+'use strict'
+const {test,assert,fs,path,temp,Store,fixture,id,board,digest,state,profiles}=require('./suite.cjs')
+
+function sourceDB(t){
+  const source=temp(t),home=temp(t)
+  const db=fixture('legacy-v1'),projectId=db.projects[0].id
+  db.connections[0].apiKey='SYNTHETIC_SECRET_MUST_NOT_TRAVEL'
+  const old=path.join(source,'team-v1.json')
+  fs.writeFileSync(old,JSON.stringify(db),{mode:0o600})
+  const run=(op,payload,commandId)=>state.globalOp({home,op,payload,commandId})
+  const inspect=()=>run('import.inspect',{source})
+  const stage=(sourceHash,commandId=id())=>run('import.stage',{source,sourceHash,projectId},commandId)
+  return {source,home,old,projectId,run,inspect,stage}
+}
+function manifest(root){
+  return fs.readdirSync(root,{recursive:true}).sort().map(f=>{
+    const name=path.join(root,f),st=fs.lstatSync(name)
+    return [f,st.mode,st.ino,st.mtimeMs,st.size,st.isFile()?digest(fs.readFileSync(name,'utf8')):null]
+  })
+}
+test('inspect v1 without a write and stage only the selected project, never issue a second execution right',t=>{
+  const a=sourceDB(t),before=manifest(a.source),report=a.inspect()
+  assert.equal(report.version,1)
+  assert.equal(report.projects.length,2)
+  assert.equal(report.executable,false)
+  assert.equal(report.warnings.includes('CONNECTIONS_EXCLUDED'),true)
+  assert.deepEqual(fs.readdirSync(a.home),[])
+  const result=a.stage(report.sourceHash,'stage1')
+  assert.deepEqual(a.stage(report.sourceHash,'stage1'),result)
+  assert.equal(result.executable,false)
+  assert.equal(result.warnings.includes('HANDOVER_REQUIRED'),true)
+  assert.throws(()=>a.run('import.stage',{source:a.source,sourceHash:report.sourceHash,projectId:report.projects[1].projectId},'stage1'),{code:'ID_REUSE'})
+  const dir=path.join(a.home,'staging',result.stageId)
+  assert.deepEqual(fs.readdirSync(dir).sort(),['.skylore','receipt.json','snapshot.json'])
+  const file=path.join(dir,'snapshot.json'),body=fs.readFileSync(file,'utf8')
+  assert.equal(fs.statSync(file).mode&0o777,0o400)
+  assert.match(body,/历史工件 E1/)
+  assert.doesNotMatch(body,/UNRELATED_112|SYNTHETIC_SECRET_MUST_NOT_TRAVEL|offline.invalid/)
+  assert.equal(JSON.parse(body).project.id,a.projectId)
+  assert.equal(digest(JSON.parse(body)),result.snapshotHash)
+  assert.throws(()=>state.projectIdentity(dir))
+  assert.throws(()=>state.openProject({root:dir,home:temp(t),projectId:a.projectId,profiles,fixture:true}))
+  assert.throws(()=>a.run('import.activate',{stageId:result.stageId},id()),{code:'UNSUPPORTED'})
+  assert.deepEqual(manifest(a.source),before)
+  // Roll back an unactivated isolated export by moving it out of staging.
+  const archive=path.join(a.home,'retired')
+  fs.renameSync(dir,archive)
+  assert.deepEqual(manifest(a.source),before)
+  assert.equal(a.inspect().sourceHash,report.sourceHash)
+  assert.equal(fs.existsSync(path.join(a.source,'team-v2.json')),false)
+  assert.equal(digest(JSON.parse(fs.readFileSync(path.join(archive,'snapshot.json'),'utf8'))),result.snapshotHash)
+})
+test('read v2, v3, v4 and complete journal frames without touching locks or preserving dispatch grants',t=>{
+  const a=sourceDB(t),store=new Store(a.source)
+  const initial=a.inspect()
+  assert.equal(initial.version,2)
+  store.change(db=>{
+    const {b}=board(db,a.projectId)
+    b.access={viewId:'old-view',workspace:'OLD_WORKSPACE'}
+    b.grants=[{grantId:'ACTIVE_GRANT'}]
+    db.legacyLeases.push({token:'DISPATCH_TOKEN'})
+  })
+  assert.equal(a.inspect().version,3)
+  assert.throws(()=>a.stage(initial.sourceHash),{code:'SOURCE_CHANGED'})
+  store.change(db=>{db.authority=store.authority()})
+  store.change(db=>{
+    const {b}=board(db,a.projectId)
+    b.memories.push({id:id(),layer:'project',revision:1,text:'JOURNAL_FRAME'})
+  })
+  const copied=temp(t)
+  fs.cpSync(a.source,copied,{recursive:true})
+  assert.throws(()=>a.run('import.inspect',{source:copied}),{code:'AUTHORITY_MISMATCH'})
+  fs.appendFileSync(store.journal,'INCOMPLETE_FRAME')
+  const before=manifest(a.source),report=a.inspect()
+  assert.equal(report.version,4)
+  assert.equal(report.revision,3)
+  assert.ok(report.warnings.includes('INCOMPLETE_TAIL_IGNORED'))
+  assert.ok(report.warnings.includes('RECONCILE_REQUIRED'))
+  const result=a.stage(report.sourceHash)
+  const copy=fs.readFileSync(path.join(a.home,'staging',result.stageId,'snapshot.json'),'utf8')
+  assert.match(copy,/JOURNAL_FRAME/)
+  assert.doesNotMatch(copy,/ACTIVE_GRANT|OLD_WORKSPACE|DISPATCH_TOKEN|INCOMPLETE_FRAME/)
+  assert.deepEqual(manifest(a.source),before)
+  fs.appendFileSync(store.journal,'\n')
+  const bad=manifest(a.source)
+  assert.throws(()=>a.inspect(),{code:'INVALID_SOURCE'})
+  assert.deepEqual(manifest(a.source),bad)
+})
+test('reject empty, changing, busy or linked sources without creating a staging directory',t=>{
+  const a=sourceDB(t)
+  assert.throws(()=>a.run('import.inspect',{source:temp(t)}),{code:'NO_SOURCE'})
+  const hash=a.inspect().sourceHash
+  fs.appendFileSync(a.old,' ')
+  assert.throws(()=>a.stage(hash),{code:'SOURCE_CHANGED'})
+  fs.writeFileSync(a.old+'.lock','editing')
+  assert.throws(()=>a.inspect(),{code:'BUSY'})
+  const b=sourceDB(t)
+  new Store(b.source)
+  fs.writeFileSync(path.join(b.source,'team-v2.json.lock'),'99')
+  assert.throws(()=>b.inspect(),{code:'BUSY'})
+  const c=sourceDB(t)
+  fs.linkSync(c.old,path.join(temp(t),'other'))
+  assert.throws(()=>c.inspect(),{code:'UNSAFE_FILE'})
+  for(const record of [a,b,c])assert.deepEqual(fs.readdirSync(record.home),[])
+})
+test('reject concealed credentials and damaged result originals before publishing an isolated export',t=>{
+  const a=sourceDB(t)
+  const db=JSON.parse(fs.readFileSync(a.old))
+  db.projects[0].rooms[0].messages[0].text='api_key = SYNTHETIC'
+  fs.writeFileSync(a.old,JSON.stringify(db))
+  const before=manifest(a.source)
+  assert.throws(()=>a.stage(a.inspect().sourceHash),{code:'SENSITIVE_DATA'})
+  assert.deepEqual(before,manifest(a.source))
+  const b=sourceDB(t),store=new Store(b.source)
+  store.change(db=>board(db,b.projectId).b.evidence.push({evidenceId:id(),body:'corrupted',sha256:digest('original')}))
+  assert.throws(()=>b.stage(b.inspect().sourceHash),{code:'EVIDENCE_CHANGED'})
+  for(const record of [a,b])assert.deepEqual(fs.readdirSync(record.home),[])
+})

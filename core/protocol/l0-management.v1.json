@@ -1,0 +1,608 @@
+{
+  "name": "skylore.local.management",
+  "protocolRev": 1,
+  "stage": "draft",
+  "description": "Swift 离线状态和事件示例草案。运行中的本机套接字协议见 l0-wire.v1.json。",
+  "frame": {
+    "prefixBytes": 4,
+    "byteOrder": "bigEndian",
+    "encoding": "utf-8",
+    "maxBodyBytes": 1048576
+  },
+  "paths": {
+    "user": "~/.skylore/",
+    "project": ".skylore/",
+    "development": "验证/联调/<run>/运行/"
+  },
+  "build": {
+    "hash": "SHA-256",
+    "inputs": [
+      "v2.runtimeHash",
+      "protocol"
+    ],
+    "exclude": [
+      "builtBinary"
+    ]
+  },
+  "operations": {
+    "hello": {
+      "input": "Empty",
+      "output": "Hello",
+      "write": false
+    },
+    "status.read": {
+      "input": "StatusQuery",
+      "output": "Status",
+      "write": false
+    },
+    "events.subscribe": {
+      "input": "Subscription",
+      "output": "Status",
+      "write": false
+    },
+    "command.read": {
+      "input": "CommandQuery",
+      "output": "Command",
+      "write": false
+    },
+    "task.command": {
+      "input": "V2Command",
+      "output": "Command",
+      "write": true
+    },
+    "sessions.list": {
+      "input": "Member",
+      "output": "Binding",
+      "write": false
+    },
+    "sessions.preview": {
+      "input": "SessionQuery",
+      "output": "Preview",
+      "write": false
+    },
+    "sessions.commit": {
+      "input": "SessionChange",
+      "output": "Session",
+      "write": true
+    },
+    "runtime.quit": {
+      "input": "Quit",
+      "output": "Stopping",
+      "write": true
+    }
+  },
+  "events": {
+    "attempt.changed": "Attempt",
+    "session.changed": "Session",
+    "project.state": "Project",
+    "runtime.stopping": "Stopping",
+    "runtime.stopped": "Stopped"
+  },
+  "enums": {
+    "RuntimeState": [
+      "starting",
+      "ready",
+      "stopping",
+      "stopped",
+      "failed"
+    ],
+    "ProjectState": [
+      "closed",
+      "starting",
+      "ready",
+      "draining",
+      "crashed",
+      "needs_reconcile",
+      "unavailable"
+    ],
+    "AttemptState": [
+      "sending",
+      "sent",
+      "delivered",
+      "started",
+      "progress",
+      "completed",
+      "failed",
+      "unknown",
+      "retry_wait"
+    ],
+    "QuitSource": [
+      "dock",
+      "commandQ",
+      "system",
+      "cli"
+    ],
+    "SessionAction": [
+      "select",
+      "create",
+      "switchBack"
+    ],
+    "ContextMode": [
+      "fresh",
+      "handoff",
+      "inherit"
+    ]
+  },
+  "records": {
+    "Empty": {},
+    "Request": {
+      "v": "uint",
+      "type": "id",
+      "requestId": "id",
+      "op": "id",
+      "instanceId?": "id",
+      "projectId?": "id",
+      "workerEpoch?": "uint",
+      "commandId?": "id",
+      "payload": "object"
+    },
+    "Receipt": {
+      "v": "uint",
+      "type": "id",
+      "requestId": "id",
+      "commandId?": "id",
+      "instanceId": "id",
+      "projectId?": "id",
+      "workerEpoch?": "uint",
+      "data": "object"
+    },
+    "Error": {
+      "v": "uint",
+      "type": "id",
+      "requestId": "id",
+      "commandId?": "id",
+      "code": "id",
+      "detailCode?": "id",
+      "currentRev?": "uint",
+      "retryable": "bool",
+      "committed": "commitment"
+    },
+    "Event": {
+      "v": "uint",
+      "type": "id",
+      "instanceId": "id",
+      "seq": "uint",
+      "kind": "id",
+      "at": "uint",
+      "projectId?": "id",
+      "workerEpoch?": "uint",
+      "projectRev?": "uint",
+      "boardCursor?": "id",
+      "data": "object"
+    },
+    "Cursor": {
+      "instanceId": "id",
+      "seq": "uint"
+    },
+    "Hello": {
+      "protocolRev": "uint",
+      "buildHash": "hash",
+      "state": "RuntimeState",
+      "cursor": "Cursor",
+      "capabilities": "[id]",
+      "quitGeneration": "uint"
+    },
+    "StatusQuery": {
+      "operationId?": "id"
+    },
+    "Subscription": {
+      "cursor?": "Cursor"
+    },
+    "Status": {
+      "state": "RuntimeState",
+      "asOf": "uint",
+      "cursor": "Cursor",
+      "stale": "bool",
+      "projects": "[Project]",
+      "stopped?": "Stopped"
+    },
+    "Project": {
+      "projectId": "id",
+      "workerEpoch": "uint",
+      "projectRev": "uint",
+      "state": "ProjectState",
+      "asOf": "uint",
+      "stale": "bool",
+      "name": "id",
+      "attempts": "[Attempt]",
+      "queued": "uint",
+      "paused": "uint",
+      "pendingDecision": "uint"
+    },
+    "Attempt": {
+      "taskId": "id",
+      "stepId": "id",
+      "attemptId": "id",
+      "messageId": "id",
+      "deliveryId": "id",
+      "memberId": "id",
+      "recipientId": "id",
+      "sessionId": "id",
+      "routeRev": "revision",
+      "state": "AttemptState",
+      "turnId?": "id",
+      "lastProgressAt": "uint",
+      "waitReason?": "id",
+      "retryAt?": "uint"
+    },
+    "CommandQuery": {
+      "commandId": "id"
+    },
+    "Command": {
+      "commandId": "id",
+      "committed": "commitment",
+      "deliveryId?": "id"
+    },
+    "V2Command": {
+      "v": "uint",
+      "type": "id",
+      "projectId": "id",
+      "viewId": "id",
+      "commandId": "id",
+      "op": "id",
+      "payload": "object"
+    },
+    "Member": {
+      "memberId": "id"
+    },
+    "Binding": {
+      "memberId": "id",
+      "currentSessionId": "id",
+      "routeRev": "revision",
+      "bindingRev": "id",
+      "sessionIds": "[id]"
+    },
+    "SessionQuery": {
+      "memberId": "id",
+      "expectedRouteRev": "revision",
+      "bindingRev": "id",
+      "choice": "Choice"
+    },
+    "Preview": {
+      "memberId": "id",
+      "currentSessionId": "id",
+      "routeRev": "revision",
+      "bindingRev": "id",
+      "previewHash": "hash",
+      "pinnedAttempts": "[Pinned]",
+      "warnings": "[id]"
+    },
+    "SessionChange": {
+      "memberId": "id",
+      "expectedRouteRev": "revision",
+      "bindingRev": "id",
+      "previewHash": "hash",
+      "choice": "Choice"
+    },
+    "Choice": {
+      "action": "SessionAction",
+      "sessionId?": "id",
+      "contextMode?": "ContextMode",
+      "providerId?": "id",
+      "model?": "id",
+      "references?": "[Reference]",
+      "sourceSessionId?": "id",
+      "throughTurnId?": "id"
+    },
+    "Reference": {
+      "entryId": "id",
+      "revision": "revision"
+    },
+    "Session": {
+      "memberId": "id",
+      "sessionId": "id",
+      "priorSessionId": "id",
+      "routeRev": "revision",
+      "bindingRev": "id",
+      "pinnedAttempts": "[Pinned]",
+      "warnings": "[id]"
+    },
+    "Pinned": {
+      "taskId": "id",
+      "stepId": "id",
+      "attemptId": "id",
+      "sessionId": "id",
+      "routeRev": "revision"
+    },
+    "Quit": {
+      "source": "QuitSource"
+    },
+    "Stopping": {
+      "operationId": "id",
+      "quitGeneration": "uint"
+    },
+    "Stopped": {
+      "operationId": "id",
+      "quitGeneration": "uint",
+      "released": "bool"
+    }
+  },
+  "examples": {
+    "commandRead": {
+      "request": {
+        "v": 1,
+        "type": "request",
+        "requestId": "read1",
+        "op": "command.read",
+        "instanceId": "main1",
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "payload": {
+          "commandId": "c1"
+        }
+      },
+      "receipt": {
+        "v": 1,
+        "type": "receipt",
+        "requestId": "read1",
+        "instanceId": "main1",
+        "data": {
+          "commandId": "c1",
+          "committed": true,
+          "deliveryId": "d1"
+        },
+        "projectId": "pA",
+        "workerEpoch": 2
+      }
+    },
+    "statusRead": {
+      "request": {
+        "v": 1,
+        "type": "request",
+        "requestId": "read2",
+        "op": "status.read",
+        "instanceId": "main1",
+        "payload": {}
+      },
+      "receipt": {
+        "v": 1,
+        "type": "receipt",
+        "requestId": "read2",
+        "instanceId": "main1",
+        "data": {
+          "state": "ready",
+          "asOf": 1000,
+          "cursor": {
+            "instanceId": "main1",
+            "seq": 1
+          },
+          "stale": false,
+          "projects": [
+            {
+              "projectId": "pA",
+              "workerEpoch": 2,
+              "projectRev": 41,
+              "state": "ready",
+              "asOf": 1000,
+              "stale": false,
+              "name": "项目 A",
+              "paused": 0,
+              "queued": 1,
+              "pendingDecision": 0,
+              "attempts": [
+                {
+                  "taskId": "t1",
+                  "stepId": "w1",
+                  "attemptId": "a1",
+                  "memberId": "mA",
+                  "recipientId": "mA",
+                  "deliveryId": "d1",
+                  "messageId": "msg1",
+                  "sessionId": "s1",
+                  "routeRev": 4,
+                  "state": "sent",
+                  "lastProgressAt": 1000
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "taskCommand": {
+      "request": {
+        "v": 1,
+        "type": "request",
+        "requestId": "write1",
+        "op": "task.command",
+        "instanceId": "main1",
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "commandId": "c1",
+        "payload": {
+          "v": 2,
+          "type": "command",
+          "projectId": "pA",
+          "viewId": "view1",
+          "commandId": "c1",
+          "op": "inbox.submit",
+          "payload": {
+            "intent": "question",
+            "memberId": "mA",
+            "bindingRev": "binding4",
+            "text": "离线示例"
+          }
+        }
+      },
+      "receipt": {
+        "v": 1,
+        "type": "receipt",
+        "requestId": "write1",
+        "instanceId": "main1",
+        "data": {
+          "commandId": "c1",
+          "committed": true,
+          "deliveryId": "d1"
+        },
+        "commandId": "c1",
+        "projectId": "pA",
+        "workerEpoch": 2
+      },
+      "error": {
+        "v": 1,
+        "type": "error",
+        "requestId": "write1",
+        "commandId": "c1",
+        "code": "RECONCILE_REQUIRED",
+        "retryable": false,
+        "committed": "unknown"
+      }
+    },
+    "events": [
+      {
+        "v": 1,
+        "type": "event",
+        "kind": "attempt.changed",
+        "instanceId": "main1",
+        "seq": 1,
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "projectRev": 41,
+        "at": 1000,
+        "data": {
+          "taskId": "t1",
+          "stepId": "w1",
+          "attemptId": "a1",
+          "memberId": "mA",
+          "recipientId": "mA",
+          "deliveryId": "d1",
+          "messageId": "msg1",
+          "sessionId": "s1",
+          "routeRev": 4,
+          "state": "sent",
+          "lastProgressAt": 1000
+        }
+      },
+      {
+        "v": 1,
+        "type": "event",
+        "kind": "attempt.changed",
+        "instanceId": "main1",
+        "seq": 2,
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "projectRev": 42,
+        "at": 1010,
+        "data": {
+          "taskId": "t1",
+          "stepId": "w1",
+          "attemptId": "a1",
+          "memberId": "mA",
+          "recipientId": "mA",
+          "deliveryId": "d1",
+          "messageId": "msg1",
+          "sessionId": "s1",
+          "routeRev": 4,
+          "state": "delivered",
+          "lastProgressAt": 1010,
+          "turnId": "turn1"
+        }
+      },
+      {
+        "v": 1,
+        "type": "event",
+        "kind": "attempt.changed",
+        "instanceId": "main1",
+        "seq": 3,
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "projectRev": 43,
+        "at": 1020,
+        "data": {
+          "taskId": "t1",
+          "stepId": "w1",
+          "attemptId": "a1",
+          "memberId": "mA",
+          "recipientId": "mA",
+          "deliveryId": "d1",
+          "messageId": "msg1",
+          "sessionId": "s1",
+          "routeRev": 4,
+          "state": "started",
+          "lastProgressAt": 1020,
+          "turnId": "turn1"
+        }
+      },
+      {
+        "v": 1,
+        "type": "event",
+        "kind": "attempt.changed",
+        "instanceId": "main1",
+        "seq": 4,
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "projectRev": 44,
+        "at": 1030,
+        "data": {
+          "taskId": "t1",
+          "stepId": "w1",
+          "attemptId": "a1",
+          "memberId": "mA",
+          "recipientId": "mA",
+          "deliveryId": "d1",
+          "messageId": "msg1",
+          "sessionId": "s1",
+          "routeRev": 4,
+          "state": "progress",
+          "lastProgressAt": 1030,
+          "turnId": "turn1"
+        }
+      },
+      {
+        "v": 1,
+        "type": "event",
+        "kind": "attempt.changed",
+        "instanceId": "main1",
+        "seq": 5,
+        "projectId": "pA",
+        "workerEpoch": 2,
+        "projectRev": 45,
+        "at": 1040,
+        "data": {
+          "taskId": "t1",
+          "stepId": "w1",
+          "attemptId": "a1",
+          "memberId": "mA",
+          "recipientId": "mA",
+          "deliveryId": "d1",
+          "messageId": "msg1",
+          "sessionId": "s1",
+          "routeRev": 4,
+          "state": "completed",
+          "lastProgressAt": 1040,
+          "turnId": "turn1"
+        }
+      }
+    ],
+    "sessionChanged": {
+      "v": 1,
+      "type": "event",
+      "kind": "session.changed",
+      "instanceId": "main1",
+      "seq": 4,
+      "projectId": "pA",
+      "workerEpoch": 2,
+      "projectRev": 44,
+      "at": 1025,
+      "data": {
+        "memberId": "mA",
+        "priorSessionId": "s1",
+        "sessionId": "s2",
+        "routeRev": 5,
+        "bindingRev": "binding5",
+        "pinnedAttempts": [
+          {
+            "taskId": "t1",
+            "stepId": "w1",
+            "attemptId": "a1",
+            "sessionId": "s1",
+            "routeRev": 4
+          }
+        ],
+        "warnings": [
+          "NATIVE_HISTORY_NOT_TRANSFERRED"
+        ]
+      }
+    }
+  }
+}

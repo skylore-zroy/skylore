@@ -1,0 +1,14 @@
+.DS_Store
+.skylore/
+.env
+.env.*
+*.local
+*.log
+*.key
+*.pem
+*.vsix
+node_modules/
+构建/
+验证/
+api/
+*.app/

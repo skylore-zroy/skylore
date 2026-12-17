@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skylore"
+  short_description: "在当前对话发起本地项目协作，安排团队并跟进交付和裁决"
