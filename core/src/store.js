@@ -6,17 +6,14 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const journal=require('./journal')
 const fence='skylore v2 exclusive store\n'
 const pause=new Int32Array(new SharedArrayBuffer(4))
-function persist(file,bytes){
-  const tmp=file+'.'+randomUUID()+'.tmp'
-  const fd=fs.openSync(tmp,'wx',0o600)
-  try{
-    try{fs.writeFileSync(fd,bytes);fs.fsyncSync(fd)}finally{fs.closeSync(fd)}
-    fs.renameSync(tmp,file)
-    if(process.platform!=='win32'){
-      const dir=fs.openSync(path.dirname(file),'r')
-      try{fs.fsyncSync(dir)}finally{fs.closeSync(dir)}
-    }
-  }finally{fs.rmSync(tmp,{force:true})}
+const {createPrivate,persist}=require('./platform/common/files')
+const {privateDir,ownedDirectory,checkedFile}=require('./platform')
+const {readChecked}=require('./l0/state-files')
+// Older stores can be user-readable. Do not change their modes on inspection.
+const readStoreFile=(file,st=checkedFile(file,false))=>readChecked(file,st)
+function optionalStoreFile(file){
+  const st=checkedFile(file,false)
+  return st?readStoreFile(file,st):null
 }
 function check(db,v){
   assert(db.version===v&&Array.isArray(db.projects)&&Array.isArray(db.connections),'不支持的记录格式')
@@ -27,7 +24,9 @@ class Store{
   constructor(dir,{lazy=false}={}){
     this.dir=dir
     this.refreshMirror=lazy
-    fs.mkdirSync(dir,{recursive:true,mode:0o700})
+    const prior=fs.lstatSync(dir,{throwIfNoEntry:false})
+    if(prior)assert(ownedDirectory(dir,prior),'工作台目录无效')
+    else privateDir(path.resolve(dir),true)
     this.file=path.join(dir,'team-v2.json')
     this.journal=this.file+'.journal'
     this.old=path.join(dir,'team-v1.json')
@@ -38,46 +37,60 @@ class Store{
     const lock=this.file+'.lock'
     let fd
     for(let i=0;i<60;i++){
-      try{fd=fs.openSync(lock,'wx',0o600);break}
+      try{fd=createPrivate(lock);break}
       catch(e){if(e.code!=='EEXIST')throw e;Atomics.wait(pause,0,0,5)}
     }
     assert(fd!==undefined,'工作台写锁占用，请确认旧宿主已退出并检查 '+lock)
     this.writing=true
+    this.checkLock=()=>{
+      const opened=fs.fstatSync(fd,{bigint:true})
+      const live=fs.lstatSync(lock,{bigint:true,throwIfNoEntry:false})
+      assert(live?.isFile()&&live.nlink===1n&&live.dev===opened.dev&&live.ino===opened.ino,'工作台写锁已变化')
+    }
     try{fs.writeFileSync(fd,String(process.pid));return fn()}
-    finally{this.writing=false;fs.closeSync(fd);fs.unlinkSync(lock)}
+    finally{
+      try{this.checkLock();fs.unlinkSync(lock)}
+      finally{this.writing=false;delete this.checkLock;fs.closeSync(fd)}
+    }
   }
   upgrade(){
-    if(fs.existsSync(this.file)){this.load();return}
-    assert(!fs.existsSync(this.journal),'缺少事务检查点，禁止从旧版重建')
-    const old=()=>fs.existsSync(this.old)?fs.readFileSync(this.old):null
+    // A dangling link must not be mistaken for an unused checkpoint name.
+    if(checkedFile(this.file,false)){this.load();return}
+    assert(!checkedFile(this.journal,false),'缺少事务检查点，禁止从旧版重建')
+    const old=()=>optionalStoreFile(this.old)
     const before=old()
     const db=check(before?JSON.parse(before):fresh(),1)
-    if(fs.existsSync(this.guard))assert(fs.readFileSync(this.guard,'utf8')===fence,'原版正在写入，暂不升级')
-    else fs.writeFileSync(this.guard,fence,{flag:'wx',mode:0o600})
+    const guard=optionalStoreFile(this.guard)
+    if(guard)assert(guard.toString()===fence,'原版正在写入，暂不升级')
+    else {
+      const fd=createPrivate(this.guard)
+      try{fs.writeFileSync(fd,fence)}finally{fs.closeSync(fd)}
+    }
     const live=old()
     assert((live===null&&before===null)||(live&&before&&live.equals(before)),'原库已变化，请重新打开')
     if(before){
       const copy=this.old+'.'+hash(before)+'.bak'
-      if(!fs.existsSync(copy))persist(copy,before)
-      assert(fs.readFileSync(copy).equals(before),'旧库备份校验失败')
+      if(!checkedFile(copy,false))persist(copy,before)
+      assert(readStoreFile(copy).equals(before),'旧库备份校验失败')
     }
     Object.assign(db,{version:2,origin:before?hash(before):null,revision:0,boards:[],legacyLeases:[]})
+    this.checkLock()
     persist(this.file,JSON.stringify(db))
   }
   stamp(){
     return [this.file,this.journal,...(fs.existsSync(this.file)?[]:[this.old])].map(file=>{
-      const st=fs.statSync(file,{bigint:true,throwIfNoEntry:false})
+      const st=fs.lstatSync(file,{bigint:true,throwIfNoEntry:false})
       return st?[st.ino,st.size,st.mtimeNs,st.ctimeNs].join('/'):'-'
     }).join('|')
   }
   static inspect(dir){
     const file=path.join(dir,'team-v2.json'),old=path.join(dir,'team-v1.json')
-    if(fs.existsSync(file))return Store.read(dir)
-    assert(!fs.existsSync(file+'.journal')&&!fs.existsSync(file+'.lock'),'新版记录不完整或正在写入')
-    const raw=fs.existsSync(old)?fs.readFileSync(old):null
+    if(checkedFile(file,false))return Store.read(dir)
+    assert(!checkedFile(file+'.journal',false)&&!checkedFile(file+'.lock',false),'新版记录不完整或正在写入')
+    const raw=optionalStoreFile(old)
     const db=check(raw?JSON.parse(raw):fresh(),1)
     for(const p of db.projects)restoreSeats(p)
-    assert(!fs.existsSync(file)&&(!raw||raw.equals(fs.readFileSync(old))),'旧库正在变化，请刷新')
+    assert(!fs.existsSync(file)&&(!raw||raw.equals(readStoreFile(old))),'旧库正在变化，请刷新')
     return Object.assign(db,{origin:raw?hash(raw):null,version:2,revision:0,boards:[],legacyLeases:[]})
   }
   authority(){
@@ -90,7 +103,7 @@ class Store{
     return Object.assign(Object.create(Store.prototype),{dir,file,journal:file+'.journal',guard:path.join(dir,'team-v1.json.lock')}).load()
   }
   state(){
-    assert(fs.readFileSync(this.guard,'utf8')===fence,'旧版写保护失效，已暂停')
+    assert(readStoreFile(this.guard).toString()===fence,'旧版写保护失效，已暂停')
     for(let retry=0;retry<3;retry++){
       // Do not expose a command to another window between write and fsync.
       if(!this.writing&&fs.existsSync(this.file+'.lock')){
@@ -99,9 +112,10 @@ class Store{
       }
       const stamp=this.stamp()
       if(stamp===this.cache?.stamp)return this.cache
-      const raw=JSON.parse(fs.readFileSync(this.file,'utf8'))
+      const raw=JSON.parse(readStoreFile(this.file))
       const epoch=[3,4].includes(raw.version)?raw.epoch:null
       const db=check(epoch?raw.checkpoint:raw,2)
+      if(epoch)assert(checkedFile(this.journal,false),'事务日志缺失')
       const end=epoch?journal.read(this.journal,epoch,db):0
       if(raw.version===4||db.boards.some(b=>b.tasks.some(t=>t.adoption)||b.issues?.length))assert(db.authority,'缺少执行权存储依据')
       if(db.authority)assert(raw.version===4&&db.authority===this.authority(),'执行权存储不匹配，禁止副本派发')
@@ -113,6 +127,7 @@ class Store{
   }
   load(){return !fs.existsSync(this.file)?Store.inspect(this.dir):journal.copy(this.state().db)}
   commit(base,db,changes){
+    this.checkLock()
     const epoch=base.epoch||randomUUID()
     assert(base.stamp===this.stamp(),'写入基线已变化')
     db.revision=base.db.revision+1
@@ -126,6 +141,7 @@ class Store{
       this.cache={stamp:this.stamp(),epoch,end:epoch.length+1,db:JSON.parse(bytes).checkpoint}
       return
     }
+    assert(checkedFile(this.journal,false),'事务日志缺失')
     const frame=journal.append(this.journal,base.end,db.revision,changes)
     this.cache=null
     journal.apply(base.db,db.revision,frame.changes)
@@ -136,7 +152,8 @@ class Store{
     this.locked(()=>{
       const db=this.load()
       assert(db.revision===0,'已有新版写入，禁止有损回退')
-      assert(db.origin===null?!fs.existsSync(this.old):hash(fs.readFileSync(this.old))===db.origin,'旧库指纹变化')
+      assert(db.origin===null?!checkedFile(this.old,false):hash(readStoreFile(this.old))===db.origin,'旧库指纹变化')
+      this.checkLock()
       fs.renameSync(this.file,this.file+'.'+randomUUID()+'.archive')
       fs.unlinkSync(this.guard)
     })

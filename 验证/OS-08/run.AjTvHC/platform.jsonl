@@ -1,0 +1,38 @@
+{"file":"test/platform/clients/client.test.js","line":32,"name":"Darwin uses absolute PATH entries, executable bits, user fallback and the active extension bundle","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":57,"name":"Codex metadata reports a configured model only from the isolated supported catalog, with no client launch","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":74,"name":"custom CLI preserves cwd, PATH, argv and stdin and reports only a classified error","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":89,"name":"Claude and DeepSeek preserve native argv and only explicit full access adds the prior flags","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":98,"name":"Kimi ACP ignores another session and obtains only the selected one-time approval","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":112,"name":"Codex stdio resumes the pinned thread and preserves native policy","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":112,"name":"Codex stdio resumes the pinned thread and preserves onRequest policy","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":141,"name":"ordinary cancellation escalates to the owned unresponsive process group and confirms exit","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":158,"name":"Darwin cancellation escalates after the group leader exits with inherited pipes open","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":182,"name":"asynchronous tree failure is reported even when the direct process has exited","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":211,"name":"simulated Windows selector uses the merged entry, preserves the runtime-only fixture path and propagates module faults","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":221,"name":"Windows identity failure retains the worker handle and reports unconfirmed cleanup","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":258,"name":"simulated Windows client receives unmodified argv, isolated environment and identity tracking before the callback","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":284,"name":"a conflicting Codex access selection never starts the native peer","outcome":"passed"}
+{"file":"test/platform/clients/client.test.js","line":290,"name":"registration failure closes the input and awaits confirmed cleanup before reporting","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":36,"name":"macOS links and repository wrapper share one isolated fixture, plain connections stays compatible","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":74,"name":"macOS installer refuses a different existing team entry","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":82,"name":"client module requires all three methods and discovery retains provider IDs","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":94,"name":"configuration metadata alone cannot attest login or successful calls and paths are never returned","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":105,"name":"only dispatched and acknowledged success on the exact member, session and route counts","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":122,"name":"a conflicting final skill is detected before installing even the first command","outcome":"passed"}
+{"file":"test/platform/clients/entry.test.js","line":133,"name":"fixture discovery never requires a native client or catalog","outcome":"passed"}
+{"file":"test/platform/common/lifecycle.test.js","line":5,"name":"cold CLI race converges on one controller and worker, duplicate commands commit once","outcome":"passed"}
+{"file":"test/platform/common/lifecycle.test.js","line":32,"name":"project-scoped receipts and task reads remain isolated across worker restart","outcome":"passed"}
+{"file":"test/platform/common/scheduling.test.js","line":102,"name":"scheduler serializes a shared file while a disjoint writer runs concurrently","outcome":"passed"}
+{"file":"test/platform/common/scheduling.test.js","line":102,"name":"scheduler serializes a shared environment while a disjoint writer runs concurrently","outcome":"passed"}
+{"file":"test/platform/common/scheduling.test.js","line":138,"name":"L2 consultation and reply retain the pinned thread, access, tools and per-request approval","outcome":"passed"}
+{"file":"test/platform/common/scheduling.test.js","line":169,"name":"a scoped revision consumes the prior verified result without repeating an independent step","outcome":"passed"}
+{"file":"test/platform/contract/read.test.js","line":34,"name":"T01 reads preserve event cursors, project identity, receipts, task and session bindings","outcome":"passed"}
+{"file":"test/platform/contract/read.test.js","line":85,"name":"T01 progress.read uses the v2 task.command envelope and filters by taskId, excluding questions","outcome":"passed"}
+{"file":"test/platform/contract/read.test.js","line":132,"name":"T01 mine and l2.mine scope caller tasks by project and conversation and retain formal displayNo","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":18,"name":"backend is selected by the host, required methods are checked, Windows module loads without native I/O","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":28,"name":"wire encoding stays length-prefixed, fragmented UTF-8 works and invalid frames never dispatch","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":47,"name":"private records reject corruption, insecure permissions, links, and malformed launch generation","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":81,"name":"Darwin endpoint validates every identity field, preserves non-sockets, cleans up a short fallback directory","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":110,"name":"Darwin lifetime lock survives contention, release and holder death without unlinking the inode","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":134,"name":"written requests are never replayed after disconnect or an unmatched receipt","outcome":"passed"}
+{"file":"test/platform/contract/runtime.test.js","line":161,"name":"quit is pinned to the observed instance and rejects a mismatched stop generation","outcome":"passed"}

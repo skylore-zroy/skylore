@@ -1,0 +1,14 @@
+MATCH check.9mxtuH 158 baseline, 3 T01, 21 OS-06, 8 observations, 323 historical cases unchanged
+REJECT unknown general test file
+REJECT unknown direct test file
+REJECT missing direct test file
+REJECT missing direct case
+REJECT extra direct case
+REJECT duplicate direct declaration
+REJECT duplicate direct case name
+REJECT direct suite also in catalog
+REJECT historical result moved to same-titled Windows file
+REJECT missing historical case
+REJECT duplicate historical case
+REJECT historical pass replaced with skip
+MATCH pristine copy after all negative cases

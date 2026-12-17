@@ -1,0 +1,6 @@
+# 4 starts / 3 opens / 3 submissions -> 1 owner / 1 worker / 1 task / 7 attempts
+# accepted / fixture calls 0 -> 1 / 1 command / 2 restarts
+# claimed / fixture calls 0 -> 1 / 1 command / 2 restarts
+# received / fixture calls 1 -> 1 / 1 command / 2 restarts
+# work-committed / fixture calls 3 -> 7 / 1 command / 2 restarts
+# daemon SIGKILL -> worker IPC disconnect -> ACP exit, both locks reacquired, no redispatch

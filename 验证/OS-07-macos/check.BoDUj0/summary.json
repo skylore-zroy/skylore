@@ -1,0 +1,133 @@
+{
+  "mode": "windows-sim",
+  "host": "darwin",
+  "arch": "arm64",
+  "release": "25.6.0",
+  "node": "v24.24.0",
+  "baseline": {
+    "total": 158,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 158,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "added": {
+    "total": 165,
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 73,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "selected": {
+    "total": 92,
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "inventory": {
+    "total": 323,
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 231,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "layers": {
+    "common": {
+      "total": 75,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 75,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "darwin": {
+      "total": 140,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 140,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "dock": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 2,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "windows-sim": {
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "windows": {
+      "total": 14,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 14,
+      "cancelled": 0,
+      "todo": 0
+    }
+  },
+  "batches": [
+    {
+      "name": "mixed",
+      "files": [
+        "test/platform/clients/client.test.js"
+      ],
+      "expected": 3,
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "name": "windows",
+      "files": [
+        "test/platform/windows/clients/clients.test.js",
+        "test/platform/windows/contract/entry.test.js",
+        "test/platform/windows/contract/errors.test.js",
+        "test/platform/windows/contract/lifecycle.test.js",
+        "test/platform/windows/installation/static.test.js",
+        "test/platform/windows/runtime/background.test.js",
+        "test/platform/windows/runtime/contract.test.js",
+        "test/platform/windows/runtime/lock.test.js",
+        "test/platform/windows/runtime/paths.test.js",
+        "test/platform/windows/runtime/pipe.test.js",
+        "test/platform/windows/runtime/process.test.js",
+        "test/platform/windows/runtime/scripts.test.js",
+        "test/platform/windows/runtime/security.test.js"
+      ],
+      "expected": 89,
+      "total": 89,
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,192 @@
+{
+  "mode": "macos",
+  "host": "darwin",
+  "arch": "arm64",
+  "release": "25.6.0",
+  "node": "v24.24.0",
+  "baseline": {
+    "total": 158,
+    "passed": 158,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "added": {
+    "total": 165,
+    "passed": 151,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 14,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "selected": {
+    "total": 309,
+    "passed": 309,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "inventory": {
+    "total": 323,
+    "passed": 309,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 14,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "layers": {
+    "common": {
+      "total": 75,
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "darwin": {
+      "total": 140,
+      "passed": 140,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "dock": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "windows-sim": {
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "windows": {
+      "total": 14,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 14,
+      "cancelled": 0,
+      "todo": 0
+    }
+  },
+  "batches": [
+    {
+      "name": "legacy",
+      "files": [
+        "test/l0/contract/contract.test.js",
+        "test/l0/integration.test.js",
+        "test/l0/state/import.test.js",
+        "test/l0/state/project.test.js",
+        "test/l0/state/sessions.test.js",
+        "test/l0/worker/checkpoint.test.js",
+        "test/l0/worker/worker.test.js",
+        "test/l1/delivery.test.js",
+        "test/l1/integration.test.js",
+        "test/l1/l0.test.js",
+        "test/l1/monitor.test.js",
+        "test/l1/repair.test.js",
+        "test/l2/curation.test.js",
+        "test/l2/dispatch.test.js",
+        "test/l2/file-mail.test.js",
+        "test/l2/knowledge.test.js",
+        "test/l2/mail.test.js",
+        "test/l2/repair.test.js",
+        "test/l2/review.test.js",
+        "test/l2/roles.test.js",
+        "test/l2/staff.test.js",
+        "test/l2/workspace.test.js"
+      ],
+      "expected": 158,
+      "total": 158,
+      "passed": 158,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "name": "platform",
+      "files": [
+        "test/platform/clients/client.test.js",
+        "test/platform/clients/entry.test.js",
+        "test/platform/common/lifecycle.test.js",
+        "test/platform/common/scheduling.test.js",
+        "test/platform/contract/read.test.js",
+        "test/platform/contract/runtime.test.js"
+      ],
+      "expected": 38,
+      "total": 38,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "name": "darwin",
+      "files": [
+        "test/platform/darwin/resilience/crash.test.js",
+        "test/platform/darwin/resilience/dock.test.js",
+        "test/platform/darwin/resilience/transport.test.js",
+        "test/platform/darwin/runtime/files.test.js",
+        "test/platform/darwin/runtime/headless.test.js",
+        "test/platform/darwin/regression/coverage.test.js"
+      ],
+      "expected": 24,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    {
+      "name": "windows",
+      "files": [
+        "test/platform/windows/clients/clients.test.js",
+        "test/platform/windows/contract/entry.test.js",
+        "test/platform/windows/contract/errors.test.js",
+        "test/platform/windows/contract/lifecycle.test.js",
+        "test/platform/windows/installation/static.test.js",
+        "test/platform/windows/runtime/background.test.js",
+        "test/platform/windows/runtime/contract.test.js",
+        "test/platform/windows/runtime/lock.test.js",
+        "test/platform/windows/runtime/paths.test.js",
+        "test/platform/windows/runtime/pipe.test.js",
+        "test/platform/windows/runtime/process.test.js",
+        "test/platform/windows/runtime/scripts.test.js",
+        "test/platform/windows/runtime/security.test.js"
+      ],
+      "expected": 89,
+      "total": 89,
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "cancelled": 0,
+      "todo": 0
+    }
+  ],
+  "issues": []
+}

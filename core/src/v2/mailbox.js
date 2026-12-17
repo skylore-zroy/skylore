@@ -62,10 +62,23 @@ function compact(dir,options,messages,job){
   }
   if(!indexed&&options.prompt.length<=120000)return
   const fs=require('node:fs'),path=require('node:path')
-  const root=path.join(dir,'mailbox')
-  fs.mkdirSync(root,{recursive:true,mode:0o700})
+  const {privateDir}=require('../platform')
+  const {createPrivate}=require('../platform/common/files')
+  const root=privateDir(path.resolve(dir,'mailbox'),true)
   const file=path.join(root,id()+'.json')
-  fs.writeFileSync(file,raw,{flag:'wx',mode:0o600})
+  const fd=createPrivate(file)
+  const cleanup=()=>{
+    try{
+      const st=fs.lstatSync(file,{bigint:true,throwIfNoEntry:false})
+      if(st?.isFile()&&st.nlink===1n&&st.dev===created.dev&&st.ino===created.ino)fs.unlinkSync(file)
+    }catch(e){if(e.code!=='ENOENT')console.warn('skylore mailbox cleanup',e.code)}
+  }
+  let created
+  try{
+    created=fs.fstatSync(fd,{bigint:true})
+    fs.writeFileSync(fd,raw)
+  }catch(e){if(created)cleanup();throw e}
+  finally{fs.closeSync(fd)}
   const {taskId,planRev,goal}=job.materials.required
   const index={file,sha256:digest(raw),bytes:Buffer.byteLength(raw)}
   const concise=JSON.stringify({...packet,mailbox:index})
@@ -73,6 +86,6 @@ function compact(dir,options,messages,job){
     goal:goal?.slice(0,1200),mailbox:index})
   options.prompt=messages[0].content+'\n\n'+body+
     '\n完整任务材料在本机 mailbox.file 指向的 UTF-8 JSON 文件中。验收条件、派工、工作结果以原文为准。含 toolIndex 时工具记录按需查阅，无需通读日志。仅有索引时先读取并分段核对必要材料。文件仅供本轮读取，无法读取时报告 blocked，不得猜测或确认通过。'
-  return ()=>{try{fs.unlinkSync(file)}catch(e){if(e.code!=='ENOENT')console.warn('skylore mailbox cleanup',e.code)}}
+  return cleanup
 }
 module.exports={busy,unsent,mayFork,defer,delivered,branch,compact}

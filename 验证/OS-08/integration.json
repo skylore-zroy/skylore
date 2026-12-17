@@ -1,0 +1,65 @@
+{
+  "host": "darwin",
+  "node": "v24.24.0",
+  "windowsNative": "not executed by this check",
+  "windowsExports": 17,
+  "requiredFiles": 56,
+  "manifests": {
+    "03-wire": 16,
+    "05-windows": 15,
+    "06-windows": 14,
+    "07-windows": 9
+  },
+  "catalogFiles": 52,
+  "directFiles": 10,
+  "tests": 346,
+  "windowsPlan": {
+    "layers": {
+      "common": 75,
+      "windows-sim": 92,
+      "windows": 14
+    },
+    "catalog": 181,
+    "direct": 23,
+    "total": 204
+  },
+  "duplicateTitles": 8,
+  "verifiedInputs": 259,
+  "recheck": {
+    "changed": [
+      "core/tools/test/compare.cjs"
+    ],
+    "unchanged": 258,
+    "baseline": 158,
+    "independent": {
+      "resilience": 18,
+      "regression": 5
+    },
+    "duplicateTitles": 8
+  },
+  "rerun": {
+    "run": "run.AjTvHC",
+    "headless": 307,
+    "t01": 3,
+    "windowsHost": {
+      "passed": 115,
+      "skipped": 17
+    },
+    "duplicatePasses": 95,
+    "directPassed": 20,
+    "directSkipped": 3,
+    "uniquePassed": 327,
+    "notSelectedInHeadless": {
+      "dock": 2,
+      "nativeWindows": 14
+    }
+  },
+  "archive": {
+    "macos": "check.9mxtuH",
+    "passed": 309,
+    "baseline": 158,
+    "dock": 2,
+    "signatureAndPaths": true,
+    "note": "Historical results only. The offline comparison separately checks 52 catalog and 10 direct test files."
+  }
+}

@@ -1,0 +1,965 @@
+TAP version 13
+# Subtest: management v1 fixtures distinguish persistence, receipt, execution and progress
+ok 1 - management v1 fixtures distinguish persistence, receipt, execution and progress
+  ---
+  duration_ms: 0.925209
+  type: 'test'
+  ...
+# Subtest: Swift 6 public contract type checks and replays isolated fixtures
+ok 2 - Swift 6 public contract type checks and replays isolated fixtures
+  ---
+  duration_ms: 17775.739959
+  type: 'test'
+  ...
+# Subtest: L3 caller is Project per task, same project, separate callers, no extra Project calls
+ok 3 - L3 caller is Project per task, same project, separate callers, no extra Project calls
+  ---
+  duration_ms: 3289.353084
+  type: 'test'
+  ...
+# Subtest: L3 caller receives targeted mail and submits an explicit reply without leasing the Project session
+ok 4 - L3 caller receives targeted mail and submits an explicit reply without leasing the Project session
+  ---
+  duration_ms: 2385.813125
+  type: 'test'
+  ...
+# Subtest: L3 caller without a client thread id can follow task receipts, requests for staffing stay explicit
+ok 5 - L3 caller without a client thread id can follow task receipts, requests for staffing stay explicit
+  ---
+  duration_ms: 2438.501166
+  type: 'test'
+  ...
+# Subtest: L3 caller can answer pending mail after handoff and project restart
+ok 6 - L3 caller can answer pending mail after handoff and project restart
+  ---
+  duration_ms: 2698.697625
+  type: 'test'
+  ...
+# Subtest: L3 caller can answer pending mail after handoff and app restart
+ok 7 - L3 caller can answer pending mail after handoff and app restart
+  ---
+  duration_ms: 2842.911625
+  type: 'test'
+  ...
+# Subtest: cold race, caller exit, repeated delivery, crash isolation, recovery, stop and stale-fence checks
+ok 8 - cold race, caller exit, repeated delivery, crash isolation, recovery, stop and stale-fence checks
+  ---
+  duration_ms: 4858.842834
+  type: 'test'
+  ...
+# Subtest: template instantiation uses distinct mailboxes, persistent private sessions and independent names
+ok 9 - template instantiation uses distinct mailboxes, persistent private sessions and independent names
+  ---
+  duration_ms: 1070.723583
+  type: 'test'
+  ...
+# Subtest: resource conflicts survive restart, native thread ids stay out of the index
+ok 10 - resource conflicts survive restart, native thread ids stay out of the index
+  ---
+  duration_ms: 62.278625
+  type: 'test'
+  ...
+# Subtest: real Dock owner starts once, remains after CLI exits, drains its own worker and quits
+ok 11 - real Dock owner starts once, remains after CLI exits, drains its own worker and quits
+  ---
+  duration_ms: 1420.779
+  type: 'test'
+  ...
+# Subtest: missing project store never creates a new identity, restoring it recovers the original receipt
+ok 12 - missing project store never creates a new identity, restoring it recovers the original receipt
+  ---
+  duration_ms: 1426.305708
+  type: 'test'
+  ...
+# Subtest: no provisional or sensitive registration and no cross-mode calls
+ok 13 - no provisional or sensitive registration and no cross-mode calls
+  ---
+  duration_ms: 569.31575
+  type: 'test'
+  ...
+# Subtest: cross-home race does not pin the losing provisional identity
+ok 14 - cross-home race does not pin the losing provisional identity
+  ---
+  duration_ms: 759.110084
+  type: 'test'
+  ...
+# Subtest: stop during cold project initialization stays effective on next controller start
+ok 15 - stop during cold project initialization stays effective on next controller start
+  ---
+  duration_ms: 673.967708
+  type: 'test'
+  ...
+# Subtest: one stale inherited thread does not prevent disjoint members from reserving work
+ok 16 - one stale inherited thread does not prevent disjoint members from reserving work
+  ---
+  duration_ms: 10.8305
+  type: 'test'
+  ...
+# Subtest: role knowledge survives restart, isolates projects, drops stale entries without model turns
+ok 17 - role knowledge survives restart, isolates projects, drops stale entries without model turns
+  ---
+  duration_ms: 1293.549042
+  type: 'test'
+  ...
+# Subtest: startup is read-only and separates unassigned letters, roles and projects
+ok 18 - startup is read-only and separates unassigned letters, roles and projects
+  ---
+  duration_ms: 1986.813792
+  type: 'test'
+  ...
+# Subtest: RDK inbox imports once, user can consult, and group mail has independent receipts
+ok 19 - RDK inbox imports once, user can consult, and group mail has independent receipts
+  ---
+  duration_ms: 3538.17925
+  type: 'test'
+  ...
+# Subtest: new project, one approval adds one teammate, no reassignment or polling turns
+ok 20 - new project, one approval adds one teammate, no reassignment or polling turns
+  ---
+  duration_ms: 3278.356875
+  type: 'test'
+  ...
+# Subtest: live wire examples carry authentication, operation scope and correctly typed errors
+ok 21 - live wire examples carry authentication, operation scope and correctly typed errors
+  ---
+  duration_ms: 381.767459
+  type: 'test'
+  ...
+# Subtest: inspect v1 without a write and stage only the selected project, never issue a second execution right
+ok 22 - inspect v1 without a write and stage only the selected project, never issue a second execution right
+  ---
+  duration_ms: 32.116416
+  type: 'test'
+  ...
+# Subtest: read v2, v3, v4 and complete journal frames without touching locks or preserving dispatch grants
+ok 23 - read v2, v3, v4 and complete journal frames without touching locks or preserving dispatch grants
+  ---
+  duration_ms: 110.344083
+  type: 'test'
+  ...
+# Subtest: reject empty, changing, busy or linked sources without creating a staging directory
+ok 24 - reject empty, changing, busy or linked sources without creating a staging directory
+  ---
+  duration_ms: 23.61925
+  type: 'test'
+  ...
+# Subtest: reject concealed credentials and damaged result originals before publishing an isolated export
+ok 25 - reject concealed credentials and damaged result originals before publishing an isolated export
+  ---
+  duration_ms: 42.310667
+  type: 'test'
+  ...
+# Subtest: one physical store with four usable seats, stable cross-home identity and strict fixture separation
+ok 26 - one physical store with four usable seats, stable cross-home identity and strict fixture separation
+  ---
+  duration_ms: 87.46525
+  type: 'test'
+  ...
+# Subtest: reject links, an active writer and a legacy checkpoint before any upgrade or memory mirror
+ok 27 - reject links, an active writer and a legacy checkpoint before any upgrade or memory mirror
+  ---
+  duration_ms: 29.396167
+  type: 'test'
+  ...
+# Subtest: template instances are independent and replay-safe, updates use optimistic revisions
+ok 28 - template instances are independent and replay-safe, updates use optimistic revisions
+  ---
+  duration_ms: 82.48875
+  type: 'test'
+  ...
+# Subtest: reject history, private material and grants on templates with no registry or Store write
+ok 29 - reject history, private material and grants on templates with no registry or Store write
+  ---
+  duration_ms: 32.166584
+  type: 'test'
+  ...
+# Subtest: members.role protects planned, paused, retrying and unresolved bindings before applying a local change
+ok 30 - members.role protects planned, paused, retrying and unresolved bindings before applying a local change
+  ---
+  duration_ms: 53.532625
+  type: 'test'
+  ...
+# Subtest: preview is a local read, stale choices fail, selects and switch-back survive reopening
+ok 31 - preview is a local read, stale choices fail, selects and switch-back survive reopening
+  ---
+  duration_ms: 45.978792
+  type: 'test'
+  ...
+# Subtest: fresh forbids old context and handoff only admits selected live revisions, including after revoke
+ok 32 - fresh forbids old context and handoff only admits selected live revisions, including after revoke
+  ---
+  duration_ms: 46.642375
+  type: 'test'
+  ...
+# Subtest: a real Host pins old stream, tools and usage while changing default, fresh and handoff stay isolated
+ok 33 - a real Host pins old stream, tools and usage while changing default, fresh and handoff stay isolated
+  ---
+  duration_ms: 179.9055
+  type: 'test'
+  ...
+# Subtest: native inheritance checks an opaque completed turn and a verified fork before saving the new thread
+ok 34 - native inheritance checks an opaque completed turn and a verified fork before saving the new thread
+  ---
+  duration_ms: 43.852041
+  type: 'test'
+  ...
+# Subtest: provider changes keep access scoped to the member and do not restore a revoked grant from an old session
+ok 35 - provider changes keep access scoped to the member and do not restore a revoked grant from an old session
+  ---
+  duration_ms: 46.324916
+  type: 'test'
+  ...
+# Subtest: a native thread saved after a switch belongs to its original pinned room and completed attempt
+ok 36 - a native thread saved after a switch belongs to its original pinned room and completed attempt
+  ---
+  duration_ms: 72.082833
+  type: 'test'
+  ...
+# Subtest: L0-05 v3 uses the acknowledged v2 result of A after v1 interruption and keeps B intact
+ok 37 - L0-05 v3 uses the acknowledged v2 result of A after v1 interruption and keeps B intact
+  ---
+  duration_ms: 450.981333
+  type: 'test'
+  ...
+# {"v1":"208ec6ea-29a2-4c19-8b88-2ada17199846","v2":"2c4ce4f2-5330-4a81-ba69-dd18ff477994","v3":"de6996e5-9409-4271-9809-7b295df78d01","previousAttempt":"2c4ce4f2-5330-4a81-ba69-dd18ff477994","checkpoint":"2c4ce4f2-5330-4a81-ba69-dd18ff477994","trace":"2c4ce4f2-5330-4a81-ba69-dd18ff477994","completedRefs":["63a1df1e-b2e6-40e6-b6ec-a99d5d5e72bd"],"resultRef":"63a1df1e-b2e6-40e6-b6ec-a99d5d5e72bd","stale":false,"callsA":3,"callsB":1}
+# Subtest: kill at claimed and recover twice
+ok 38 - kill at claimed and recover twice
+  ---
+  duration_ms: 340.240084
+  type: 'test'
+  ...
+# {"phase":"claimed","attempts":2,"externalCalls":1,"pending":0}
+# Subtest: kill at preparing and recover twice
+ok 39 - kill at preparing and recover twice
+  ---
+  duration_ms: 241.131
+  type: 'test'
+  ...
+# {"phase":"preparing","attempts":1,"externalCalls":0,"pending":1}
+# Subtest: kill at dispatch and recover twice
+ok 40 - kill at dispatch and recover twice
+  ---
+  duration_ms: 224.828666
+  type: 'test'
+  ...
+# {"phase":"dispatch","attempts":1,"externalCalls":0,"pending":1}
+# Subtest: kill at received and recover twice
+ok 41 - kill at received and recover twice
+  ---
+  duration_ms: 270.009167
+  type: 'test'
+  ...
+# {"phase":"received","attempts":1,"externalCalls":1,"pending":1}
+# Subtest: kill at committed and recover twice
+ok 42 - kill at committed and recover twice
+  ---
+  duration_ms: 297.096417
+  type: 'test'
+  ...
+# {"phase":"committed","attempts":1,"externalCalls":1,"pending":0}
+# Subtest: new provider during a live turn keeps the old route, receipts and task identity
+ok 43 - new provider during a live turn keeps the old route, receipts and task identity
+  ---
+  duration_ms: 1294.175333
+  type: 'test'
+  ...
+# Subtest: v2 team flow uses all four seats and reopens only unclaimed downstream work
+ok 44 - v2 team flow uses all four seats and reopens only unclaimed downstream work
+  ---
+  duration_ms: 634.726917
+  type: 'test'
+  ...
+# Subtest: unclaimed task pause and step termination survive a restart and waking capacity
+ok 45 - unclaimed task pause and step termination survive a restart and waking capacity
+  ---
+  duration_ms: 253.652583
+  type: 'test'
+  ...
+# Subtest: lost parent stops claiming, persists uncertainty and requires a scoped response to reconcile
+ok 46 - lost parent stops claiming, persists uncertainty and requires a scoped response to reconcile
+  ---
+  duration_ms: 957.097375
+  type: 'test'
+  ...
+# Subtest: a decision remains pending after restart without an explicit answer
+ok 47 - a decision remains pending after restart without an explicit answer
+  ---
+  duration_ms: 185.926958
+  type: 'test'
+  ...
+# Subtest: worker reaps its isolated unresponsive ACP child on parent disconnect
+ok 48 - worker reaps its isolated unresponsive ACP child on parent disconnect
+  ---
+  duration_ms: 2282.806542
+  type: 'test'
+  ...
+# Subtest: status and command queries never invoke the synthetic adapter or accept sensitive input
+ok 49 - status and command queries never invoke the synthetic adapter or accept sensitive input
+  ---
+  duration_ms: 60118.808708
+  type: 'test'
+  ...
+# 60 s idle elapsed with 20 rounds of local queries
+# Subtest: creation pins recipient and route, validates fields, detaches caller-owned delays
+ok 50 - creation pins recipient and route, validates fields, detaches caller-owned delays
+  ---
+  duration_ms: 0.667917
+  type: 'test'
+  ...
+# Subtest: claims need the pinned session and revision and a new attempt id
+ok 51 - claims need the pinned session and revision and a new attempt id
+  ---
+  duration_ms: 0.2765
+  type: 'test'
+  ...
+# Subtest: dispatch, native acceptance, work, progress and completed result are distinct receipts
+ok 52 - dispatch, native acceptance, work, progress and completed result are distinct receipts
+  ---
+  duration_ms: 0.589166
+  type: 'test'
+  ...
+# Subtest: durable retry budget survives restart, exact deadlines, duplicates and exhaustion
+ok 53 - durable retry budget survives restart, exact deadlines, duplicates and exhaustion
+  ---
+  duration_ms: 0.161042
+  type: 'test'
+  ...
+# Subtest: retry requires definitive transient, unsent, terminated and no-effects evidence
+ok 54 - retry requires definitive transient, unsent, terminated and no-effects evidence
+  ---
+  duration_ms: 0.135458
+  type: 'test'
+  ...
+# Subtest: a disputed unsent receipt cancels waiting, a permanent failure cannot renew the timer
+ok 55 - a disputed unsent receipt cancels waiting, a permanent failure cannot renew the timer
+  ---
+  duration_ms: 0.055
+  type: 'test'
+  ...
+# Subtest: no automatic resend after dispatch, turn confirmation, work, unknown impact or failure
+ok 56 - no automatic resend after dispatch, turn confirmation, work, unknown impact or failure
+  ---
+  duration_ms: 0.110834
+  type: 'test'
+  ...
+# Subtest: a late acceptance cancels retry, including an already due timer
+ok 57 - a late acceptance cancels retry, including an already due timer
+  ---
+  duration_ms: 0.049208
+  type: 'test'
+  ...
+# Subtest: a late receipt for a different attempt preserves evidence and requires reconciliation
+ok 58 - a late receipt for a different attempt preserves evidence and requires reconciliation
+  ---
+  duration_ms: 0.083458
+  type: 'test'
+  ...
+# Subtest: out-of-order receipts retain confirmed work, separate conflicting turns and validate identity
+ok 59 - out-of-order receipts retain confirmed work, separate conflicting turns and validate identity
+  ---
+  duration_ms: 0.116916
+  type: 'test'
+  ...
+# Subtest: 真实 Store 的定向投递、全员副本、并发领取与重启去重
+ok 60 - 真实 Store 的定向投递、全员副本、并发领取与重启去重
+  ---
+  duration_ms: 98.590667
+  type: 'test'
+  ...
+# Subtest: 普通消息排队，跨任务不能误插，用户纠正只进入对应在途回合
+ok 61 - 普通消息排队，跨任务不能误插，用户纠正只进入对应在途回合
+  ---
+  duration_ms: 61.538791
+  type: 'test'
+  ...
+# Subtest: 占用与暂停不消耗次数，跨重启重试受原上限约束，耗尽只通知一次
+ok 62 - 占用与暂停不消耗次数，跨重启重试受原上限约束，耗尽只通知一次
+  ---
+  duration_ms: 93.922667
+  type: 'test'
+  ...
+# Subtest: 接单回执迟到、绑定变化、断线以及进程崩溃都不会引起自动重做
+ok 63 - 接单回执迟到、绑定变化、断线以及进程崩溃都不会引起自动重做
+  ---
+  duration_ms: 85.950083
+  type: 'test'
+  ...
+# Subtest: T04 在原任务跨岗位整改，更新与信件原子落盘，保留最新成果并定向复验
+ok 64 - T04 在原任务跨岗位整改，更新与信件原子落盘，保留最新成果并定向复验
+  ---
+  duration_ms: 89.537583
+  type: 'test'
+  ...
+# Subtest: 特殊操作提示在独立通道内合并，纯读取，不会变成业务消息
+ok 65 - 特殊操作提示在独立通道内合并，纯读取，不会变成业务消息
+  ---
+  duration_ms: 56.857
+  type: 'test'
+  ...
+# Subtest: 不同任务的纠正互不阻塞，重试不能改投其他回合或另发新消息
+ok 66 - 不同任务的纠正互不阻塞，重试不能改投其他回合或另发新消息
+  ---
+  duration_ms: 61.336208
+  type: 'test'
+  ...
+# Subtest: 撤销、项目串线和版本变化不会唤醒成员或产生旧补差
+ok 67 - 撤销、项目串线和版本变化不会唤醒成员或产生旧补差
+  ---
+  duration_ms: 72.193791
+  type: 'test'
+  ...
+# Subtest: 定时投递和确认撤销重试均不依赖轮询，关闭后迟到结果仍回原任务
+ok 68 - 定时投递和确认撤销重试均不依赖轮询，关闭后迟到结果仍回原任务
+  ---
+  duration_ms: 58.075125
+  type: 'test'
+  ...
+# Subtest: L0 command.read 已提交不标记接单，真实协议样例逐条映射回执
+ok 69 - L0 command.read 已提交不标记接单，真实协议样例逐条映射回执
+  ---
+  duration_ms: 0.963292
+  type: 'test'
+  ...
+# Subtest: 旧工作进程、其他会话和失配成员不能确认本次消息，重试状态本身不授权重发
+ok 70 - 旧工作进程、其他会话和失配成员不能确认本次消息，重试状态本身不授权重发
+  ---
+  duration_ms: 0.464458
+  type: 'test'
+  ...
+# Subtest: 状态快照仅产生监测元数据，过期快照不得触发停工误报
+ok 71 - 状态快照仅产生监测元数据，过期快照不得触发停工误报
+  ---
+  duration_ms: 0.102959
+  type: 'test'
+  ...
+# Subtest: 静默到阈值只提醒一次，心跳不算进展，进展恢复后可重新提醒
+ok 72 - 静默到阈值只提醒一次，心跳不算进展，进展恢复后可重新提醒
+  ---
+  duration_ms: 0.622833
+  type: 'test'
+  ...
+# Subtest: 排队、重试、长任务、审批、完成、时钟回拨均不报静默
+ok 73 - 排队、重试、长任务、审批、完成、时钟回拨均不报静默
+  ---
+  duration_ms: 0.158833
+  type: 'test'
+  ...
+# Subtest: 异常不等静默超时，重复快照合并，同一尝试从待核升级到退出会提醒
+ok 74 - 异常不等静默超时，重复快照合并，同一尝试从待核升级到退出会提醒
+  ---
+  duration_ms: 0.082958
+  type: 'test'
+  ...
+# Subtest: 跨项目、任务、收件人和尝试的提醒独立
+ok 75 - 跨项目、任务、收件人和尝试的提醒独立
+  ---
+  duration_ms: 0.059167
+  type: 'test'
+  ...
+# Subtest: v2 派发、原生接单、首次输出、工具运行及结束分别投影，不采信旧尝试或别的步骤
+ok 76 - v2 派发、原生接单、首次输出、工具运行及结束分别投影，不采信旧尝试或别的步骤
+  ---
+  duration_ms: 1.253625
+  type: 'test'
+  ...
+# Subtest: v2 技术问题待核、宿主丢失、失败和主动干预分开处理，不读正文也不改板
+ok 77 - v2 技术问题待核、宿主丢失、失败和主动干预分开处理，不读正文也不改板
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+# Subtest: v2 已知等待、用户暂停、历史完成和普通队列不会触发停工告警
+ok 78 - v2 已知等待、用户暂停、历史完成和普通队列不会触发停工告警
+  ---
+  duration_ms: 0.071125
+  type: 'test'
+  ...
+# Subtest: v2 持续流式回复刷新进度，已报给 Delivery 的技术问题和待裁决事项不重复告警
+ok 79 - v2 持续流式回复刷新进度，已报给 Delivery 的技术问题和待裁决事项不重复告警
+  ---
+  duration_ms: 0.102917
+  type: 'test'
+  ...
+# Subtest: T04 retains completed work while Delivery asks the backend to repair and the reporter to retest
+ok 80 - T04 retains completed work while Delivery asks the backend to repair and the reporter to retest
+  ---
+  duration_ms: 1.502292
+  type: 'test'
+  ...
+# Subtest: failed verification and a blocked fix stay on the same issue and stale replies cannot release it
+ok 81 - failed verification and a blocked fix stay on the same issue and stale replies cannot release it
+  ---
+  duration_ms: 0.206917
+  type: 'test'
+  ...
+# Subtest: an explicit escalation carries only the pending question and its references
+ok 82 - an explicit escalation carries only the pending question and its references
+  ---
+  duration_ms: 0.09875
+  type: 'test'
+  ...
+# Subtest: only explicit scoped decisions and matching replies advance the discussion
+ok 83 - only explicit scoped decisions and matching replies advance the discussion
+  ---
+  duration_ms: 0.188375
+  type: 'test'
+  ...
+# Subtest: latest result and any newer checkpoint are selected by revision then attempt, never array order
+ok 84 - latest result and any newer checkpoint are selected by revision then attempt, never array order
+  ---
+  duration_ms: 0.166375
+  type: 'test'
+  ...
+# Subtest: only selected evidence and public text are sent to the repair worker
+ok 85 - only selected evidence and public text are sent to the repair worker
+  ---
+  duration_ms: 0.061709
+  type: 'test'
+  ...
+# Subtest: v2 read-only import uses actual completed evidence, never the stale continuation
+ok 86 - v2 read-only import uses actual completed evidence, never the stale continuation
+  ---
+  duration_ms: 0.346375
+  type: 'test'
+  ...
+# Subtest: 提取明确的交接字段与单条知识，保留原文和类型
+ok 87 - 提取明确的交接字段与单条知识，保留原文和类型
+  ---
+  duration_ms: 2.407583
+  type: 'test'
+  ...
+# Subtest: 不从普通叙述、提问、推断、引用、示例、代码和敏感数据写入事实
+ok 88 - 不从普通叙述、提问、推断、引用、示例、代码和敏感数据写入事实
+  ---
+  duration_ms: 0.317333
+  type: 'test'
+  ...
+# Subtest: 建议中文、英文及双语主题合并，保留来源顺序和全部原记录
+ok 89 - 建议中文、英文及双语主题合并，保留来源顺序和全部原记录
+  ---
+  duration_ms: 5.364167
+  type: 'test'
+  ...
+# Subtest: 仅通用词、跨岗位、过期、数值或设备版本有差异时不合并
+ok 90 - 仅通用词、跨岗位、过期、数值或设备版本有差异时不合并
+  ---
+  duration_ms: 0.520584
+  type: 'test'
+  ...
+# Subtest: T04/T07: notify before the impact check completes, keep conflicts isolated and never silently substitute
+ok 91 - T04/T07: notify before the impact check completes, keep conflicts isolated and never silently substitute
+  ---
+  duration_ms: 615.819791
+  type: 'test'
+  ...
+# Subtest: a consultation wakes the named teammate, one reply returns and no third turn is generated
+ok 92 - a consultation wakes the named teammate, one reply returns and no third turn is generated
+  ---
+  duration_ms: 211.581791
+  type: 'test'
+  ...
+# Subtest: 10-minute Project deadline, decision approve
+ok 93 - 10-minute Project deadline, decision approve
+  ---
+  duration_ms: 188.049084
+  type: 'test'
+  ...
+# Subtest: 10-minute Project deadline, decision reject
+ok 94 - 10-minute Project deadline, decision reject
+  ---
+  duration_ms: 153.247458
+  type: 'test'
+  ...
+# Subtest: 10-minute Project deadline, decision observe
+ok 95 - 10-minute Project deadline, decision observe
+  ---
+  duration_ms: 175.524875
+  type: 'test'
+  ...
+# Subtest: 10-minute Project deadline, decision user-reject
+ok 96 - 10-minute Project deadline, decision user-reject
+  ---
+  duration_ms: 133.630625
+  type: 'test'
+  ...
+# Subtest: Project ruling resumes the original step once: escalated
+ok 97 - Project ruling resumes the original step once: escalated
+  ---
+  duration_ms: 224.402667
+  type: 'test'
+  ...
+# Subtest: Project ruling resumes the original step once: second-failure
+ok 98 - Project ruling resumes the original step once: second-failure
+  ---
+  duration_ms: 207.49075
+  type: 'test'
+  ...
+# Subtest: Project ruling resumes the original step once: user-reply
+ok 99 - Project ruling resumes the original step once: user-reply
+  ---
+  duration_ms: 236.970708
+  type: 'test'
+  ...
+# Subtest: 单人镜像、三行未读、已读附证据，重复同步不写文件也不回流
+ok 100 - 单人镜像、三行未读、已读附证据，重复同步不写文件也不回流
+  ---
+  duration_ms: 42.411667
+  type: 'test'
+  ...
+# Subtest: 按日期取外部信，先处理后回写，镜像不重复入箱
+ok 101 - 按日期取外部信，先处理后回写，镜像不重复入箱
+  ---
+  duration_ms: 24.180416
+  type: 'test'
+  ...
+# Subtest: 人工信修改、同名占用、目录穿越和文件链接均不覆盖或跟随
+ok 102 - 人工信修改、同名占用、目录穿越和文件链接均不覆盖或跟随
+  ---
+  duration_ms: 2.371375
+  type: 'test'
+  ...
+# Subtest: 保留人工占用的同名文件，不重建本地已删的未读标记
+ok 103 - 保留人工占用的同名文件，不重建本地已删的未读标记
+  ---
+  duration_ms: 17.63475
+  type: 'test'
+  ...
+# Subtest: 镜像隐藏敏感内容，人工修改的未读标记不会被删除
+ok 104 - 镜像隐藏敏感内容，人工修改的未读标记不会被删除
+  ---
+  duration_ms: 16.853125
+  type: 'test'
+  ...
+# Subtest: archive still searchable, bounded retrieval, no cross-member or implicit fresh handoff
+ok 105 - archive still searchable, bounded retrieval, no cross-member or implicit fresh handoff
+  ---
+  duration_ms: 112.878875
+  type: 'test'
+  ...
+# Subtest: dedup does not erase an incompatible conclusion; a versioned merge retains both sources
+ok 106 - dedup does not erase an incompatible conclusion; a versioned merge retains both sources
+  ---
+  duration_ms: 49.971041
+  type: 'test'
+  ...
+# Subtest: same technical meaning and exact content gain a searchable alias; numeric changes stay separate
+ok 107 - same technical meaning and exact content gain a searchable alias; numeric changes stay separate
+  ---
+  duration_ms: 60.113917
+  type: 'test'
+  ...
+# Subtest: verified result becomes a role note; later task recalls only its own role and retires the old reference
+ok 108 - verified result becomes a role note; later task recalls only its own role and retires the old reference
+  ---
+  duration_ms: 519.207834
+  type: 'test'
+  ...
+# Subtest: invalid optional role notes and checkpoints never turn successful work into a retry
+ok 109 - invalid optional role notes and checkpoints never turn successful work into a retry
+  ---
+  duration_ms: 179.720916
+  type: 'test'
+  ...
+# Subtest: 直接咨询随事务持久化，重放和已读不再派发，不向原生队列或任务正文重复写信
+ok 110 - 直接咨询随事务持久化，重放和已读不再派发，不向原生队列或任务正文重复写信
+  ---
+  duration_ms: 54.201958
+  type: 'test'
+  ...
+# Subtest: 拒绝换正文、同类换话题、换步骤、跨任务和非名录成员，失败的批量确认整批回滚
+ok 111 - 拒绝换正文、同类换话题、换步骤、跨任务和非名录成员，失败的批量确认整批回滚
+  ---
+  duration_ms: 39.75275
+  type: 'test'
+  ...
+# Subtest: 未读按入箱顺序限条数和正文长度，未确认的剩余部分可在下一次读取
+ok 112 - 未读按入箱顺序限条数和正文长度，未确认的剩余部分可在下一次读取
+  ---
+  duration_ms: 41.577458
+  type: 'test'
+  ...
+# Subtest: 特殊提示独立持久化，同一事件合并，旧事件滚动后仍保留证据引用
+ok 113 - 特殊提示独立持久化，同一事件合并，旧事件滚动后仍保留证据引用
+  ---
+  duration_ms: 55.152208
+  type: 'test'
+  ...
+# Subtest: L1 只读监测投影 v2 步骤，静默、控制等待和送达待核区分，重复快照稳定
+ok 114 - L1 只读监测投影 v2 步骤，静默、控制等待和送达待核区分，重复快照稳定
+  ---
+  duration_ms: 47.46075
+  type: 'test'
+  ...
+# Subtest: 现有 L1 连接异常仅显示一次，v2 会话占用、重投、换人提供证据，不产生新信
+ok 115 - 现有 L1 连接异常仅显示一次，v2 会话占用、重投、换人提供证据，不产生新信
+  ---
+  duration_ms: 48.237625
+  type: 'test'
+  ...
+# Subtest: 暂停时保留未读，逐封回执不改变暂停状态，不重复生成步骤或原生投递
+ok 116 - 暂停时保留未读，逐封回执不改变暂停状态，不重复生成步骤或原生投递
+  ---
+  duration_ms: 38.206375
+  type: 'test'
+  ...
+# Subtest: L2 核清后申请跨岗，明确批准才派发差额
+ok 117 - L2 核清后申请跨岗，明确批准才派发差额
+  ---
+  duration_ms: 343.003375
+  type: 'test'
+  ...
+# Subtest: L2 核清后申请跨岗，明确批准才派发差额并回到报告者复验
+ok 118 - L2 核清后申请跨岗，明确批准才派发差额并回到报告者复验
+  ---
+  duration_ms: 432.157042
+  type: 'test'
+  ...
+# Subtest: L2 拒绝换人后退回 Delivery，原执行者仅补差，不重用已拒绝请求
+ok 119 - L2 拒绝换人后退回 Delivery，原执行者仅补差，不重用已拒绝请求
+  ---
+  duration_ms: 285.437417
+  type: 'test'
+  ...
+# Subtest: L2 替换审批依据或接手人绑定后，不派出补差
+ok 120 - L2 替换审批依据或接手人绑定后，不派出补差
+  ---
+  duration_ms: 136.36325
+  type: 'test'
+  ...
+# Subtest: L2 已批跨岗执行异常，核清后沿用原回执仅重试补差
+ok 121 - L2 已批跨岗执行异常，核清后沿用原回执仅重试补差
+  ---
+  duration_ms: 309.106792
+  type: 'test'
+  ...
+# Subtest: L2 未核清只提醒 Delivery，告警回复无权换人，核清后才可申请
+ok 122 - L2 未核清只提醒 Delivery，告警回复无权换人，核清后才可申请
+  ---
+  duration_ms: 312.629666
+  type: 'test'
+  ...
+# Subtest: L2 断线核清后由原成员原绑定原权限接续
+ok 123 - L2 断线核清后由原成员原绑定原权限接续
+  ---
+  duration_ms: 169.781709
+  type: 'test'
+  ...
+# Subtest: L2 断线核清后提出换人转交 Project，不得派工
+ok 124 - L2 断线核清后提出换人转交 Project，不得派工
+  ---
+  duration_ms: 117.867584
+  type: 'test'
+  ...
+# Subtest: L2 派发前复核用户批准记录，审批失效不得出站
+ok 125 - L2 派发前复核用户批准记录，审批失效不得出站
+  ---
+  duration_ms: 159.188375
+  type: 'test'
+  ...
+# Subtest: L2 已核清但需要裁决，升级给 Project 并继续保留原成果
+ok 126 - L2 已核清但需要裁决，升级给 Project 并继续保留原成果
+  ---
+  duration_ms: 170.778708
+  type: 'test'
+  ...
+# Subtest: L2 原会话恢复再次失败时只上报 Project，不盲重试或换人
+ok 127 - L2 原会话恢复再次失败时只上报 Project，不盲重试或换人
+  ---
+  duration_ms: 151.630625
+  type: 'test'
+  ...
+# Subtest: L2 组队按模型分级，客户端名和默认值不作为分级依据
+ok 128 - L2 组队按模型分级，客户端名和默认值不作为分级依据
+  ---
+  duration_ms: 0.790542
+  type: 'test'
+  ...
+# Subtest: L2 组队建议只给派工环节，限定本任务的成员，不额外唤醒顾问
+ok 129 - L2 组队建议只给派工环节，限定本任务的成员，不额外唤醒顾问
+  ---
+  duration_ms: 179.61725
+  type: 'test'
+  ...
+# Subtest: L2 单项只调用七次，交接绑定 Delivery 送审和独立复核
+ok 130 - L2 单项只调用七次，交接绑定 Delivery 送审和独立复核
+  ---
+  duration_ms: 192.114667
+  type: 'test'
+  ...
+# Subtest: L2 单项退修仍经 Delivery 补差和重新送审，仅交接最后通过的版本
+ok 131 - L2 单项退修仍经 Delivery 补差和重新送审，仅交接最后通过的版本
+  ---
+  duration_ms: 239.944084
+  type: 'test'
+  ...
+# Subtest: L2 单项新增独立补差步骤后恢复跨项判断
+ok 132 - L2 单项新增独立补差步骤后恢复跨项判断
+  ---
+  duration_ms: 324.76
+  type: 'test'
+  ...
+# Subtest: L2 独立小项先核验，另一项继续执行，依赖只在通过后释放
+ok 133 - L2 独立小项先核验，另一项继续执行，依赖只在通过后释放
+  ---
+  duration_ms: 340.061625
+  type: 'test'
+  ...
+# Subtest: L2 退回由 Delivery 在同一步安排补差，保留原件并重验新版，不中断独立项
+ok 134 - L2 退回由 Delivery 在同一步安排补差，保留原件并重验新版，不中断独立项
+  ---
+  duration_ms: 347.354875
+  type: 'test'
+  ...
+# Subtest: L2 联合审核只看 Delivery 指定风险和两项原件，退修后重新联验
+ok 135 - L2 联合审核只看 Delivery 指定风险和两项原件，退修后重新联验
+  ---
+  duration_ms: 508.015875
+  type: 'test'
+  ...
+# Subtest: L2 拒绝旧送审编号及范围外整改，不可跳过复核直接交付
+ok 136 - L2 拒绝旧送审编号及范围外整改，不可跳过复核直接交付
+  ---
+  duration_ms: 457.216875
+  type: 'test'
+  ...
+# Subtest: L2 小项复核期间修订另一项，改版保留已通过的审核
+ok 137 - L2 小项复核期间修订另一项，改版保留已通过的审核
+  ---
+  duration_ms: 361.652333
+  type: 'test'
+  ...
+# Subtest: L2 小项复核期间修订另一项，改版保留退修意见
+ok 138 - L2 小项复核期间修订另一项，改版保留退修意见
+  ---
+  duration_ms: 426.637791
+  type: 'test'
+  ...
+# Subtest: L2 其他小项换人待批时仍能送审，无关结果不进入送审范围
+ok 139 - L2 其他小项换人待批时仍能送审，无关结果不进入送审范围
+  ---
+  duration_ms: 201.630292
+  type: 'test'
+  ...
+# Subtest: L2 同一任务并存两个送审编号，后提交的版本不能覆盖前一个
+ok 140 - L2 同一任务并存两个送审编号，后提交的版本不能覆盖前一个
+  ---
+  duration_ms: 291.175583
+  type: 'test'
+  ...
+# Subtest: 按实际职责匹配中英文范围，通用岗位词、排除说明及姓名不产生重合
+ok 141 - 按实际职责匹配中英文范围，通用岗位词、排除说明及姓名不产生重合
+  ---
+  duration_ms: 2.895667
+  type: 'test'
+  ...
+# Subtest: 按岗位绑定识别审核交集，仅提示未明确的核心岗位或任务声明的领域
+ok 142 - 按岗位绑定识别审核交集，仅提示未明确的核心岗位或任务声明的领域
+  ---
+  duration_ms: 0.209292
+  type: 'test'
+  ...
+# Subtest: 只用最新方案的明确指派，跳过含凭据的字段，不读取个人记忆或工具授权
+ok 143 - 只用最新方案的明确指派，跳过含凭据的字段，不读取个人记忆或工具授权
+  ---
+  duration_ms: 0.164167
+  type: 'test'
+  ...
+# Subtest: 首次增员记录检查快照，重复申请复用快照，不重置计时或增加审批步骤
+ok 144 - 首次增员记录检查快照，重复申请复用快照，不重置计时或增加审批步骤
+  ---
+  duration_ms: 2.284541
+  type: 'test'
+  ...
+# Subtest: 增员先询问用户，满 10 分钟仍待明确决定，唯当前 Project 可以接手授权
+ok 145 - 增员先询问用户，满 10 分钟仍待明确决定，唯当前 Project 可以接手授权
+  ---
+  duration_ms: 49.289833
+  type: 'test'
+  ...
+# Subtest: 用户拒绝后不能由 Project 覆盖，不重复询问，不因重启或到期自动批准
+ok 146 - 用户拒绝后不能由 Project 覆盖，不重复询问，不因重启或到期自动批准
+  ---
+  duration_ms: 61.286458
+  type: 'test'
+  ...
+# Subtest: 用户到期前后均可明确答复，两端竞争只保留一个决定和一份新增授权
+ok 147 - 用户到期前后均可明确答复，两端竞争只保留一个决定和一份新增授权
+  ---
+  duration_ms: 69.160083
+  type: 'test'
+  ...
+# Subtest: 绑定项目、任务和方案版本，拒绝过期、被占用姓名或更换负责人后的旧授权
+ok 148 - 绑定项目、任务和方案版本，拒绝过期、被占用姓名或更换负责人后的旧授权
+  ---
+  duration_ms: 94.028125
+  type: 'test'
+  ...
+# Subtest: 从 Project 对话提示起算十分钟，模型自填时间和此前排队均不能缩短等待
+ok 149 - 从 Project 对话提示起算十分钟，模型自填时间和此前排队均不能缩短等待
+  ---
+  duration_ms: 70.287834
+  type: 'test'
+  ...
+# Subtest: 裁决提示与申请一一对应，拒绝回拨、未来时间、重复绑定和改写用户的答复
+ok 150 - 裁决提示与申请一一对应，拒绝回拨、未来时间、重复绑定和改写用户的答复
+  ---
+  duration_ms: 38.185625
+  type: 'test'
+  ...
+# Subtest: 成员工作区按 ID 隔离，提供短断点、计划和按日记录，不传递正文或秘密
+ok 151 - 成员工作区按 ID 隔离，提供短断点、计划和按日记录，不传递正文或秘密
+  ---
+  duration_ms: 22.552834
+  type: 'test'
+  ...
+# Subtest: 重复同步不改写，旧事件滚出后日志仍保留一次，计划随完成状态归档
+ok 152 - 重复同步不改写，旧事件滚出后日志仍保留一次，计划随完成状态归档
+  ---
+  duration_ms: 17.972833
+  type: 'test'
+  ...
+# Subtest: 完整保留手工文件、尾注和信箱，不覆盖手改过的生成段
+ok 153 - 完整保留手工文件、尾注和信箱，不覆盖手改过的生成段
+  ---
+  duration_ms: 51.194584
+  type: 'test'
+  ...
+# Subtest: 链接、硬链接和越界成员 ID 都不能写到成员目录外
+ok 154 - 链接、硬链接和越界成员 ID 都不能写到成员目录外
+  ---
+  duration_ms: 34.143333
+  type: 'test'
+  ...
+# Subtest: 个人记忆按主题分页，启动仅加载当前摘要，来源、成员和过期版本隔离
+ok 155 - 个人记忆按主题分页，启动仅加载当前摘要，来源、成员和过期版本隔离
+  ---
+  duration_ms: 20.258333
+  type: 'test'
+  ...
+# Subtest: 知识撤销及主题缩页清除旧有效内容，保留人工文件和尾注
+ok 156 - 知识撤销及主题缩页清除旧有效内容，保留人工文件和尾注
+  ---
+  duration_ms: 18.806458
+  type: 'test'
+  ...
+# Subtest: 岗位恢复只读本人当前版本，切换任务保留断点，不把已完成事项当作新指令
+ok 157 - 岗位恢复只读本人当前版本，切换任务保留断点，不把已完成事项当作新指令
+  ---
+  duration_ms: 332.464167
+  type: 'test'
+  ...
+# Subtest: 同名岗位只能按 ID 恢复，过期知识、旧版任务、他人内容都不能成为接续依据
+ok 158 - 同名岗位只能按 ID 恢复，过期知识、旧版任务、他人内容都不能成为接续依据
+  ---
+  duration_ms: 30.724667
+  type: 'test'
+  ...
+1..158
+# tests 158
+# suites 0
+# pass 158
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68699.57125

@@ -1,0 +1,139 @@
+{"file":"test/l0/contract/contract.test.js","line":12,"name":"management v1 fixtures distinguish persistence, receipt, execution and progress","outcome":"passed"}
+{"file":"test/l0/contract/contract.test.js","line":32,"name":"Swift 6 public contract type checks and replays isolated fixtures","outcome":"passed"}
+{"file":"test/l0/state/import.test.js","line":21,"name":"inspect v1 without a write and stage only the selected project, never issue a second execution right","outcome":"passed"}
+{"file":"test/l0/state/import.test.js","line":53,"name":"read v2, v3, v4 and complete journal frames without touching locks or preserving dispatch grants","outcome":"passed"}
+{"file":"test/l0/state/import.test.js","line":89,"name":"reject empty, changing, busy or linked sources without creating a staging directory","outcome":"passed"}
+{"file":"test/l0/state/import.test.js","line":106,"name":"reject concealed credentials and damaged result originals before publishing an isolated export","outcome":"passed"}
+{"file":"test/l0/state/project.test.js","line":4,"name":"one physical store with four usable seats, stable cross-home identity and strict fixture separation","outcome":"passed"}
+{"file":"test/l0/state/project.test.js","line":32,"name":"reject links, an active writer and a legacy checkpoint before any upgrade or memory mirror","outcome":"passed"}
+{"file":"test/l0/state/project.test.js","line":46,"name":"template instances are independent and replay-safe, updates use optimistic revisions","outcome":"passed"}
+{"file":"test/l0/state/project.test.js","line":87,"name":"reject history, private material and grants on templates with no registry or Store write","outcome":"passed"}
+{"file":"test/l0/state/project.test.js","line":100,"name":"members.role protects planned, paused, retrying and unresolved bindings before applying a local change","outcome":"passed"}
+{"file":"test/l0/state/sessions.test.js","line":10,"name":"preview is a local read, stale choices fail, selects and switch-back survive reopening","outcome":"passed"}
+{"file":"test/l0/state/sessions.test.js","line":37,"name":"fresh forbids old context and handoff only admits selected live revisions, including after revoke","outcome":"passed"}
+{"file":"test/l0/state/sessions.test.js","line":65,"name":"a real Host pins old stream, tools and usage while changing default, fresh and handoff stay isolated","outcome":"passed"}
+{"file":"test/l0/state/sessions.test.js","line":136,"name":"native inheritance checks an opaque completed turn and a verified fork before saving the new thread","outcome":"passed"}
+{"file":"test/l0/state/sessions.test.js","line":201,"name":"provider changes keep access scoped to the member and do not restore a revoked grant from an old session","outcome":"passed"}
+{"file":"test/l0/state/sessions.test.js","line":222,"name":"a native thread saved after a switch belongs to its original pinned room and completed attempt","outcome":"passed"}
+{"file":"test/l0/worker/checkpoint.test.js","line":22,"name":"L0-05 v3 uses the acknowledged v2 result of A after v1 interruption and keeps B intact","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":112,"name":"kill at claimed and recover twice","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":112,"name":"kill at preparing and recover twice","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":112,"name":"kill at dispatch and recover twice","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":112,"name":"kill at received and recover twice","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":112,"name":"kill at committed and recover twice","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":145,"name":"new provider during a live turn keeps the old route, receipts and task identity","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":187,"name":"v2 team flow uses all four seats and reopens only unclaimed downstream work","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":206,"name":"unclaimed task pause and step termination survive a restart and waking capacity","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":227,"name":"lost parent stops claiming, persists uncertainty and requires a scoped response to reconcile","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":252,"name":"a decision remains pending after restart without an explicit answer","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":268,"name":"worker reaps its isolated unresponsive ACP child on parent disconnect","outcome":"passed"}
+{"file":"test/l0/worker/worker.test.js","line":279,"name":"status and command queries never invoke the synthetic adapter or accept sensitive input","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":17,"name":"creation pins recipient and route, validates fields, detaches caller-owned delays","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":31,"name":"claims need the pinned session and revision and a new attempt id","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":42,"name":"dispatch, native acceptance, work, progress and completed result are distinct receipts","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":70,"name":"durable retry budget survives restart, exact deadlines, duplicates and exhaustion","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":92,"name":"retry requires definitive transient, unsent, terminated and no-effects evidence","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":109,"name":"a disputed unsent receipt cancels waiting, a permanent failure cannot renew the timer","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":125,"name":"no automatic resend after dispatch, turn confirmation, work, unknown impact or failure","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":138,"name":"a late acceptance cancels retry, including an already due timer","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":148,"name":"a late receipt for a different attempt preserves evidence and requires reconciliation","outcome":"passed"}
+{"file":"test/l1/delivery.test.js","line":163,"name":"out-of-order receipts retain confirmed work, separate conflicting turns and validate identity","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":46,"name":"真实 Store 的定向投递、全员副本、并发领取与重启去重","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":72,"name":"普通消息排队，跨任务不能误插，用户纠正只进入对应在途回合","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":92,"name":"占用与暂停不消耗次数，跨重启重试受原上限约束，耗尽只通知一次","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":126,"name":"接单回执迟到、绑定变化、断线以及进程崩溃都不会引起自动重做","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":152,"name":"T04 在原任务跨岗位整改，更新与信件原子落盘，保留最新成果并定向复验","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":183,"name":"特殊操作提示在独立通道内合并，纯读取，不会变成业务消息","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":201,"name":"不同任务的纠正互不阻塞，重试不能改投其他回合或另发新消息","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":225,"name":"撤销、项目串线和版本变化不会唤醒成员或产生旧补差","outcome":"passed"}
+{"file":"test/l1/integration.test.js","line":244,"name":"定时投递和确认撤销重试均不依赖轮询，关闭后迟到结果仍回原任务","outcome":"passed"}
+{"file":"test/l1/l0.test.js","line":12,"name":"L0 command.read 已提交不标记接单，真实协议样例逐条映射回执","outcome":"passed"}
+{"file":"test/l1/l0.test.js","line":27,"name":"旧工作进程、其他会话和失配成员不能确认本次消息，重试状态本身不授权重发","outcome":"passed"}
+{"file":"test/l1/l0.test.js","line":37,"name":"状态快照仅产生监测元数据，过期快照不得触发停工误报","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":15,"name":"静默到阈值只提醒一次，心跳不算进展，进展恢复后可重新提醒","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":28,"name":"排队、重试、长任务、审批、完成、时钟回拨均不报静默","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":39,"name":"异常不等静默超时，重复快照合并，同一尝试从待核升级到退出会提醒","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":49,"name":"跨项目、任务、收件人和尝试的提醒独立","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":71,"name":"v2 派发、原生接单、首次输出、工具运行及结束分别投影，不采信旧尝试或别的步骤","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":93,"name":"v2 技术问题待核、宿主丢失、失败和主动干预分开处理，不读正文也不改板","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":117,"name":"v2 已知等待、用户暂停、历史完成和普通队列不会触发停工告警","outcome":"passed"}
+{"file":"test/l1/monitor.test.js","line":128,"name":"v2 持续流式回复刷新进度，已报给 Delivery 的技术问题和待裁决事项不重复告警","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":25,"name":"T04 retains completed work while Delivery asks the backend to repair and the reporter to retest","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":63,"name":"failed verification and a blocked fix stay on the same issue and stale replies cannot release it","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":83,"name":"an explicit escalation carries only the pending question and its references","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":99,"name":"only explicit scoped decisions and matching replies advance the discussion","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":114,"name":"latest result and any newer checkpoint are selected by revision then attempt, never array order","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":130,"name":"only selected evidence and public text are sent to the repair worker","outcome":"passed"}
+{"file":"test/l1/repair.test.js","line":173,"name":"v2 read-only import uses actual completed evidence, never the stale continuation","outcome":"passed"}
+{"file":"test/l2/curation.test.js","line":6,"name":"提取明确的交接字段与单条知识，保留原文和类型","outcome":"passed"}
+{"file":"test/l2/curation.test.js","line":16,"name":"不从普通叙述、提问、推断、引用、示例、代码和敏感数据写入事实","outcome":"passed"}
+{"file":"test/l2/curation.test.js","line":30,"name":"建议中文、英文及双语主题合并，保留来源顺序和全部原记录","outcome":"passed"}
+{"file":"test/l2/curation.test.js","line":39,"name":"仅通用词、跨岗位、过期、数值或设备版本有差异时不合并","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":24,"name":"T04/T07: notify before the impact check completes, keep conflicts isolated and never silently substitute","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":65,"name":"a consultation wakes the named teammate, one reply returns and no third turn is generated","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":90,"name":"10-minute Project deadline, decision approve","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":90,"name":"10-minute Project deadline, decision reject","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":90,"name":"10-minute Project deadline, decision observe","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":90,"name":"10-minute Project deadline, decision user-reject","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":127,"name":"Project ruling resumes the original step once: escalated","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":127,"name":"Project ruling resumes the original step once: second-failure","outcome":"passed"}
+{"file":"test/l2/dispatch.test.js","line":127,"name":"Project ruling resumes the original step once: user-reply","outcome":"passed"}
+{"file":"test/l2/file-mail.test.js","line":29,"name":"单人镜像、三行未读、已读附证据，重复同步不写文件也不回流","outcome":"passed"}
+{"file":"test/l2/file-mail.test.js","line":48,"name":"按日期取外部信，先处理后回写，镜像不重复入箱","outcome":"passed"}
+{"file":"test/l2/file-mail.test.js","line":69,"name":"人工信修改、同名占用、目录穿越和文件链接均不覆盖或跟随","outcome":"passed"}
+{"file":"test/l2/file-mail.test.js","line":95,"name":"保留人工占用的同名文件，不重建本地已删的未读标记","outcome":"passed"}
+{"file":"test/l2/file-mail.test.js","line":108,"name":"镜像隐藏敏感内容，人工修改的未读标记不会被删除","outcome":"passed"}
+{"file":"test/l2/knowledge.test.js","line":9,"name":"archive still searchable, bounded retrieval, no cross-member or implicit fresh handoff","outcome":"passed"}
+{"file":"test/l2/knowledge.test.js","line":31,"name":"dedup does not erase an incompatible conclusion; a versioned merge retains both sources","outcome":"passed"}
+{"file":"test/l2/knowledge.test.js","line":46,"name":"same technical meaning and exact content gain a searchable alias; numeric changes stay separate","outcome":"passed"}
+{"file":"test/l2/knowledge.test.js","line":56,"name":"verified result becomes a role note; later task recalls only its own role and retires the old reference","outcome":"passed"}
+{"file":"test/l2/knowledge.test.js","line":88,"name":"invalid optional role notes and checkpoints never turn successful work into a retry","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":39,"name":"直接咨询随事务持久化，重放和已读不再派发，不向原生队列或任务正文重复写信","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":73,"name":"拒绝换正文、同类换话题、换步骤、跨任务和非名录成员，失败的批量确认整批回滚","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":101,"name":"未读按入箱顺序限条数和正文长度，未确认的剩余部分可在下一次读取","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":120,"name":"特殊提示独立持久化，同一事件合并，旧事件滚动后仍保留证据引用","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":148,"name":"L1 只读监测投影 v2 步骤，静默、控制等待和送达待核区分，重复快照稳定","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":182,"name":"现有 L1 连接异常仅显示一次，v2 会话占用、重投、换人提供证据，不产生新信","outcome":"passed"}
+{"file":"test/l2/mail.test.js","line":211,"name":"暂停时保留未读，逐封回执不改变暂停状态，不重复生成步骤或原生投递","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":50,"name":"L2 核清后申请跨岗，明确批准才派发差额","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":50,"name":"L2 核清后申请跨岗，明确批准才派发差额并回到报告者复验","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":120,"name":"L2 拒绝换人后退回 Delivery，原执行者仅补差，不重用已拒绝请求","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":147,"name":"L2 替换审批依据或接手人绑定后，不派出补差","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":162,"name":"L2 已批跨岗执行异常，核清后沿用原回执仅重试补差","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":188,"name":"L2 未核清只提醒 Delivery，告警回复无权换人，核清后才可申请","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":212,"name":"L2 断线核清后由原成员原绑定原权限接续","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":212,"name":"L2 断线核清后提出换人转交 Project，不得派工","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":248,"name":"L2 派发前复核用户批准记录，审批失效不得出站","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":267,"name":"L2 已核清但需要裁决，升级给 Project 并继续保留原成果","outcome":"passed"}
+{"file":"test/l2/repair.test.js","line":282,"name":"L2 原会话恢复再次失败时只上报 Project，不盲重试或换人","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":38,"name":"L2 组队按模型分级，客户端名和默认值不作为分级依据","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":55,"name":"L2 组队建议只给派工环节，限定本任务的成员，不额外唤醒顾问","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":72,"name":"L2 单项只调用七次，交接绑定 Delivery 送审和独立复核","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":87,"name":"L2 单项退修仍经 Delivery 补差和重新送审，仅交接最后通过的版本","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":99,"name":"L2 单项新增独立补差步骤后恢复跨项判断","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":121,"name":"L2 独立小项先核验，另一项继续执行，依赖只在通过后释放","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":148,"name":"L2 退回由 Delivery 在同一步安排补差，保留原件并重验新版，不中断独立项","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":182,"name":"L2 联合审核只看 Delivery 指定风险和两项原件，退修后重新联验","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":211,"name":"L2 拒绝旧送审编号及范围外整改，不可跳过复核直接交付","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":226,"name":"L2 小项复核期间修订另一项，改版保留已通过的审核","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":226,"name":"L2 小项复核期间修订另一项，改版保留退修意见","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":261,"name":"L2 其他小项换人待批时仍能送审，无关结果不进入送审范围","outcome":"passed"}
+{"file":"test/l2/review.test.js","line":280,"name":"L2 同一任务并存两个送审编号，后提交的版本不能覆盖前一个","outcome":"passed"}
+{"file":"test/l2/roles.test.js","line":19,"name":"按实际职责匹配中英文范围，通用岗位词、排除说明及姓名不产生重合","outcome":"passed"}
+{"file":"test/l2/roles.test.js","line":33,"name":"按岗位绑定识别审核交集，仅提示未明确的核心岗位或任务声明的领域","outcome":"passed"}
+{"file":"test/l2/roles.test.js","line":45,"name":"只用最新方案的明确指派，跳过含凭据的字段，不读取个人记忆或工具授权","outcome":"passed"}
+{"file":"test/l2/roles.test.js","line":60,"name":"首次增员记录检查快照，重复申请复用快照，不重置计时或增加审批步骤","outcome":"passed"}
+{"file":"test/l2/staff.test.js","line":44,"name":"增员先询问用户，满 10 分钟仍待明确决定，唯当前 Project 可以接手授权","outcome":"passed"}
+{"file":"test/l2/staff.test.js","line":76,"name":"用户拒绝后不能由 Project 覆盖，不重复询问，不因重启或到期自动批准","outcome":"passed"}
+{"file":"test/l2/staff.test.js","line":93,"name":"用户到期前后均可明确答复，两端竞争只保留一个决定和一份新增授权","outcome":"passed"}
+{"file":"test/l2/staff.test.js","line":110,"name":"绑定项目、任务和方案版本，拒绝过期、被占用姓名或更换负责人后的旧授权","outcome":"passed"}
+{"file":"test/l2/staff.test.js","line":139,"name":"从 Project 对话提示起算十分钟，模型自填时间和此前排队均不能缩短等待","outcome":"passed"}
+{"file":"test/l2/staff.test.js","line":175,"name":"裁决提示与申请一一对应，拒绝回拨、未来时间、重复绑定和改写用户的答复","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":22,"name":"成员工作区按 ID 隔离，提供短断点、计划和按日记录，不传递正文或秘密","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":53,"name":"重复同步不改写，旧事件滚出后日志仍保留一次，计划随完成状态归档","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":76,"name":"完整保留手工文件、尾注和信箱，不覆盖手改过的生成段","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":91,"name":"链接、硬链接和越界成员 ID 都不能写到成员目录外","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":117,"name":"个人记忆按主题分页，启动仅加载当前摘要，来源、成员和过期版本隔离","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":162,"name":"知识撤销及主题缩页清除旧有效内容，保留人工文件和尾注","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":185,"name":"岗位恢复只读本人当前版本，切换任务保留断点，不把已完成事项当作新指令","outcome":"passed"}
+{"file":"test/l2/workspace.test.js","line":225,"name":"同名岗位只能按 ID 恢复，过期知识、旧版任务、他人内容都不能成为接续依据","outcome":"passed"}

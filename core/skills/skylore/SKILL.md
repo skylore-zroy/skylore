@@ -5,11 +5,17 @@ description: 用户要求用 Skylore 组队、让 Delivery 派工、跟进 Skylo
 
 # Skylore 项目协作
 
-本对话就是发起任务的 Project。负责与用户商定方案、说明取舍和汇报。用 `"$HOME/.local/bin/skylore-team"` 调用本机服务。下文用 `$S` 代表该路径，运行前设置 `S="$HOME/.local/bin/skylore-team"`。命令返回 JSON，先检查 ok 和 data。不要用同名的共享终端命令。
+本对话就是发起任务的 Project。负责与用户商定方案、说明取舍和汇报。命令返回 JSON，先检查 ok 和 data。沿用本机连接、工具、审批与会话。使用本次安装或指定副本的入口，避免调用同名的共享终端命令。
+
+## 选择入口
+
+- macOS 安装后设置 `S="$HOME/.local/bin/skylore-team"`，下文的 `"$S"` 表示该命令。源码副本可将 S 设为仓库根目录中 skylore 脚本的绝对路径。默认使用 Dock，指定 `--headless` 可无界面启动。
+- 原生 Windows 用 PowerShell 调用安装器返回的命令绝对路径，保存为 `$S` 后用 `& $S here`。安装器在源码副本 `core/tools/windows/install-entry.ps1`，用 `powershell -NoProfile -ExecutionPolicy Bypass -File .\core\tools\windows\install-entry.ps1` 执行，标准输出即命令绝对路径；卸载用同目录 `uninstall-entry.ps1`。安装只写当前用户目录，已有不同入口或 Skill 目标时会先报冲突，不覆盖。从源码运行时，在副本根目录执行 `$Cli = (Resolve-Path -LiteralPath '.\core\l0\cli.mjs').Path`，然后在目标目录使用 `& node.exe $Cli here`。Windows 使用本机用户态后台。下文 shell 示例的 `"$S"` 换成对应的 PowerShell 入口，项目 ID 用 `$ProjectId`，避免覆盖 PowerShell 自带的 PID。完整 Windows 安装、源码入口、隔离试跑与客户端探测见[原生 Windows 接入](references/windows.md)。
+- 隔离验证时，每条命令都在子命令前加同一组 `--home`、临时目录路径和 `--fixture`。使用全新的临时项目，退出时仍带这组参数。真实任务不使用 fixture。
 
 ## 定位和组队
 
-先在目标目录运行 `"$S" here`。返回 closed 时用 `"$S" open "$root"` 打开。若未登记，结合 proposal、`"$S" connections` 和任务给出目录与初始名单，一次确认后再 open。connections 只证明本机找到了程序。默认团队含当前 Project、Delivery、独立审核和工程师，具体人员见 open 或 status 的 members。已有项目沿用原团队，用户只查进度时无需发新任务。
+先在目标目录运行 `"$S" here`。返回 closed 时用 `"$S" open "$root"` 打开。若未登记，结合 proposal、`"$S" connections` 和任务给出目录与初始名单，一次确认后再 open。connections 返回的 id 对应 providerId。用 `connections --details` 区分入口发现、配置线索和登录状态。用 `connections --details PROJECT TASK` 核对指定任务在当前会话上的成功记录，查不到证据时保留未知状态。查询不发起模型调用。详见[连接判断](references/team.md)。默认团队含当前 Project、Delivery、独立审核和工程师，具体人员见 open 或 status 的 members。已有项目沿用原团队，用户只查进度时无需发新任务。
 
 首次接手用 `"$S" role "$pid" project` 查看本岗位职责和有效记忆，按任务 ID 对齐断点。初始名单需要调整成员、职责或连接时，按 [配置团队](references/team.md) 应用已确认的名单。
 
@@ -25,6 +31,19 @@ description: 用户要求用 Skylore 组队、让 Delivery 派工、跟进 Skylo
 "$S" --id "$key" lead "$pid" - <<'JSON'
 {"goal":"实现已商定的导出功能，保留原接口","acceptance":["现有用例通过","新增导出测试通过"]}
 JSON
+```
+
+Windows 源码入口的等价写法如下。先设好同一请求号和项目 ID，中文 JSON 用无 BOM 的 UTF-8 传递。安装入口的参数与源码入口一致。
+
+```powershell
+$body = @{ goal = '实现已商定的导出功能，保留原接口'; acceptance = @('现有用例通过','新增导出测试通过') }
+$priorEncoding = $OutputEncoding
+try {
+    $OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $body | ConvertTo-Json -Depth 10 -Compress | & node.exe $Cli --id $Key lead $ProjectId -
+} finally {
+    $OutputEncoding = $priorEncoding
+}
 ```
 
 若用户要求先看方案再实施，可传 designConfirmation 为 required。保存 taskId。连接中断先查 `"$S" receipt "$pid" "$key"`。Delivery 负责拆解、派工、监督和逐项送审。旧命令 task、ask 会另外启动配置的 Project，当前会话担任 Project 时用 lead。

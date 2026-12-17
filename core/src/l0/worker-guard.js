@@ -3,13 +3,14 @@
 // The descriptor remains in this process (not the controller) through drain.
 const path=require('node:path')
 const fs=require('node:fs')
+const {checkedFile,isGone}=require('../platform')
 const {privateDir,exclusively,codeOf,check,readJSON,writeJSON}=require('./local')
 try {
   const location=path.join(process.argv[2],'.skylore')
   const existing=process.argv[3]==='existing'
   if(existing)check(fs.lstatSync(location,{throwIfNoEntry:false}),'STORE_MISSING')
   const dir=privateDir(location,!existing)
-  const st=fs.statSync(dir),identity=st.dev+'/'+st.ino
+  const st=fs.statSync(dir,{bigint:true}),identity=st.dev+'/'+st.ino
   check(!process.argv[4]||process.argv[4]===identity,'PROJECT_CHANGED')
   if(existing)check(fs.lstatSync(path.join(dir,'team-v2.json'),{throwIfNoEntry:false}),'STORE_MISSING')
   const release=exclusively(path.join(dir,'worker.lock'))
@@ -18,12 +19,11 @@ try {
   const prior=readJSON(priorFile,null)
   const residue=fs.lstatSync(lock,{throwIfNoEntry:false})
   if(residue){
-    check(residue.isFile()&&residue.nlink===1&&residue.uid===process.getuid()&&
-      (residue.mode&0o077)===0&&prior?.identity===identity&&Number.isSafeInteger(prior.pid)&&
-      prior.pid>1&&fs.readFileSync(lock,'utf8')===String(prior.pid),'LOCK_UNCONFIRMED')
-    let gone=false
-    try{process.kill(prior.pid,0)}catch(e){gone=e.code==='ESRCH'}
-    check(gone,'LOCK_UNCONFIRMED')
+    let verified
+    try{verified=checkedFile(lock)}catch{}
+    check(verified&&residue.dev===verified.dev&&residue.ino===verified.ino&&
+      prior?.identity===identity&&Number.isSafeInteger(prior.pid)&&prior.pid>1&&
+      fs.readFileSync(lock,'utf8')===String(prior.pid)&&isGone(prior.pid),'LOCK_UNCONFIRMED')
     fs.renameSync(lock,lock+'.orphan-'+require('node:crypto').randomUUID())
   }
   writeJSON(priorFile,{pid:process.pid,identity})

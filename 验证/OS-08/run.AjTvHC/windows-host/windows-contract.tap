@@ -1,0 +1,19 @@
+ok 1 - Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding
+ok 2 - Windows platform modules never load shared local, Store, Host or connect modules
+ok 3 - public selector loads windows/index.js on win32 and only falls back when it is absent
+ok 4 - wired entry launch spawns the daemon detached with only the supplied environment
+ok 5 - authentication failures reject wrong secret/instance and malformed requests before dispatch
+ok 6 - endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect
+ok 7 - missing or corrupt endpoint records fail before any connection
+ok 8 - stop never deletes a modified or unverifiable lock and reports release failure
+ok 9 - wired controller starts, serves receipt/status requests and quits releasing lock and endpoint
+ok 10 - contending controller fails LOCKED without deleting valid lock or killing unrelated processes
+ok 11 - controller process exit cleanup removes only its own endpoint and lock
+ok 12 - native Windows: wired controller start/request/receipt/status/quit with identity checks # SKIP
+ok 13 - native Windows: shared CLI start/status/hello/quit uses the public Windows entry # SKIP
+# tests 13
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0

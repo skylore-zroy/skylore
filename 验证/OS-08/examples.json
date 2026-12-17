@@ -1,0 +1,20 @@
+{
+  "README.md": {
+    "exit": 0,
+    "fixture": true,
+    "dock": false,
+    "projects": 1,
+    "released": true,
+    "unconfirmed": 0,
+    "linksLeft": 0
+  },
+  "docs/platform/rollback.md": {
+    "exit": 0,
+    "fixture": true,
+    "dock": false,
+    "projects": 1,
+    "released": true,
+    "unconfirmed": 0,
+    "linksLeft": 0
+  }
+}

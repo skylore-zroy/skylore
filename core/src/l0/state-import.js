@@ -4,8 +4,9 @@
 const fs=require('node:fs'),path=require('node:path')
 const {createHash}=require('node:crypto')
 const {Store}=require('../store')
+const {ownedDirectory}=require('../platform')
 const {digest,need,str,one,fail}=require('../v2/common')
-const {privateDir,checkedFile,writeJSON,readJSON,syncDir,fields,secret}=require('./state-files')
+const {privateDir,checkedFile,readChecked,writeJSON,readJSON,syncDir,fields,secret}=require('./state-files')
 const old='team-v1.json',file='team-v2.json',journal=file+'.journal',guard=old+'.lock'
 const names=[old,guard,file,journal]
 const unsafeKey=/^(?:api[_-]?key|secret|access[_-]?token|refresh[_-]?token|password|authorization|cookie|private[_-]?key|credentials?|token|__proto__)$/i
@@ -18,24 +19,17 @@ function checkContent(value){
 }
 function fingerprint(dir){
   const st=fs.lstatSync(dir)
-  need(st.isDirectory()&&st.uid===process.getuid(),'UNSAFE_DIRECTORY')
+  need(ownedDirectory(dir,st),'UNSAFE_DIRECTORY')
   need(!checkedFile(path.join(dir,file+'.lock'),false),'BUSY')
   const hashes={}
   let partial=false
   for(const name of names){
     const location=path.join(dir,name),info=checkedFile(location,false)
     if(!info)continue
-    const fd=fs.openSync(location,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW)
-    try{
-      const before=fs.fstatSync(fd)
-      need(info.ino===before.ino&&info.dev===before.dev,'SOURCE_CHANGED')
-      const bytes=fs.readFileSync(fd)
-      if(name===guard)need(bytes.toString()==='skylore v2 exclusive store\n','BUSY')
-      if(name===journal)partial=bytes.at(-1)!==10
-      const after=fs.fstatSync(fd)
-      need(after.ctimeMs===before.ctimeMs&&after.size===bytes.length,'SOURCE_CHANGED')
-      hashes[name]=createHash('sha256').update(bytes).digest('hex')
-    }finally{fs.closeSync(fd)}
+    const bytes=readChecked(location,info,Infinity,'SOURCE_CHANGED')
+    if(name===guard)need(bytes.toString()==='skylore v2 exclusive store\n','BUSY')
+    if(name===journal)partial=bytes.at(-1)!==10
+    hashes[name]=createHash('sha256').update(bytes).digest('hex')
   }
   need(hashes[file]||hashes[old],'NO_SOURCE')
   need(hashes[file]?hashes[guard]:!hashes[guard]&&!hashes[journal],'INCOMPLETE_SOURCE')
@@ -54,7 +48,8 @@ function inspect(source){
   const dir=fs.realpathSync(source),first=fingerprint(dir)
   let db,version,projects
   try{
-    const raw=JSON.parse(fs.readFileSync(path.join(dir,first.modern?file:old),'utf8'))
+    const location=path.join(dir,first.modern?file:old)
+    const raw=JSON.parse(readChecked(location,checkedFile(location,false),Infinity,'SOURCE_CHANGED'))
     version=raw.version
     need(first.modern?[2,3,4].includes(version):version===1,'UNSUPPORTED_VERSION')
     need((version>=3)===first.hasJournal,'INCOMPLETE_SOURCE')
@@ -138,8 +133,11 @@ function run({home,op,payload,commandId}){
   const result={stageId,sourceHash,projectId,snapshotHash:digest(snapshot),version:report.version,
     revision:report.revision,warnings:report.warnings,executable:false}
   privateDir(parent,true)
-  const tmp=fs.mkdtempSync(path.join(parent,'.pending-'))
+  const pending=fs.mkdtempSync(path.join(parent,'.pending-'))
   try{
+    // Create through the platform before writing any bytes so the ACL
+    // remains private when this staged directory is renamed.
+    const tmp=privateDir(path.join(pending,'export'),true)
     const copy=path.join(tmp,'snapshot.json'),receipt=path.join(tmp,'receipt.json')
     // Block even a different runtime home from treating this export as a project root.
     const fence=path.join(tmp,'.skylore')
@@ -154,7 +152,7 @@ function run({home,op,payload,commandId}){
     syncDir(tmp)
     fs.renameSync(tmp,dest)
     syncDir(parent)
-  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
+  }finally{fs.rmSync(pending,{recursive:true,force:true})}
   return result
 }
 module.exports={run}

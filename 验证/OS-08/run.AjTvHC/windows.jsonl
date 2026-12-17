@@ -1,0 +1,89 @@
+{"file":"test/platform/windows/clients/clients.test.js","line":68,"name":"Windows entry flat-exports OS-03 contract and three client methods without this binding","outcome":"passed"}
+{"file":"test/platform/windows/clients/clients.test.js","line":82,"name":"Windows native executables are callable while unsafe command scripts are skipped","outcome":"passed"}
+{"file":"test/platform/windows/clients/clients.test.js","line":101,"name":"simulated Windows PATH parsing handles quotes, env expansion and native-first candidates","outcome":"passed"}
+{"file":"test/platform/windows/clients/clients.test.js","line":136,"name":"recognised npm command shims dispatch to node with exact argv and reject unsafe shapes","outcome":"passed"}
+{"file":"test/platform/windows/clients/clients.test.js","line":177,"name":"spawnClient preserves spawn options, forces shell:false and ignores group on Windows","outcome":"passed"}
+{"file":"test/platform/windows/clients/clients.test.js","line":220,"name":"native PE dispatch runs a real isolated child with unmodified argv, cwd, env and stdio","outcome":"passed"}
+{"file":"test/platform/windows/contract/entry.test.js","line":18,"name":"Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding","outcome":"passed"}
+{"file":"test/platform/windows/contract/entry.test.js","line":42,"name":"Windows platform modules never load shared local, Store, Host or connect modules","outcome":"passed"}
+{"file":"test/platform/windows/contract/entry.test.js","line":66,"name":"public selector loads windows/index.js on win32 and only falls back when it is absent","outcome":"passed"}
+{"file":"test/platform/windows/contract/entry.test.js","line":105,"name":"wired entry launch spawns the daemon detached with only the supplied environment","outcome":"passed"}
+{"file":"test/platform/windows/contract/errors.test.js","line":27,"name":"authentication failures reject wrong secret/instance and malformed requests before dispatch","outcome":"passed"}
+{"file":"test/platform/windows/contract/errors.test.js","line":78,"name":"endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect","outcome":"passed"}
+{"file":"test/platform/windows/contract/errors.test.js","line":162,"name":"missing or corrupt endpoint records fail before any connection","outcome":"passed"}
+{"file":"test/platform/windows/contract/errors.test.js","line":175,"name":"stop never deletes a modified or unverifiable lock and reports release failure","outcome":"passed"}
+{"file":"test/platform/windows/contract/lifecycle.test.js","line":20,"name":"wired controller starts, serves receipt/status requests and quits releasing lock and endpoint","outcome":"passed"}
+{"file":"test/platform/windows/contract/lifecycle.test.js","line":128,"name":"contending controller fails LOCKED without deleting valid lock or killing unrelated processes","outcome":"passed"}
+{"file":"test/platform/windows/contract/lifecycle.test.js","line":176,"name":"controller process exit cleanup removes only its own endpoint and lock","outcome":"passed"}
+{"file":"test/platform/windows/installation/static.test.js","line":20,"name":"OS-05 Windows source entry wrappers stay ASCII and preserve args, stdin and exit codes","outcome":"passed"}
+{"file":"test/platform/windows/installation/static.test.js","line":54,"name":"OS-05 installer and uninstaller keep encoding, preflight ordering and user-data boundaries","outcome":"passed"}
+{"file":"test/platform/windows/installation/static.test.js","line":122,"name":"OS-05 Windows Skill reference and docs cover entries, isolation and client probing","outcome":"passed"}
+{"file":"test/platform/windows/installation/static.test.js","line":139,"name":"OS-05 native verify entry matches test files, titles, expected count and ASCII constraints","outcome":"passed"}
+{"file":"test/platform/windows/installation/static.test.js","line":177,"name":"OS-05 missing dependencies fail closed and Chinese/space discovery stays isolated","outcome":"passed"}
+{"file":"test/platform/windows/installation/static.test.js","line":217,"name":"OS-05 deliverable manifest matches current files without stale entries","outcome":"passed"}
+{"file":"test/platform/windows/runtime/background.test.js","line":7,"name":"startBackground spawns detached, captures identity, waits for readiness and exposes safe stop","outcome":"passed"}
+{"file":"test/platform/windows/runtime/background.test.js","line":44,"name":"startBackground timeout reclaims only the verified child tree","outcome":"passed"}
+{"file":"test/platform/windows/runtime/background.test.js","line":75,"name":"startBackground fails closed when the child identity cannot be captured","outcome":"passed"}
+{"file":"test/platform/windows/runtime/background.test.js","line":99,"name":"startBackground validates command, args and spawn result","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":36,"name":"OS-01 contract surface exposes all required functions","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":50,"name":"contract defaultHome, privateDir, ownedDirectory, checkedFile, protectFile and syncDir","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":97,"name":"contract exclusively binds home, instance id and process creation time","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":122,"name":"contract validateEndpoint requires pipe identity, controller lock, instance and PID","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":167,"name":"contract isGone only treats definite absence as gone","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":180,"name":"contract launch spawns the daemon detached and hidden with only the supplied env","outcome":"passed"}
+{"file":"test/platform/windows/runtime/contract.test.js","line":220,"name":"contract tracks first creation time and reclaims the held tree without partial success","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":18,"name":"lock acquire/release creates a private record and is idempotent","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":39,"name":"concurrent acquire fails with LOCKED and never modifies the live lock","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":50,"name":"a dead recorded owner is verified stale, preserved as orphan, and reclaimed","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":68,"name":"a reused PID with a different CreationDate is stale, not a live owner","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":79,"name":"live owner and unverifiable states fail closed without deleting valid locks","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":128,"name":"verifyController checks lock home, instance, PID and CreationDate before credentials","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":172,"name":"an unsafe lock file fails with UNSAFE_LOCK and is not removed","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":183,"name":"release never deletes another instance lock or a still-live lock after a lost race","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":200,"name":"store residue is reclaimed only with matching identity, content and verified dead owner","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":230,"name":"exclusively binds a release function and attachExitCleanup is safe","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":239,"name":"multiple OS processes race for the same lock: exactly one owner wins","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":279,"name":"concurrent stale takeover: only one OS process wins and a new live lock is never moved","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":347,"name":"a lock with malformed CreationDate evidence is never treated as stale or reclaimed","outcome":"passed"}
+{"file":"test/platform/windows/runtime/lock.test.js","line":391,"name":"stale takeover claim left by a dead reaper is superseded without deleting the lock","outcome":"passed"}
+{"file":"test/platform/windows/runtime/paths.test.js","line":6,"name":"defaultHome honours SKYLORE_HOME and Windows profile defaults","outcome":"passed"}
+{"file":"test/platform/windows/runtime/paths.test.js","line":20,"name":"Windows path validation accepts Chinese, spaces and UNC but rejects unsafe components","outcome":"passed"}
+{"file":"test/platform/windows/runtime/paths.test.js","line":39,"name":"Windows path validation handles extended-length prefix only when explicitly allowed","outcome":"passed"}
+{"file":"test/platform/windows/runtime/paths.test.js","line":46,"name":"path keys normalise case and trailing separators for isolation comparisons","outcome":"passed"}
+{"file":"test/platform/windows/runtime/paths.test.js","line":56,"name":"realpath comparison tolerates Windows case and extended prefix only","outcome":"passed"}
+{"file":"test/platform/windows/runtime/paths.test.js","line":64,"name":"isInside uses component boundaries and stays case-insensitive on Windows","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":10,"name":"pipe names are local, fixed-length, derived from home and user SID","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":33,"name":"endpoint records require matching home, SID, pipe, secret, instance, PID and fixture flag","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":53,"name":"endpoint reads private runtime.json only while controller.lock matches","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":83,"name":"endpoint validation fails closed on wrong pipe, corrupt JSON, unsafe ACL or unknown lock","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":119,"name":"encode and receive implement the 4-byte length framing with strict bounds","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":138,"name":"receive destroys malformed, oversized, non-UTF8 and concatenated frames","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":165,"name":"authorize requires correct secret first, then instance, then payload shape","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":217,"name":"sendRequest round-trips receipts and maps server errors with committed state","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":266,"name":"sendRequest maps connect errors to OFFLINE and post-write failures to DELIVERY_UNKNOWN","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":285,"name":"sendRequest rejects mismatched or malformed replies and destroys the connection","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":303,"name":"listenPipe validates names, reports PIPE_BUSY and never unlinks a filesystem node","outcome":"passed"}
+{"file":"test/platform/windows/runtime/pipe.test.js","line":334,"name":"requestEndpoint validates controller identity before sending any credentials","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":9,"name":"process identity compares full FILETIME strings without precision loss","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":23,"name":"probeProcess distinguishes alive, stale, gone, unverified and query failure","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":42,"name":"processStartOf caches only the current process and fails closed on missing identity","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":60,"name":"collectTree orders descendants before parents and excludes unrelated, reused and protected PIDs","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":103,"name":"terminateTree kills verified descendants before the root and leaves unrelated processes alone","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":135,"name":"terminateTree refuses unverified roots, protects self and honours PID reuse","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":168,"name":"terminateTree re-verifies before kill and reports changed or failed children","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":214,"name":"terminateTree fails closed when a descendant CreationDate is missing and kills nothing","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":235,"name":"terminateTree reclaims a descendant that appears in the final pre-root snapshot","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":256,"name":"terminateTree re-snapshots to reclaim children spawned during shutdown","outcome":"passed"}
+{"file":"test/platform/windows/runtime/process.test.js","line":281,"name":"terminatePid checks CreationDate before killing and maps missing/replaced/failed cases","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":8,"name":"every PowerShell script is ASCII-only, literal-path safe and has no dynamic execution","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":39,"name":"PowerShell runner resolves the absolute system binary and passes env values only","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":63,"name":"PowerShell runner rejects non-Windows hosts and non-ASCII scripts before spawning","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":71,"name":"PowerShell runner reports timeout, exit status and malformed JSON deterministically","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":81,"name":"SID parsing and ACL/process normalisation reject malformed native output","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":94,"name":"system adapter spawns detached hidden without a shell","outcome":"passed"}
+{"file":"test/platform/windows/runtime/scripts.test.js","line":126,"name":"default adapter on a POSIX host fails closed with WINDOWS_REQUIRED","outcome":"passed"}
+{"file":"test/platform/windows/runtime/security.test.js","line":16,"name":"verifyAcl accepts only protected full-control ACLs for user, SYSTEM and Administrators","outcome":"passed"}
+{"file":"test/platform/windows/runtime/security.test.js","line":45,"name":"privateDir creates hardened nested Chinese/space directories on Windows semantics","outcome":"passed"}
+{"file":"test/platform/windows/runtime/security.test.js","line":63,"name":"privateDir rejects loose, symlinked and non-directory targets without repairing them","outcome":"passed"}
+{"file":"test/platform/windows/runtime/security.test.js","line":83,"name":"writeJSON and readJSON enforce private ACLs, hardlink count and corruption checks","outcome":"passed"}
+{"file":"test/platform/windows/runtime/security.test.js","line":125,"name":"simulated ACL model does not depend on POSIX process.getuid or mode bits","outcome":"passed"}

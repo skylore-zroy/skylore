@@ -1,7 +1,8 @@
 'use strict'
 // Public replies are the ledger. Markdown files are a rebuildable view, never
 // executable input, a second database, or a source of permissions.
-const fs=require('node:fs'),path=require('node:path'),{randomUUID}=require('node:crypto')
+const fs=require('node:fs'),path=require('node:path')
+const {projectionDir:dir,checkedFile,readChecked,publishProjection}=require('./l0/state-files')
 const {validId}=require('./native')
 const threshold=80
 const fields={progress:'进展',decision:'决策记录',next:'下一步',risk:'阻塞与风险'}
@@ -150,20 +151,13 @@ function render(p,m,s){
   '## 归档索引',show(s.archive.slice(0,30).map(d=>'- [工作记录 '+d+'](archive/'+d+'.md)')),
   '## 最近工作日志',show(s.recent.map(renderEntry))].join('\n\n')+'\n'
 }
-function dir(parent,name){
- const file=path.join(parent,name)
- if(!fs.existsSync(file))fs.mkdirSync(file,{mode:0o700})
- if(!fs.lstatSync(file).isDirectory())throw Error('记忆目录无效')
- return file
-}
 function write(file,content){
- if(fs.existsSync(file)){
-   if(!fs.lstatSync(file).isFile())throw Error('记忆文件无效')
-   if(fs.readFileSync(file,'utf8')===content)return
- }
- const tmp=file+'.'+randomUUID()
- try{fs.writeFileSync(tmp,content,{mode:0o600,flag:'wx'});fs.renameSync(tmp,file)}
- finally{fs.rmSync(tmp,{force:true})}
+ const prior=checkedFile(file,false)
+ if(prior&&readChecked(file,prior).toString('utf8')===content)return
+ publishProjection(file,content,prior,'MEMORY_CHANGED')
+}
+function prune(file){
+ if(checkedFile(file,false))fs.unlinkSync(file)
 }
 const dateFile=/^\d{4}-\d{2}-\d{2}\.md$/
 const folders=root=>fs.readdirSync(root,{withFileTypes:true}).filter(x=>x.isDirectory()&&validId(x.name)).map(x=>x.name)
@@ -175,7 +169,7 @@ function revisions(db){
    p.rooms.filter(x=>!x.privateTo).map(x=>[x.id,x.messages.length,x.messages.at(-1)?.id])])]))
 }
 function mirror(root,db,previous){
- const base=dir(root,'memory-v1'),live=new Set(),now=revisions(db)
+ const base=dir(fs.realpathSync.native(root),'memory-v1'),live=new Set(),now=revisions(db)
  for(const p of db.projects){
    if(!validId(p.id))continue
    const project=dir(base,p.id)
@@ -198,20 +192,20 @@ function mirror(root,db,previous){
      if(groups.size||fs.existsSync(path.join(home,'archive'))){
        const archive=dir(home,'archive')
        for(const [name,rows] of groups)write(path.join(archive,name),rows.join('\n\n')+'\n')
-       for(const name of fs.readdirSync(archive))if(dateFile.test(name)&&!groups.has(name))fs.rmSync(path.join(archive,name),{force:true})
+       for(const name of fs.readdirSync(archive))if(dateFile.test(name)&&!groups.has(name))prune(path.join(archive,name))
      }
      write(path.join(home,'current.md'),render(p,m,s))
    }
  }
  for(const pid of folders(base)){
-   const project=path.join(base,pid)
+   const project=dir(base,pid)
    for(const mid of folders(project)){
-     const home=path.join(project,mid)
+     const home=dir(project,mid)
      if(live.has(home))continue
-     fs.rmSync(path.join(home,'current.md'),{force:true})
+     prune(path.join(home,'current.md'))
      if(fs.existsSync(path.join(home,'archive'))){
        const archive=dir(home,'archive')
-       for(const name of fs.readdirSync(archive))if(dateFile.test(name))fs.rmSync(path.join(archive,name),{force:true})
+       for(const name of fs.readdirSync(archive))if(dateFile.test(name))prune(path.join(archive,name))
        if(!fs.readdirSync(archive).length)fs.rmdirSync(archive)
      }
      if(!fs.readdirSync(home).length)fs.rmdirSync(home)

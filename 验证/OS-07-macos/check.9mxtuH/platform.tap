@@ -1,0 +1,242 @@
+TAP version 13
+# Subtest: Darwin uses absolute PATH entries, executable bits, user fallback and the active extension bundle
+ok 1 - Darwin uses absolute PATH entries, executable bits, user fallback and the active extension bundle
+  ---
+  duration_ms: 3.106917
+  type: 'test'
+  ...
+# Subtest: Codex metadata reports a configured model only from the isolated supported catalog, with no client launch
+ok 2 - Codex metadata reports a configured model only from the isolated supported catalog, with no client launch
+  ---
+  duration_ms: 1.943167
+  type: 'test'
+  ...
+# Subtest: custom CLI preserves cwd, PATH, argv and stdin and reports only a classified error
+ok 3 - custom CLI preserves cwd, PATH, argv and stdin and reports only a classified error
+  ---
+  duration_ms: 133.577708
+  type: 'test'
+  ...
+# Subtest: Claude and DeepSeek preserve native argv and only explicit full access adds the prior flags
+ok 4 - Claude and DeepSeek preserve native argv and only explicit full access adds the prior flags
+  ---
+  duration_ms: 152.546458
+  type: 'test'
+  ...
+# Subtest: Kimi ACP ignores another session and obtains only the selected one-time approval
+ok 5 - Kimi ACP ignores another session and obtains only the selected one-time approval
+  ---
+  duration_ms: 97.411791
+  type: 'test'
+  ...
+# Subtest: Codex stdio resumes the pinned thread and preserves native policy
+ok 6 - Codex stdio resumes the pinned thread and preserves native policy
+  ---
+  duration_ms: 106.280792
+  type: 'test'
+  ...
+# Subtest: Codex stdio resumes the pinned thread and preserves onRequest policy
+ok 7 - Codex stdio resumes the pinned thread and preserves onRequest policy
+  ---
+  duration_ms: 102.67325
+  type: 'test'
+  ...
+# Subtest: ordinary cancellation escalates to the owned unresponsive process group and confirms exit
+ok 8 - ordinary cancellation escalates to the owned unresponsive process group and confirms exit
+  ---
+  duration_ms: 1770.952709
+  type: 'test'
+  ...
+# Subtest: Darwin cancellation escalates after the group leader exits with inherited pipes open
+ok 9 - Darwin cancellation escalates after the group leader exits with inherited pipes open
+  ---
+  duration_ms: 1802.30125
+  type: 'test'
+  ...
+# abort to close 1601 ms, SIGTERM -> exit -> SIGKILL -> close
+# Subtest: asynchronous tree failure is reported even when the direct process has exited
+ok 10 - asynchronous tree failure is reported even when the direct process has exited
+  ---
+  duration_ms: 0.125209
+  type: 'test'
+  ...
+# Subtest: simulated Windows selector uses the merged entry, preserves the runtime-only fixture path and propagates module faults
+ok 11 - simulated Windows selector uses the merged entry, preserves the runtime-only fixture path and propagates module faults
+  ---
+  duration_ms: 4.976708
+  type: 'test'
+  ...
+# Subtest: Windows identity failure retains the worker handle and reports unconfirmed cleanup
+ok 12 - Windows identity failure retains the worker handle and reports unconfirmed cleanup
+  ---
+  duration_ms: 1.004708
+  type: 'test'
+  ...
+# Subtest: simulated Windows client receives unmodified argv, isolated environment and identity tracking before the callback
+ok 13 - simulated Windows client receives unmodified argv, isolated environment and identity tracking before the callback
+  ---
+  duration_ms: 0.104167
+  type: 'test'
+  ...
+# Subtest: a conflicting Codex access selection never starts the native peer
+ok 14 - a conflicting Codex access selection never starts the native peer
+  ---
+  duration_ms: 4.900792
+  type: 'test'
+  ...
+# Subtest: registration failure closes the input and awaits confirmed cleanup before reporting
+ok 15 - registration failure closes the input and awaits confirmed cleanup before reporting
+  ---
+  duration_ms: 8.03275
+  type: 'test'
+  ...
+# Subtest: macOS links and repository wrapper share one isolated fixture, plain connections stays compatible
+ok 16 - macOS links and repository wrapper share one isolated fixture, plain connections stays compatible
+  ---
+  duration_ms: 1125.858125
+  type: 'test'
+  ...
+# Subtest: macOS installer refuses a different existing team entry
+ok 17 - macOS installer refuses a different existing team entry
+  ---
+  duration_ms: 6.739542
+  type: 'test'
+  ...
+# Subtest: client module requires all three methods and discovery retains provider IDs
+ok 18 - client module requires all three methods and discovery retains provider IDs
+  ---
+  duration_ms: 0.182667
+  type: 'test'
+  ...
+# Subtest: configuration metadata alone cannot attest login or successful calls and paths are never returned
+ok 19 - configuration metadata alone cannot attest login or successful calls and paths are never returned
+  ---
+  duration_ms: 0.193208
+  type: 'test'
+  ...
+# Subtest: only dispatched and acknowledged success on the exact member, session and route counts
+ok 20 - only dispatched and acknowledged success on the exact member, session and route counts
+  ---
+  duration_ms: 0.146542
+  type: 'test'
+  ...
+# Subtest: a conflicting final skill is detected before installing even the first command
+ok 21 - a conflicting final skill is detected before installing even the first command
+  ---
+  duration_ms: 8.368417
+  type: 'test'
+  ...
+# Subtest: fixture discovery never requires a native client or catalog
+ok 22 - fixture discovery never requires a native client or catalog
+  ---
+  duration_ms: 0.25525
+  type: 'test'
+  ...
+# Subtest: cold CLI race converges on one controller and worker, duplicate commands commit once
+ok 23 - cold CLI race converges on one controller and worker, duplicate commands commit once
+  ---
+  duration_ms: 3273.633834
+  type: 'test'
+  ...
+# 4 starts / 3 opens / 3 submissions -> 1 owner / 1 worker / 1 task / 7 attempts
+# Subtest: project-scoped receipts and task reads remain isolated across worker restart
+ok 24 - project-scoped receipts and task reads remain isolated across worker restart
+  ---
+  duration_ms: 1863.2025
+  type: 'test'
+  ...
+# Subtest: scheduler serializes a shared file while a disjoint writer runs concurrently
+ok 25 - scheduler serializes a shared file while a disjoint writer runs concurrently
+  ---
+  duration_ms: 399.967
+  type: 'test'
+  ...
+# file / peak=2, one conflict queued, each writer entered once
+# Subtest: scheduler serializes a shared environment while a disjoint writer runs concurrently
+ok 26 - scheduler serializes a shared environment while a disjoint writer runs concurrently
+  ---
+  duration_ms: 380.6645
+  type: 'test'
+  ...
+# environment / peak=2, one conflict queued, each writer entered once
+# Subtest: L2 consultation and reply retain the pinned thread, access, tools and per-request approval
+ok 27 - L2 consultation and reply retain the pinned thread, access, tools and per-request approval
+  ---
+  duration_ms: 204.49875
+  type: 'test'
+  ...
+# Subtest: a scoped revision consumes the prior verified result without repeating an independent step
+ok 28 - a scoped revision consumes the prior verified result without repeating an independent step
+  ---
+  duration_ms: 343.459792
+  type: 'test'
+  ...
+# Subtest: T01 reads preserve event cursors, project identity, receipts, task and session bindings
+ok 29 - T01 reads preserve event cursors, project identity, receipts, task and session bindings
+  ---
+  duration_ms: 3549.77925
+  type: 'test'
+  ...
+# Subtest: T01 progress.read uses the v2 task.command envelope and filters by taskId, excluding questions
+ok 30 - T01 progress.read uses the v2 task.command envelope and filters by taskId, excluding questions
+  ---
+  duration_ms: 3566.071541
+  type: 'test'
+  ...
+# Subtest: T01 mine and l2.mine scope caller tasks by project and conversation and retain formal displayNo
+ok 31 - T01 mine and l2.mine scope caller tasks by project and conversation and retain formal displayNo
+  ---
+  duration_ms: 4465.826208
+  type: 'test'
+  ...
+# Subtest: backend is selected by the host, required methods are checked, Windows module loads without native I/O
+ok 32 - backend is selected by the host, required methods are checked, Windows module loads without native I/O
+  ---
+  duration_ms: 2.915792
+  type: 'test'
+  ...
+# Subtest: wire encoding stays length-prefixed, fragmented UTF-8 works and invalid frames never dispatch
+ok 33 - wire encoding stays length-prefixed, fragmented UTF-8 works and invalid frames never dispatch
+  ---
+  duration_ms: 1.848125
+  type: 'test'
+  ...
+# Subtest: private records reject corruption, insecure permissions, links, and malformed launch generation
+ok 34 - private records reject corruption, insecure permissions, links, and malformed launch generation
+  ---
+  duration_ms: 91.747375
+  type: 'test'
+  ...
+# Subtest: Darwin endpoint validates every identity field, preserves non-sockets, cleans up a short fallback directory
+ok 35 - Darwin endpoint validates every identity field, preserves non-sockets, cleans up a short fallback directory
+  ---
+  duration_ms: 89.515042
+  type: 'test'
+  ...
+# Subtest: Darwin lifetime lock survives contention, release and holder death without unlinking the inode
+ok 36 - Darwin lifetime lock survives contention, release and holder death without unlinking the inode
+  ---
+  duration_ms: 46.234834
+  type: 'test'
+  ...
+# Subtest: written requests are never replayed after disconnect or an unmatched receipt
+ok 37 - written requests are never replayed after disconnect or an unmatched receipt
+  ---
+  duration_ms: 64.026208
+  type: 'test'
+  ...
+# Subtest: quit is pinned to the observed instance and rejects a mismatched stop generation
+ok 38 - quit is pinned to the observed instance and rejects a mismatched stop generation
+  ---
+  duration_ms: 86.9495
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17213.55975

@@ -1,0 +1,69 @@
+OS-03-wire macOS host simulated/static verification (2026-12-17, review-fix re-run)
+Host: Darwin arm64 (macOS 26.7.3), Node v24.24.0
+Worktree: platform-core (branch t02-macos-windows, base 6d5d788)
+
+Review fix applied in this re-run:
+  - core/test/platform/windows/contract/native.test.js: wrong-instance request
+    now asserts BAD_REPLY on the client and inspects the raw server frame for
+    error:'STALE_INSTANCE', committed:false, matching requestId and the
+    controller's own instanceId, with no dispatch; runCli timeout 120s and
+    waitUntil timeouts 30s for slower native Windows hosts.
+  - core/test/platform/windows/contract/errors.test.js: raw STALE_INSTANCE
+    check also asserts ok:false, requestId and reply instanceId.
+  - core/src/platform/windows/adapter/index.js: comment clarifying that
+    entry.contract is the runtime default-adapter contract while injected
+    callers use the returned contract / entry._contract.
+  - docs/platform/OS-03-wire.md and 验证/OS-03-wire/README.md updated.
+
+Command:
+  bash 验证/OS-03-wire/verify-macos.sh
+Evidence directory:
+  验证/OS-03-wire/run.D0wdn5/
+  (contract.tap, runtime.tap, platform-contract.tap, clients.tap, *.err)
+Prior evidence kept:
+  验证/OS-03-wire/run.Muse3f/
+
+Results:
+  PASS contract           tests 13 | pass 11 | fail 0 | cancelled 0 | skipped 2 | todo 0
+  PASS runtime            tests 71 | pass 66 | fail 0 | cancelled 0 | skipped 5 | todo 0
+  PASS platform-contract  tests 10 | pass 10 | fail 0 | cancelled 0 | skipped 0 | todo 0
+  PASS clients            tests 11 | pass  6 | fail 0 | cancelled 0 | skipped 5 | todo 0
+  exit 0
+
+Contract suite test names (run.D0wdn5/contract.tap):
+  ok 1  Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding
+  ok 2  Windows platform modules never load shared local, Store, Host or connect modules
+  ok 3  public selector loads windows/index.js on win32 and only falls back when it is absent
+  ok 4  wired entry launch spawns the daemon detached with only the supplied environment
+  ok 5  authentication failures reject wrong secret/instance and malformed requests before dispatch
+  ok 6  endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect
+  ok 7  missing or corrupt endpoint records fail before any connection
+  ok 8  stop never deletes a modified or unverifiable lock and reports release failure
+  ok 9  wired controller starts, serves receipt/status requests and quits releasing lock and endpoint
+  ok 10 contending controller fails LOCKED without deleting valid lock or killing unrelated processes
+  ok 11 controller process exit cleanup removes only its own endpoint and lock
+  ok 12 native Windows: wired controller start/request/receipt/status/quit with identity checks  # SKIP (not native Windows)
+  ok 13 native Windows: shared CLI start/status/hello/quit uses the public Windows entry        # SKIP (not native Windows)
+
+Static checks:
+  node --check: core/src/platform/windows/index.js, adapter/{index,controller,client,record}.js,
+    contract/{entry,lifecycle,errors,native}.test.js, support.cjs, fixtures/controller-exit.cjs  OK
+  bash -n 验证/OS-03-wire/verify-macos.sh  OK
+  验证/OS-03-wire/verify.ps1 pure ASCII check  OK (0 non-ASCII characters)
+  verify.ps1 required test names match contract.tap ok lines (non-native names)  OK
+  git diff --check (untracked/working tree checked)  OK
+
+Real vs simulated:
+  Real on this host: temporary files/directories with Chinese/space paths, real Node child
+    process exit cleanup fixture, real local sockets (POSIX) carrying the 4-byte frame,
+    real process.platform override in child process for selector loading, syntax checks.
+  Simulated: Windows DACL records, Win32_Process table, PowerShell calls; Windows named pipe
+    names mapped to temporary Unix sockets on POSIX (identity map on native Windows).
+    errors.test.js verifies the same BAD_REPLY + raw STALE_INSTANCE path in simulation.
+  Skipped, NOT passed: 2 native Windows contract tests, 5 OS-03 runtime native tests,
+    5 OS-05 client native tests.
+  Native Windows status: PENDING (no Windows host in this environment). verify.ps1 was not
+    executed under Windows PowerShell 5.1; only static ASCII/structure/name checks were run.
+    The corrected wrong-instance assertion is covered by the identical simulated logic path in
+    errors.test.js but has not been executed on native Windows.
+    Reproduction entry: powershell -NoProfile -ExecutionPolicy Bypass -File .\验证\OS-03-wire\verify.ps1

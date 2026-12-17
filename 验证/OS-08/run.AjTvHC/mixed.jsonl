@@ -1,0 +1,18 @@
+{"file":"test/l0/integration.test.js","line":46,"name":"L3 caller is Project per task, same project, separate callers, no extra Project calls","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":76,"name":"L3 caller receives targeted mail and submits an explicit reply without leasing the Project session","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":97,"name":"L3 caller without a client thread id can follow task receipts, requests for staffing stay explicit","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":122,"name":"L3 caller can answer pending mail after handoff and project restart","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":122,"name":"L3 caller can answer pending mail after handoff and app restart","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":159,"name":"cold race, caller exit, repeated delivery, crash isolation, recovery, stop and stale-fence checks","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":228,"name":"template instantiation uses distinct mailboxes, persistent private sessions and independent names","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":254,"name":"resource conflicts survive restart, native thread ids stay out of the index","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":292,"name":"missing project store never creates a new identity, restoring it recovers the original receipt","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":316,"name":"no provisional or sensitive registration and no cross-mode calls","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":331,"name":"cross-home race does not pin the losing provisional identity","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":346,"name":"stop during cold project initialization stays effective on next controller start","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":360,"name":"one stale inherited thread does not prevent disjoint members from reserving work","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":381,"name":"role knowledge survives restart, isolates projects, drops stale entries without model turns","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":407,"name":"startup is read-only and separates unassigned letters, roles and projects","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":441,"name":"RDK inbox imports once, user can consult, and group mail has independent receipts","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":472,"name":"new project, one approval adds one teammate, no reassignment or polling turns","outcome":"passed"}
+{"file":"test/l0/integration.test.js","line":497,"name":"live wire examples carry authentication, operation scope and correctly typed errors","outcome":"passed"}

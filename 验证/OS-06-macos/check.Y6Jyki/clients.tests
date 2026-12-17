@@ -1,0 +1,6 @@
+ok 1 - Claude and DeepSeek preserve native argv and only explicit full access adds the prior flags
+ok 2 - Kimi ACP ignores another session and obtains only the selected one-time approval
+ok 3 - Codex stdio resumes the pinned thread and preserves native policy
+ok 4 - Codex stdio resumes the pinned thread and preserves onRequest policy
+ok 5 - Darwin cancellation escalates after the group leader exits with inherited pipes open
+ok 6 - a conflicting Codex access selection never starts the native peer

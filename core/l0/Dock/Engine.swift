@@ -46,11 +46,17 @@ struct Engine: Sendable {
         background = arguments.contains("--background")
         fixture = arguments.contains("--fixture")
         var env = environment
+        // A direct app launch must isolate the service from the invoking
+        // conversation just as the CLI's platform launcher does.
+        for key in ["SKYLORE_CONVERSATION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID"] {
+            env.removeValue(forKey: key)
+        }
         if let index = arguments.firstIndex(of: "--home") {
             guard arguments.indices.contains(index + 1), !arguments[index + 1].isEmpty,
                   !arguments[index + 1].hasPrefix("-") else { throw ClientError("INVALID_HOME") }
             env["SKYLORE_HOME"] = URL(fileURLWithPath: arguments[index + 1], isDirectory: true).standardizedFileURL.path
         }
+        guard !fixture || env["SKYLORE_HOME"]?.isEmpty == false else { throw ClientError("TEST_HOME_REQUIRED") }
         self.environment = env
     }
 

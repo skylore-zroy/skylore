@@ -1,0 +1,166 @@
+layer	file	name
+darwin	test/platform/clients/client.test.js	Darwin uses absolute PATH entries, executable bits, user fallback and the active extension bundle
+darwin	test/platform/clients/client.test.js	Codex metadata reports a configured model only from the isolated supported catalog, with no client launch
+darwin	test/platform/clients/client.test.js	custom CLI preserves cwd, PATH, argv and stdin and reports only a classified error
+darwin	test/platform/clients/client.test.js	Claude and DeepSeek preserve native argv and only explicit full access adds the prior flags
+darwin	test/platform/clients/client.test.js	Kimi ACP ignores another session and obtains only the selected one-time approval
+darwin	test/platform/clients/client.test.js	Codex stdio resumes the pinned thread and preserves native policy
+darwin	test/platform/clients/client.test.js	Codex stdio resumes the pinned thread and preserves onRequest policy
+darwin	test/platform/clients/client.test.js	ordinary cancellation escalates to the owned unresponsive process group and confirms exit
+darwin	test/platform/clients/client.test.js	Darwin cancellation escalates after the group leader exits with inherited pipes open
+common	test/platform/clients/client.test.js	asynchronous tree failure is reported even when the direct process has exited
+windows-sim	test/platform/clients/client.test.js	simulated Windows selector uses the merged entry, preserves the runtime-only fixture path and propagates module faults
+windows-sim	test/platform/clients/client.test.js	Windows identity failure retains the worker handle and reports unconfirmed cleanup
+windows-sim	test/platform/clients/client.test.js	simulated Windows client receives unmodified argv, isolated environment and identity tracking before the callback
+darwin	test/platform/clients/client.test.js	a conflicting Codex access selection never starts the native peer
+darwin	test/platform/clients/client.test.js	registration failure closes the input and awaits confirmed cleanup before reporting
+darwin	test/platform/clients/entry.test.js	macOS links and repository wrapper share one isolated fixture, plain connections stays compatible
+darwin	test/platform/clients/entry.test.js	macOS installer refuses a different existing team entry
+common	test/platform/clients/entry.test.js	client module requires all three methods and discovery retains provider IDs
+common	test/platform/clients/entry.test.js	configuration metadata alone cannot attest login or successful calls and paths are never returned
+common	test/platform/clients/entry.test.js	only dispatched and acknowledged success on the exact member, session and route counts
+darwin	test/platform/clients/entry.test.js	a conflicting final skill is detected before installing even the first command
+common	test/platform/clients/entry.test.js	fixture discovery never requires a native client or catalog
+common	test/platform/common/lifecycle.test.js	cold CLI race converges on one controller and worker, duplicate commands commit once
+common	test/platform/common/lifecycle.test.js	project-scoped receipts and task reads remain isolated across worker restart
+common	test/platform/common/scheduling.test.js	scheduler serializes a shared file while a disjoint writer runs concurrently
+common	test/platform/common/scheduling.test.js	scheduler serializes a shared environment while a disjoint writer runs concurrently
+common	test/platform/common/scheduling.test.js	L2 consultation and reply retain the pinned thread, access, tools and per-request approval
+common	test/platform/common/scheduling.test.js	a scoped revision consumes the prior verified result without repeating an independent step
+common	test/platform/contract/read.test.js	T01 reads preserve event cursors, project identity, receipts, task and session bindings
+common	test/platform/contract/read.test.js	T01 progress.read uses the v2 task.command envelope and filters by taskId, excluding questions
+common	test/platform/contract/read.test.js	T01 mine and l2.mine scope caller tasks by project and conversation and retain formal displayNo
+common	test/platform/contract/runtime.test.js	backend is selected by the host, required methods are checked, Windows module loads without native I/O
+common	test/platform/contract/runtime.test.js	wire encoding stays length-prefixed, fragmented UTF-8 works and invalid frames never dispatch
+darwin	test/platform/contract/runtime.test.js	private records reject corruption, insecure permissions, links, and malformed launch generation
+darwin	test/platform/contract/runtime.test.js	Darwin endpoint validates every identity field, preserves non-sockets, cleans up a short fallback directory
+darwin	test/platform/contract/runtime.test.js	Darwin lifetime lock survives contention, release and holder death without unlinking the inode
+darwin	test/platform/contract/runtime.test.js	written requests are never replayed after disconnect or an unmatched receipt
+darwin	test/platform/contract/runtime.test.js	quit is pinned to the observed instance and rejects a mismatched stop generation
+darwin	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at accepted preserves delivery identity over two restarts
+darwin	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at claimed preserves delivery identity over two restarts
+darwin	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at received preserves delivery identity over two restarts
+darwin	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at work-committed preserves delivery identity over two restarts
+darwin	test/platform/darwin/resilience/crash.test.js	early ACP exit after initialize preserves the unresolved attempt and its original session
+darwin	test/platform/darwin/resilience/crash.test.js	controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+dock	test/platform/darwin/resilience/dock.test.js	native Dock coalesces concurrent launches, recovers one worker and exits with its daemon
+darwin	test/platform/darwin/resilience/transport.test.js	a caller lost after writing a real Unix socket frame recovers only by receipt
+darwin	test/platform/darwin/resilience/transport.test.js	reservations survive index reload and exclude physical aliases across project roots
+darwin	test/platform/darwin/runtime/files.test.js	projection rejects changed paths and preserves a human edit, including directory aliases
+darwin	test/platform/darwin/runtime/files.test.js	archive rebuild and pruning refuse linked memory files and leave the other copy intact
+darwin	test/platform/darwin/runtime/files.test.js	file mail rejects linked and oversize letters without acknowledging the marker
+darwin	test/platform/darwin/runtime/files.test.js	large mailbox payload is private, exact and cleaned up only under its original identity
+darwin	test/platform/darwin/runtime/files.test.js	store refuses a changed writer lock before committing and does not unlink a successor
+darwin	test/platform/darwin/runtime/files.test.js	a dangling checkpoint is never replaced with a new database during open or inspection
+darwin	test/platform/darwin/runtime/files.test.js	store rejects a linked checkpoint and a linked journal before replay or append
+darwin	test/platform/darwin/runtime/files.test.js	write reservations match aliases, future files, NFC and path boundaries with separate member keys
+darwin	test/platform/darwin/runtime/files.test.js	the supervisor preserves a hard-link reservation across restart and releases only the owning project
+darwin	test/platform/darwin/runtime/headless.test.js	fixture CLI inspects a legacy copy and replays a sealed import without touching its source or acquiring execution
+darwin	test/platform/darwin/runtime/headless.test.js	headless restart restores a switched session, receipt, attempts and role knowledge and releases both locks
+windows-sim	test/platform/windows/clients/clients.test.js	Windows entry flat-exports OS-03 contract and three client methods without this binding
+windows-sim	test/platform/windows/clients/clients.test.js	Windows native executables are callable while unsafe command scripts are skipped
+windows-sim	test/platform/windows/clients/clients.test.js	simulated Windows PATH parsing handles quotes, env expansion and native-first candidates
+windows-sim	test/platform/windows/clients/clients.test.js	recognised npm command shims dispatch to node with exact argv and reject unsafe shapes
+windows-sim	test/platform/windows/clients/clients.test.js	spawnClient preserves spawn options, forces shell:false and ignores group on Windows
+windows-sim	test/platform/windows/clients/clients.test.js	native PE dispatch runs a real isolated child with unmodified argv, cwd, env and stdio
+windows	test/platform/windows/clients/install.test.js	native Windows: PowerShell installer is idempotent, links Skill and preserves conflicts
+windows	test/platform/windows/clients/install.test.js	native Windows: installed entry drives isolated fixture lifecycle, stdin JSON, restart and quit
+windows	test/platform/windows/clients/install.test.js	native Windows: uninstaller removes only verified entries and conflicts fail closed
+windows	test/platform/windows/clients/native.test.js	native Windows: discovery distinguishes PE programs, safe npm shims and other scripts
+windows	test/platform/windows/clients/native.test.js	native Windows: spawnClient launches a native PE child with exact argv, cwd, env and stdio
+windows-sim	test/platform/windows/contract/entry.test.js	Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding
+windows-sim	test/platform/windows/contract/entry.test.js	Windows platform modules never load shared local, Store, Host or connect modules
+windows-sim	test/platform/windows/contract/entry.test.js	public selector loads windows/index.js on win32 and only falls back when it is absent
+windows-sim	test/platform/windows/contract/entry.test.js	wired entry launch spawns the daemon detached with only the supplied environment
+windows-sim	test/platform/windows/contract/errors.test.js	authentication failures reject wrong secret/instance and malformed requests before dispatch
+windows-sim	test/platform/windows/contract/errors.test.js	endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect
+windows-sim	test/platform/windows/contract/errors.test.js	missing or corrupt endpoint records fail before any connection
+windows-sim	test/platform/windows/contract/errors.test.js	stop never deletes a modified or unverifiable lock and reports release failure
+windows-sim	test/platform/windows/contract/lifecycle.test.js	wired controller starts, serves receipt/status requests and quits releasing lock and endpoint
+windows-sim	test/platform/windows/contract/lifecycle.test.js	contending controller fails LOCKED without deleting valid lock or killing unrelated processes
+windows-sim	test/platform/windows/contract/lifecycle.test.js	controller process exit cleanup removes only its own endpoint and lock
+windows	test/platform/windows/contract/native.test.js	native Windows: wired controller start/request/receipt/status/quit with identity checks
+windows	test/platform/windows/contract/native.test.js	native Windows: shared CLI start/status/hello/quit uses the public Windows entry
+windows	test/platform/windows/installation/native.test.js	native Windows: root source entries run isolated fixture lifecycle with Chinese paths and UTF-8 stdin
+windows	test/platform/windows/installation/native.test.js	native Windows: installer rejects missing node.exe before writing and uninstall preserves unrelated data
+windows-sim	test/platform/windows/installation/static.test.js	OS-05 Windows source entry wrappers stay ASCII and preserve args, stdin and exit codes
+windows-sim	test/platform/windows/installation/static.test.js	OS-05 installer and uninstaller keep encoding, preflight ordering and user-data boundaries
+windows-sim	test/platform/windows/installation/static.test.js	OS-05 Windows Skill reference and docs cover entries, isolation and client probing
+windows-sim	test/platform/windows/installation/static.test.js	OS-05 native verify entry matches test files, titles, expected count and ASCII constraints
+windows-sim	test/platform/windows/installation/static.test.js	OS-05 missing dependencies fail closed and Chinese/space discovery stays isolated
+windows-sim	test/platform/windows/installation/static.test.js	OS-05 deliverable manifest matches current files without stale entries
+windows-sim	test/platform/windows/runtime/background.test.js	startBackground spawns detached, captures identity, waits for readiness and exposes safe stop
+windows-sim	test/platform/windows/runtime/background.test.js	startBackground timeout reclaims only the verified child tree
+windows-sim	test/platform/windows/runtime/background.test.js	startBackground fails closed when the child identity cannot be captured
+windows-sim	test/platform/windows/runtime/background.test.js	startBackground validates command, args and spawn result
+windows-sim	test/platform/windows/runtime/contract.test.js	OS-01 contract surface exposes all required functions
+windows-sim	test/platform/windows/runtime/contract.test.js	contract defaultHome, privateDir, ownedDirectory, checkedFile, protectFile and syncDir
+windows-sim	test/platform/windows/runtime/contract.test.js	contract exclusively binds home, instance id and process creation time
+windows-sim	test/platform/windows/runtime/contract.test.js	contract validateEndpoint requires pipe identity, controller lock, instance and PID
+windows-sim	test/platform/windows/runtime/contract.test.js	contract isGone only treats definite absence as gone
+windows-sim	test/platform/windows/runtime/contract.test.js	contract launch spawns the daemon detached and hidden with only the supplied env
+windows-sim	test/platform/windows/runtime/contract.test.js	contract tracks first creation time and reclaims the held tree without partial success
+windows-sim	test/platform/windows/runtime/lock.test.js	lock acquire/release creates a private record and is idempotent
+windows-sim	test/platform/windows/runtime/lock.test.js	concurrent acquire fails with LOCKED and never modifies the live lock
+windows-sim	test/platform/windows/runtime/lock.test.js	a dead recorded owner is verified stale, preserved as orphan, and reclaimed
+windows-sim	test/platform/windows/runtime/lock.test.js	a reused PID with a different CreationDate is stale, not a live owner
+windows-sim	test/platform/windows/runtime/lock.test.js	live owner and unverifiable states fail closed without deleting valid locks
+windows-sim	test/platform/windows/runtime/lock.test.js	verifyController checks lock home, instance, PID and CreationDate before credentials
+windows-sim	test/platform/windows/runtime/lock.test.js	an unsafe lock file fails with UNSAFE_LOCK and is not removed
+windows-sim	test/platform/windows/runtime/lock.test.js	release never deletes another instance lock or a still-live lock after a lost race
+windows-sim	test/platform/windows/runtime/lock.test.js	store residue is reclaimed only with matching identity, content and verified dead owner
+windows-sim	test/platform/windows/runtime/lock.test.js	exclusively binds a release function and attachExitCleanup is safe
+windows-sim	test/platform/windows/runtime/lock.test.js	multiple OS processes race for the same lock: exactly one owner wins
+windows-sim	test/platform/windows/runtime/lock.test.js	concurrent stale takeover: only one OS process wins and a new live lock is never moved
+windows-sim	test/platform/windows/runtime/lock.test.js	a lock with malformed CreationDate evidence is never treated as stale or reclaimed
+windows-sim	test/platform/windows/runtime/lock.test.js	stale takeover claim left by a dead reaper is superseded without deleting the lock
+windows	test/platform/windows/runtime/native.test.js	native Windows: private directories, files and ACL verification
+windows	test/platform/windows/runtime/native.test.js	native Windows: lock contention, crash stale verification and orphan preservation
+windows	test/platform/windows/runtime/native.test.js	native Windows: named pipe auth, framing and concurrent requests
+windows	test/platform/windows/runtime/native.test.js	native Windows: background start, process tree reclaim and unrelated process protection
+windows	test/platform/windows/runtime/native.test.js	native Windows: OS-01 contract adapter surface
+windows-sim	test/platform/windows/runtime/paths.test.js	defaultHome honours SKYLORE_HOME and Windows profile defaults
+windows-sim	test/platform/windows/runtime/paths.test.js	Windows path validation accepts Chinese, spaces and UNC but rejects unsafe components
+windows-sim	test/platform/windows/runtime/paths.test.js	Windows path validation handles extended-length prefix only when explicitly allowed
+windows-sim	test/platform/windows/runtime/paths.test.js	path keys normalise case and trailing separators for isolation comparisons
+windows-sim	test/platform/windows/runtime/paths.test.js	realpath comparison tolerates Windows case and extended prefix only
+windows-sim	test/platform/windows/runtime/paths.test.js	isInside uses component boundaries and stays case-insensitive on Windows
+windows-sim	test/platform/windows/runtime/pipe.test.js	pipe names are local, fixed-length, derived from home and user SID
+windows-sim	test/platform/windows/runtime/pipe.test.js	endpoint records require matching home, SID, pipe, secret, instance, PID and fixture flag
+windows-sim	test/platform/windows/runtime/pipe.test.js	endpoint reads private runtime.json only while controller.lock matches
+windows-sim	test/platform/windows/runtime/pipe.test.js	endpoint validation fails closed on wrong pipe, corrupt JSON, unsafe ACL or unknown lock
+windows-sim	test/platform/windows/runtime/pipe.test.js	encode and receive implement the 4-byte length framing with strict bounds
+windows-sim	test/platform/windows/runtime/pipe.test.js	receive destroys malformed, oversized, non-UTF8 and concatenated frames
+windows-sim	test/platform/windows/runtime/pipe.test.js	authorize requires correct secret first, then instance, then payload shape
+windows-sim	test/platform/windows/runtime/pipe.test.js	sendRequest round-trips receipts and maps server errors with committed state
+windows-sim	test/platform/windows/runtime/pipe.test.js	sendRequest maps connect errors to OFFLINE and post-write failures to DELIVERY_UNKNOWN
+windows-sim	test/platform/windows/runtime/pipe.test.js	sendRequest rejects mismatched or malformed replies and destroys the connection
+windows-sim	test/platform/windows/runtime/pipe.test.js	listenPipe validates names, reports PIPE_BUSY and never unlinks a filesystem node
+windows-sim	test/platform/windows/runtime/pipe.test.js	requestEndpoint validates controller identity before sending any credentials
+windows-sim	test/platform/windows/runtime/process.test.js	process identity compares full FILETIME strings without precision loss
+windows-sim	test/platform/windows/runtime/process.test.js	probeProcess distinguishes alive, stale, gone, unverified and query failure
+windows-sim	test/platform/windows/runtime/process.test.js	processStartOf caches only the current process and fails closed on missing identity
+windows-sim	test/platform/windows/runtime/process.test.js	collectTree orders descendants before parents and excludes unrelated, reused and protected PIDs
+windows-sim	test/platform/windows/runtime/process.test.js	terminateTree kills verified descendants before the root and leaves unrelated processes alone
+windows-sim	test/platform/windows/runtime/process.test.js	terminateTree refuses unverified roots, protects self and honours PID reuse
+windows-sim	test/platform/windows/runtime/process.test.js	terminateTree re-verifies before kill and reports changed or failed children
+windows-sim	test/platform/windows/runtime/process.test.js	terminateTree fails closed when a descendant CreationDate is missing and kills nothing
+windows-sim	test/platform/windows/runtime/process.test.js	terminateTree reclaims a descendant that appears in the final pre-root snapshot
+windows-sim	test/platform/windows/runtime/process.test.js	terminateTree re-snapshots to reclaim children spawned during shutdown
+windows-sim	test/platform/windows/runtime/process.test.js	terminatePid checks CreationDate before killing and maps missing/replaced/failed cases
+windows-sim	test/platform/windows/runtime/scripts.test.js	every PowerShell script is ASCII-only, literal-path safe and has no dynamic execution
+windows-sim	test/platform/windows/runtime/scripts.test.js	PowerShell runner resolves the absolute system binary and passes env values only
+windows-sim	test/platform/windows/runtime/scripts.test.js	PowerShell runner rejects non-Windows hosts and non-ASCII scripts before spawning
+windows-sim	test/platform/windows/runtime/scripts.test.js	PowerShell runner reports timeout, exit status and malformed JSON deterministically
+windows-sim	test/platform/windows/runtime/scripts.test.js	SID parsing and ACL/process normalisation reject malformed native output
+windows-sim	test/platform/windows/runtime/scripts.test.js	system adapter spawns detached hidden without a shell
+windows-sim	test/platform/windows/runtime/scripts.test.js	default adapter on a POSIX host fails closed with WINDOWS_REQUIRED
+windows-sim	test/platform/windows/runtime/security.test.js	verifyAcl accepts only protected full-control ACLs for user, SYSTEM and Administrators
+windows-sim	test/platform/windows/runtime/security.test.js	privateDir creates hardened nested Chinese/space directories on Windows semantics
+windows-sim	test/platform/windows/runtime/security.test.js	privateDir rejects loose, symlinked and non-directory targets without repairing them
+windows-sim	test/platform/windows/runtime/security.test.js	writeJSON and readJSON enforce private ACLs, hardlink count and corruption checks
+windows-sim	test/platform/windows/runtime/security.test.js	simulated ACL model does not depend on POSIX process.getuid or mode bits
+darwin	test/platform/darwin/regression/coverage.test.js	baseline order and the original Dock exception are pinned
+darwin	test/platform/darwin/regression/coverage.test.js	common selection on either host excludes Swift, native installs, Dock and POSIX-only fixtures
+darwin	test/platform/darwin/regression/coverage.test.js	a skip, missing case, duplicate, failure or replacement cannot pass coverage
+darwin	test/platform/darwin/regression/coverage.test.js	headless and foreign-platform exclusions remain visible as not run

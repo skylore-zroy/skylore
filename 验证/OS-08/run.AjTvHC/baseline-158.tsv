@@ -1,0 +1,159 @@
+id	baseline	layer	selected	outcome	file	line	name
+1	passed	common	true	passed	test/l0/contract/contract.test.js	12	management v1 fixtures distinguish persistence, receipt, execution and progress
+2	passed	darwin	true	passed	test/l0/contract/contract.test.js	32	Swift 6 public contract type checks and replays isolated fixtures
+3	passed	darwin	true	passed	test/l0/integration.test.js	46	L3 caller is Project per task, same project, separate callers, no extra Project calls
+4	passed	darwin	true	passed	test/l0/integration.test.js	76	L3 caller receives targeted mail and submits an explicit reply without leasing the Project session
+5	passed	darwin	true	passed	test/l0/integration.test.js	97	L3 caller without a client thread id can follow task receipts, requests for staffing stay explicit
+6	passed	darwin	true	passed	test/l0/integration.test.js	122	L3 caller can answer pending mail after handoff and project restart
+7	passed	darwin	true	passed	test/l0/integration.test.js	122	L3 caller can answer pending mail after handoff and app restart
+8	passed	darwin	true	passed	test/l0/integration.test.js	159	cold race, caller exit, repeated delivery, crash isolation, recovery, stop and stale-fence checks
+9	passed	darwin	true	passed	test/l0/integration.test.js	228	template instantiation uses distinct mailboxes, persistent private sessions and independent names
+10	passed	darwin	true	passed	test/l0/integration.test.js	254	resource conflicts survive restart, native thread ids stay out of the index
+11	skipped	dock	false	not_run	test/l0/integration.test.js		real Dock owner starts once, remains after CLI exits, drains its own worker and quits
+12	passed	darwin	true	passed	test/l0/integration.test.js	292	missing project store never creates a new identity, restoring it recovers the original receipt
+13	passed	darwin	true	passed	test/l0/integration.test.js	316	no provisional or sensitive registration and no cross-mode calls
+14	passed	darwin	true	passed	test/l0/integration.test.js	331	cross-home race does not pin the losing provisional identity
+15	passed	darwin	true	passed	test/l0/integration.test.js	346	stop during cold project initialization stays effective on next controller start
+16	passed	darwin	true	passed	test/l0/integration.test.js	360	one stale inherited thread does not prevent disjoint members from reserving work
+17	passed	darwin	true	passed	test/l0/integration.test.js	381	role knowledge survives restart, isolates projects, drops stale entries without model turns
+18	passed	darwin	true	passed	test/l0/integration.test.js	407	startup is read-only and separates unassigned letters, roles and projects
+19	passed	darwin	true	passed	test/l0/integration.test.js	441	RDK inbox imports once, user can consult, and group mail has independent receipts
+20	passed	darwin	true	passed	test/l0/integration.test.js	472	new project, one approval adds one teammate, no reassignment or polling turns
+21	passed	darwin	true	passed	test/l0/integration.test.js	497	live wire examples carry authentication, operation scope and correctly typed errors
+22	passed	darwin	true	passed	test/l0/state/import.test.js	21	inspect v1 without a write and stage only the selected project, never issue a second execution right
+23	passed	darwin	true	passed	test/l0/state/import.test.js	53	read v2, v3, v4 and complete journal frames without touching locks or preserving dispatch grants
+24	passed	darwin	true	passed	test/l0/state/import.test.js	89	reject empty, changing, busy or linked sources without creating a staging directory
+25	passed	darwin	true	passed	test/l0/state/import.test.js	106	reject concealed credentials and damaged result originals before publishing an isolated export
+26	passed	darwin	true	passed	test/l0/state/project.test.js	4	one physical store with four usable seats, stable cross-home identity and strict fixture separation
+27	passed	darwin	true	passed	test/l0/state/project.test.js	32	reject links, an active writer and a legacy checkpoint before any upgrade or memory mirror
+28	passed	darwin	true	passed	test/l0/state/project.test.js	46	template instances are independent and replay-safe, updates use optimistic revisions
+29	passed	darwin	true	passed	test/l0/state/project.test.js	87	reject history, private material and grants on templates with no registry or Store write
+30	passed	darwin	true	passed	test/l0/state/project.test.js	100	members.role protects planned, paused, retrying and unresolved bindings before applying a local change
+31	passed	darwin	true	passed	test/l0/state/sessions.test.js	10	preview is a local read, stale choices fail, selects and switch-back survive reopening
+32	passed	darwin	true	passed	test/l0/state/sessions.test.js	37	fresh forbids old context and handoff only admits selected live revisions, including after revoke
+33	passed	darwin	true	passed	test/l0/state/sessions.test.js	65	a real Host pins old stream, tools and usage while changing default, fresh and handoff stay isolated
+34	passed	darwin	true	passed	test/l0/state/sessions.test.js	136	native inheritance checks an opaque completed turn and a verified fork before saving the new thread
+35	passed	darwin	true	passed	test/l0/state/sessions.test.js	201	provider changes keep access scoped to the member and do not restore a revoked grant from an old session
+36	passed	darwin	true	passed	test/l0/state/sessions.test.js	222	a native thread saved after a switch belongs to its original pinned room and completed attempt
+37	passed	darwin	true	passed	test/l0/worker/checkpoint.test.js	22	L0-05 v3 uses the acknowledged v2 result of A after v1 interruption and keeps B intact
+38	passed	darwin	true	passed	test/l0/worker/worker.test.js	112	kill at claimed and recover twice
+39	passed	darwin	true	passed	test/l0/worker/worker.test.js	112	kill at preparing and recover twice
+40	passed	darwin	true	passed	test/l0/worker/worker.test.js	112	kill at dispatch and recover twice
+41	passed	darwin	true	passed	test/l0/worker/worker.test.js	112	kill at received and recover twice
+42	passed	darwin	true	passed	test/l0/worker/worker.test.js	112	kill at committed and recover twice
+43	passed	darwin	true	passed	test/l0/worker/worker.test.js	145	new provider during a live turn keeps the old route, receipts and task identity
+44	passed	darwin	true	passed	test/l0/worker/worker.test.js	187	v2 team flow uses all four seats and reopens only unclaimed downstream work
+45	passed	darwin	true	passed	test/l0/worker/worker.test.js	206	unclaimed task pause and step termination survive a restart and waking capacity
+46	passed	darwin	true	passed	test/l0/worker/worker.test.js	227	lost parent stops claiming, persists uncertainty and requires a scoped response to reconcile
+47	passed	darwin	true	passed	test/l0/worker/worker.test.js	252	a decision remains pending after restart without an explicit answer
+48	passed	darwin	true	passed	test/l0/worker/worker.test.js	268	worker reaps its isolated unresponsive ACP child on parent disconnect
+49	passed	darwin	true	passed	test/l0/worker/worker.test.js	279	status and command queries never invoke the synthetic adapter or accept sensitive input
+50	passed	common	true	passed	test/l1/delivery.test.js	17	creation pins recipient and route, validates fields, detaches caller-owned delays
+51	passed	common	true	passed	test/l1/delivery.test.js	31	claims need the pinned session and revision and a new attempt id
+52	passed	common	true	passed	test/l1/delivery.test.js	42	dispatch, native acceptance, work, progress and completed result are distinct receipts
+53	passed	common	true	passed	test/l1/delivery.test.js	70	durable retry budget survives restart, exact deadlines, duplicates and exhaustion
+54	passed	common	true	passed	test/l1/delivery.test.js	92	retry requires definitive transient, unsent, terminated and no-effects evidence
+55	passed	common	true	passed	test/l1/delivery.test.js	109	a disputed unsent receipt cancels waiting, a permanent failure cannot renew the timer
+56	passed	common	true	passed	test/l1/delivery.test.js	125	no automatic resend after dispatch, turn confirmation, work, unknown impact or failure
+57	passed	common	true	passed	test/l1/delivery.test.js	138	a late acceptance cancels retry, including an already due timer
+58	passed	common	true	passed	test/l1/delivery.test.js	148	a late receipt for a different attempt preserves evidence and requires reconciliation
+59	passed	common	true	passed	test/l1/delivery.test.js	163	out-of-order receipts retain confirmed work, separate conflicting turns and validate identity
+60	passed	common	true	passed	test/l1/integration.test.js	46	真实 Store 的定向投递、全员副本、并发领取与重启去重
+61	passed	common	true	passed	test/l1/integration.test.js	72	普通消息排队，跨任务不能误插，用户纠正只进入对应在途回合
+62	passed	common	true	passed	test/l1/integration.test.js	92	占用与暂停不消耗次数，跨重启重试受原上限约束，耗尽只通知一次
+63	passed	common	true	passed	test/l1/integration.test.js	126	接单回执迟到、绑定变化、断线以及进程崩溃都不会引起自动重做
+64	passed	common	true	passed	test/l1/integration.test.js	152	T04 在原任务跨岗位整改，更新与信件原子落盘，保留最新成果并定向复验
+65	passed	common	true	passed	test/l1/integration.test.js	183	特殊操作提示在独立通道内合并，纯读取，不会变成业务消息
+66	passed	common	true	passed	test/l1/integration.test.js	201	不同任务的纠正互不阻塞，重试不能改投其他回合或另发新消息
+67	passed	common	true	passed	test/l1/integration.test.js	225	撤销、项目串线和版本变化不会唤醒成员或产生旧补差
+68	passed	common	true	passed	test/l1/integration.test.js	244	定时投递和确认撤销重试均不依赖轮询，关闭后迟到结果仍回原任务
+69	passed	common	true	passed	test/l1/l0.test.js	12	L0 command.read 已提交不标记接单，真实协议样例逐条映射回执
+70	passed	common	true	passed	test/l1/l0.test.js	27	旧工作进程、其他会话和失配成员不能确认本次消息，重试状态本身不授权重发
+71	passed	common	true	passed	test/l1/l0.test.js	37	状态快照仅产生监测元数据，过期快照不得触发停工误报
+72	passed	common	true	passed	test/l1/monitor.test.js	15	静默到阈值只提醒一次，心跳不算进展，进展恢复后可重新提醒
+73	passed	common	true	passed	test/l1/monitor.test.js	28	排队、重试、长任务、审批、完成、时钟回拨均不报静默
+74	passed	common	true	passed	test/l1/monitor.test.js	39	异常不等静默超时，重复快照合并，同一尝试从待核升级到退出会提醒
+75	passed	common	true	passed	test/l1/monitor.test.js	49	跨项目、任务、收件人和尝试的提醒独立
+76	passed	common	true	passed	test/l1/monitor.test.js	71	v2 派发、原生接单、首次输出、工具运行及结束分别投影，不采信旧尝试或别的步骤
+77	passed	common	true	passed	test/l1/monitor.test.js	93	v2 技术问题待核、宿主丢失、失败和主动干预分开处理，不读正文也不改板
+78	passed	common	true	passed	test/l1/monitor.test.js	117	v2 已知等待、用户暂停、历史完成和普通队列不会触发停工告警
+79	passed	common	true	passed	test/l1/monitor.test.js	128	v2 持续流式回复刷新进度，已报给 Delivery 的技术问题和待裁决事项不重复告警
+80	passed	common	true	passed	test/l1/repair.test.js	25	T04 retains completed work while Delivery asks the backend to repair and the reporter to retest
+81	passed	common	true	passed	test/l1/repair.test.js	63	failed verification and a blocked fix stay on the same issue and stale replies cannot release it
+82	passed	common	true	passed	test/l1/repair.test.js	83	an explicit escalation carries only the pending question and its references
+83	passed	common	true	passed	test/l1/repair.test.js	99	only explicit scoped decisions and matching replies advance the discussion
+84	passed	common	true	passed	test/l1/repair.test.js	114	latest result and any newer checkpoint are selected by revision then attempt, never array order
+85	passed	common	true	passed	test/l1/repair.test.js	130	only selected evidence and public text are sent to the repair worker
+86	passed	common	true	passed	test/l1/repair.test.js	173	v2 read-only import uses actual completed evidence, never the stale continuation
+87	passed	common	true	passed	test/l2/curation.test.js	6	提取明确的交接字段与单条知识，保留原文和类型
+88	passed	common	true	passed	test/l2/curation.test.js	16	不从普通叙述、提问、推断、引用、示例、代码和敏感数据写入事实
+89	passed	common	true	passed	test/l2/curation.test.js	30	建议中文、英文及双语主题合并，保留来源顺序和全部原记录
+90	passed	common	true	passed	test/l2/curation.test.js	39	仅通用词、跨岗位、过期、数值或设备版本有差异时不合并
+91	passed	darwin	true	passed	test/l2/dispatch.test.js	24	T04/T07: notify before the impact check completes, keep conflicts isolated and never silently substitute
+92	passed	darwin	true	passed	test/l2/dispatch.test.js	65	a consultation wakes the named teammate, one reply returns and no third turn is generated
+93	passed	darwin	true	passed	test/l2/dispatch.test.js	90	10-minute Project deadline, decision approve
+94	passed	darwin	true	passed	test/l2/dispatch.test.js	90	10-minute Project deadline, decision reject
+95	passed	darwin	true	passed	test/l2/dispatch.test.js	90	10-minute Project deadline, decision observe
+96	passed	darwin	true	passed	test/l2/dispatch.test.js	90	10-minute Project deadline, decision user-reject
+97	passed	darwin	true	passed	test/l2/dispatch.test.js	127	Project ruling resumes the original step once: escalated
+98	passed	darwin	true	passed	test/l2/dispatch.test.js	127	Project ruling resumes the original step once: second-failure
+99	passed	darwin	true	passed	test/l2/dispatch.test.js	127	Project ruling resumes the original step once: user-reply
+100	passed	darwin	true	passed	test/l2/file-mail.test.js	29	单人镜像、三行未读、已读附证据，重复同步不写文件也不回流
+101	passed	darwin	true	passed	test/l2/file-mail.test.js	48	按日期取外部信，先处理后回写，镜像不重复入箱
+102	passed	darwin	true	passed	test/l2/file-mail.test.js	69	人工信修改、同名占用、目录穿越和文件链接均不覆盖或跟随
+103	passed	darwin	true	passed	test/l2/file-mail.test.js	95	保留人工占用的同名文件，不重建本地已删的未读标记
+104	passed	darwin	true	passed	test/l2/file-mail.test.js	108	镜像隐藏敏感内容，人工修改的未读标记不会被删除
+105	passed	darwin	true	passed	test/l2/knowledge.test.js	9	archive still searchable, bounded retrieval, no cross-member or implicit fresh handoff
+106	passed	darwin	true	passed	test/l2/knowledge.test.js	31	dedup does not erase an incompatible conclusion; a versioned merge retains both sources
+107	passed	darwin	true	passed	test/l2/knowledge.test.js	46	same technical meaning and exact content gain a searchable alias; numeric changes stay separate
+108	passed	darwin	true	passed	test/l2/knowledge.test.js	56	verified result becomes a role note; later task recalls only its own role and retires the old reference
+109	passed	darwin	true	passed	test/l2/knowledge.test.js	88	invalid optional role notes and checkpoints never turn successful work into a retry
+110	passed	common	true	passed	test/l2/mail.test.js	39	直接咨询随事务持久化，重放和已读不再派发，不向原生队列或任务正文重复写信
+111	passed	common	true	passed	test/l2/mail.test.js	73	拒绝换正文、同类换话题、换步骤、跨任务和非名录成员，失败的批量确认整批回滚
+112	passed	common	true	passed	test/l2/mail.test.js	101	未读按入箱顺序限条数和正文长度，未确认的剩余部分可在下一次读取
+113	passed	common	true	passed	test/l2/mail.test.js	120	特殊提示独立持久化，同一事件合并，旧事件滚动后仍保留证据引用
+114	passed	common	true	passed	test/l2/mail.test.js	148	L1 只读监测投影 v2 步骤，静默、控制等待和送达待核区分，重复快照稳定
+115	passed	common	true	passed	test/l2/mail.test.js	182	现有 L1 连接异常仅显示一次，v2 会话占用、重投、换人提供证据，不产生新信
+116	passed	common	true	passed	test/l2/mail.test.js	211	暂停时保留未读，逐封回执不改变暂停状态，不重复生成步骤或原生投递
+117	passed	darwin	true	passed	test/l2/repair.test.js	50	L2 核清后申请跨岗，明确批准才派发差额
+118	passed	darwin	true	passed	test/l2/repair.test.js	50	L2 核清后申请跨岗，明确批准才派发差额并回到报告者复验
+119	passed	darwin	true	passed	test/l2/repair.test.js	120	L2 拒绝换人后退回 Delivery，原执行者仅补差，不重用已拒绝请求
+120	passed	darwin	true	passed	test/l2/repair.test.js	147	L2 替换审批依据或接手人绑定后，不派出补差
+121	passed	darwin	true	passed	test/l2/repair.test.js	162	L2 已批跨岗执行异常，核清后沿用原回执仅重试补差
+122	passed	darwin	true	passed	test/l2/repair.test.js	188	L2 未核清只提醒 Delivery，告警回复无权换人，核清后才可申请
+123	passed	darwin	true	passed	test/l2/repair.test.js	212	L2 断线核清后由原成员原绑定原权限接续
+124	passed	darwin	true	passed	test/l2/repair.test.js	212	L2 断线核清后提出换人转交 Project，不得派工
+125	passed	darwin	true	passed	test/l2/repair.test.js	248	L2 派发前复核用户批准记录，审批失效不得出站
+126	passed	darwin	true	passed	test/l2/repair.test.js	267	L2 已核清但需要裁决，升级给 Project 并继续保留原成果
+127	passed	darwin	true	passed	test/l2/repair.test.js	282	L2 原会话恢复再次失败时只上报 Project，不盲重试或换人
+128	passed	darwin	true	passed	test/l2/review.test.js	38	L2 组队按模型分级，客户端名和默认值不作为分级依据
+129	passed	darwin	true	passed	test/l2/review.test.js	55	L2 组队建议只给派工环节，限定本任务的成员，不额外唤醒顾问
+130	passed	darwin	true	passed	test/l2/review.test.js	72	L2 单项只调用七次，交接绑定 Delivery 送审和独立复核
+131	passed	darwin	true	passed	test/l2/review.test.js	87	L2 单项退修仍经 Delivery 补差和重新送审，仅交接最后通过的版本
+132	passed	darwin	true	passed	test/l2/review.test.js	99	L2 单项新增独立补差步骤后恢复跨项判断
+133	passed	darwin	true	passed	test/l2/review.test.js	121	L2 独立小项先核验，另一项继续执行，依赖只在通过后释放
+134	passed	darwin	true	passed	test/l2/review.test.js	148	L2 退回由 Delivery 在同一步安排补差，保留原件并重验新版，不中断独立项
+135	passed	darwin	true	passed	test/l2/review.test.js	182	L2 联合审核只看 Delivery 指定风险和两项原件，退修后重新联验
+136	passed	darwin	true	passed	test/l2/review.test.js	211	L2 拒绝旧送审编号及范围外整改，不可跳过复核直接交付
+137	passed	darwin	true	passed	test/l2/review.test.js	226	L2 小项复核期间修订另一项，改版保留已通过的审核
+138	passed	darwin	true	passed	test/l2/review.test.js	226	L2 小项复核期间修订另一项，改版保留退修意见
+139	passed	darwin	true	passed	test/l2/review.test.js	261	L2 其他小项换人待批时仍能送审，无关结果不进入送审范围
+140	passed	darwin	true	passed	test/l2/review.test.js	280	L2 同一任务并存两个送审编号，后提交的版本不能覆盖前一个
+141	passed	common	true	passed	test/l2/roles.test.js	19	按实际职责匹配中英文范围，通用岗位词、排除说明及姓名不产生重合
+142	passed	common	true	passed	test/l2/roles.test.js	33	按岗位绑定识别审核交集，仅提示未明确的核心岗位或任务声明的领域
+143	passed	common	true	passed	test/l2/roles.test.js	45	只用最新方案的明确指派，跳过含凭据的字段，不读取个人记忆或工具授权
+144	passed	common	true	passed	test/l2/roles.test.js	60	首次增员记录检查快照，重复申请复用快照，不重置计时或增加审批步骤
+145	passed	common	true	passed	test/l2/staff.test.js	44	增员先询问用户，满 10 分钟仍待明确决定，唯当前 Project 可以接手授权
+146	passed	common	true	passed	test/l2/staff.test.js	76	用户拒绝后不能由 Project 覆盖，不重复询问，不因重启或到期自动批准
+147	passed	common	true	passed	test/l2/staff.test.js	93	用户到期前后均可明确答复，两端竞争只保留一个决定和一份新增授权
+148	passed	common	true	passed	test/l2/staff.test.js	110	绑定项目、任务和方案版本，拒绝过期、被占用姓名或更换负责人后的旧授权
+149	passed	common	true	passed	test/l2/staff.test.js	139	从 Project 对话提示起算十分钟，模型自填时间和此前排队均不能缩短等待
+150	passed	common	true	passed	test/l2/staff.test.js	175	裁决提示与申请一一对应，拒绝回拨、未来时间、重复绑定和改写用户的答复
+151	passed	darwin	true	passed	test/l2/workspace.test.js	22	成员工作区按 ID 隔离，提供短断点、计划和按日记录，不传递正文或秘密
+152	passed	darwin	true	passed	test/l2/workspace.test.js	53	重复同步不改写，旧事件滚出后日志仍保留一次，计划随完成状态归档
+153	passed	darwin	true	passed	test/l2/workspace.test.js	76	完整保留手工文件、尾注和信箱，不覆盖手改过的生成段
+154	passed	darwin	true	passed	test/l2/workspace.test.js	91	链接、硬链接和越界成员 ID 都不能写到成员目录外
+155	passed	darwin	true	passed	test/l2/workspace.test.js	117	个人记忆按主题分页，启动仅加载当前摘要，来源、成员和过期版本隔离
+156	passed	darwin	true	passed	test/l2/workspace.test.js	162	知识撤销及主题缩页清除旧有效内容，保留人工文件和尾注
+157	passed	darwin	true	passed	test/l2/workspace.test.js	185	岗位恢复只读本人当前版本，切换任务保留断点，不把已完成事项当作新指令
+158	passed	darwin	true	passed	test/l2/workspace.test.js	225	同名岗位只能按 ID 恢复，过期知识、旧版任务、他人内容都不能成为接续依据

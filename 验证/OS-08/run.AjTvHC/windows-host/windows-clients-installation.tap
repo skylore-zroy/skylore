@@ -1,0 +1,25 @@
+ok 1 - Windows entry flat-exports OS-03 contract and three client methods without this binding
+ok 2 - Windows native executables are callable while unsafe command scripts are skipped
+ok 3 - simulated Windows PATH parsing handles quotes, env expansion and native-first candidates
+ok 4 - recognised npm command shims dispatch to node with exact argv and reject unsafe shapes
+ok 5 - spawnClient preserves spawn options, forces shell:false and ignores group on Windows
+ok 6 - native PE dispatch runs a real isolated child with unmodified argv, cwd, env and stdio
+ok 7 - native Windows: PowerShell installer is idempotent, links Skill and preserves conflicts # SKIP
+ok 8 - native Windows: installed entry drives isolated fixture lifecycle, stdin JSON, restart and quit # SKIP
+ok 9 - native Windows: uninstaller removes only verified entries and conflicts fail closed # SKIP
+ok 10 - native Windows: discovery distinguishes PE programs, safe npm shims and other scripts # SKIP
+ok 11 - native Windows: spawnClient launches a native PE child with exact argv, cwd, env and stdio # SKIP
+ok 12 - native Windows: root source entries run isolated fixture lifecycle with Chinese paths and UTF-8 stdin # SKIP
+ok 13 - native Windows: installer rejects missing node.exe before writing and uninstall preserves unrelated data # SKIP
+ok 14 - OS-05 Windows source entry wrappers stay ASCII and preserve args, stdin and exit codes
+ok 15 - OS-05 installer and uninstaller keep encoding, preflight ordering and user-data boundaries
+ok 16 - OS-05 Windows Skill reference and docs cover entries, isolation and client probing
+ok 17 - OS-05 native verify entry matches test files, titles, expected count and ASCII constraints
+ok 18 - OS-05 missing dependencies fail closed and Chinese/space discovery stays isolated
+ok 19 - OS-05 deliverable manifest matches current files without stale entries
+# tests 19
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 7
+# todo 0

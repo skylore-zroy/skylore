@@ -16,17 +16,19 @@ function scope(job){
   const environments=list(job.environments??[],x=>x.normalize('NFKC').toLowerCase())
   return {writes,environments}
 }
+// Use the same comparison for declared names and physical destinations,
+// including a not-yet-created file in a project without a working directory.
+const file=x=>'file:'+(process.platform==='linux'?x:x.normalize('NFC').toLowerCase())
 // Keep both the declared name and its physical destination. An unresolved
 // symlink may still name the exact file another worker is about to create.
 function fileKeys(root,name){
   const absolute=path.resolve(root,name)
-  const file=x=>'file:'+(process.platform==='linux'?x:x.normalize('NFC').toLowerCase())
   let parent=absolute,hops=0
   const rest=[]
   for(;;){
     // For a live path use the OS-resolved target, especially when a
     // relative symlink traverses another link before a ".." component.
-    const info=fs.statSync(parent,{throwIfNoEntry:false})
+    const info=fs.statSync(parent,{bigint:true,throwIfNoEntry:false})
     if(info){
       const physical=path.join(fs.realpathSync.native(parent),...rest)
       return [file(absolute),file(physical),...(!rest.length?['inode:'+info.dev+'/'+info.ino]:[])]
@@ -50,7 +52,7 @@ function resources(p,m,profile,s={}){
   if(s.resources){
     for(const env of s.resources.environments)keys.push('environment:'+env)
     for(const name of s.resources.writes){
-      if(!p.root)keys.push('file:'+path.resolve('project',p.id,name))
+      if(!p.root)keys.push(file(path.resolve('project',p.id,name)))
       else try{keys.push(...fileKeys(p.root,name))}catch{keys.push('workspace:unconfined')}
     }
   }else if(cli){

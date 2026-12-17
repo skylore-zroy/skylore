@@ -1,31 +1,9 @@
 'use strict'
-const fs=require('node:fs')
-const os=require('node:os')
-const path=require('node:path')
-const {spawn}=require('node:child_process')
+const {executable,findCLI,startClient,stopClient}=require('./platform/common/clients')
 const {randomUUID}=require('node:crypto')
 const {str,assert}=require('./core')
 const {chatACP}=require('./acp')
 const {limit,IncompleteReply,finishCode,checkAnswer}=require('./completion')
-function executable(file){
- try{fs.accessSync(file,fs.constants.X_OK);return path.isAbsolute(file)&&fs.statSync(file).isFile()}catch{return false}
-}
-function findCLI(name){
- const home=os.homedir()
- const folders=[...(process.env.PATH||'').split(path.delimiter),path.join(home,'.local/bin'),'/opt/homebrew/bin','/usr/local/bin','/usr/bin',path.join(home,'.bun/bin'),path.join(home,'.npm-global/bin')]
- if(name==='dsh'&&process.platform==='darwin'){
-   for(const appDir of ['/Applications',path.join(home,'Applications')])
-     folders.push(path.join(appDir,'DeepSeek Harness.app/Contents/Resources/runtime/cli/bin'))
- }
- if(name==='codex')folders.push(path.join(home,'.local/share/codex/bin'))
- if(name==='kimi')folders.push(path.join(home,'.kimi/bin'))
- for(const dir of folders){
-   if(!path.isAbsolute(dir))continue
-   const file=path.join(dir,name+(process.platform==='win32'?'.exe':''))
-   if(executable(file))return file
- }
- return ''
-}
 function builtins(find=findCLI){
  return [{id:'codex',kind:'codex',name:'Codex CLI',exe:find('codex')},
          {id:'claude',kind:'claude',name:'Claude Code',exe:find('claude')},
@@ -46,8 +24,7 @@ function define(data){
  const name=str(data.name,45,'连接名称')
  if(['cli','acp'].includes(data.kind)){
    const exe=str(data.exe,1024,'可执行文件')
-   assert(path.isAbsolute(exe)&&fs.statSync(exe).isFile(),'请指定本机可执行文件的绝对路径')
-   fs.accessSync(exe,fs.constants.X_OK)
+   assert(executable(exe),'请指定本机可执行文件的绝对路径')
    const args=JSON.parse(data.args||'[]')
    assert(Array.isArray(args)&&args.length<30&&args.every(x=>typeof x==='string'&&x.length<=300&&!x.includes('\0')),'参数应为 JSON 字符串数组')
    return {id:randomUUID(),name,kind:data.kind,exe,args}
@@ -132,12 +109,6 @@ async function chatHTTP(profile,key,messages,signal,stream,request=fetch,onActiv
  assert(result.trim(),'接口没有返回文本，请检查模型是否支持 Chat Completions')
  return result
 }
-function startLocal(exe,args,cwd,onChild){
- const child=spawn(exe,args,{cwd,stdio:'pipe',shell:false,windowsHide:true,detached:process.platform!=='win32',
-  env:{...process.env,PATH:[path.dirname(exe),process.env.PATH,'/opt/homebrew/bin','/usr/local/bin'].filter(Boolean).join(path.delimiter)}})
- onChild?.(child)
- return child
-}
 // Never copy stderr to project history. It may contain prompts, account IDs and tokens.
 function explainExit(code,stderr,stdout=''){
  const line=stderr.split(/\r?\n/).filter(s=>/error|fail|invalid|denied|timed out|unsupported|unauthorized|not logged in|quota|unexpected argument|not supported|not inside a trusted/i.test(s)).slice(-8).join(' ')
@@ -157,21 +128,20 @@ function explainExit(code,stderr,stdout=''){
  return prefix+'本地程序未能返回回答，请在终端检查该工具的配置。'
 }
 function processText(exe,args,cwd,prompt,signal,onActivity,onChild){
- return new Promise((resolve,reject)=>{
-   if(signal.aborted)return reject(Error(signalError(signal)))
-   const spawned=startLocal(exe,args,cwd,onChild)
+ if(signal.aborted)return Promise.reject(Error(signalError(signal)))
+ return startClient(exe,args,{cwd,onChild},spawned=>new Promise((resolve,reject)=>{
    const out=[]
-   let bytes=0,tooLarge=false,timer
-   const kill=type=>{if(!spawned.pid)return;try{if(process.platform==='win32')spawned.kill(type);else process.kill(-spawned.pid,type)}catch{}}
-   const abort=()=>{kill('SIGTERM');timer=setTimeout(()=>kill('SIGKILL'),1600);timer.unref()}
+   let bytes=0,tooLarge=false,stopping
+   const abort=()=>{stopping??=stopClient(spawned).catch(reject)}
    signal.addEventListener('abort',abort,{once:true})
    spawned.stdout.on('data',b=>{onActivity?.();bytes+=b.length;if(bytes>4e6){if(!tooLarge)abort();tooLarge=true}else out.push(b)})
    let stderr=''
    spawned.stderr.setEncoding('utf8')
    spawned.stderr.on('data',chunk=>{stderr=(stderr+chunk).slice(-16000)})
    spawned.on('error',()=>reject(Error('无法启动本地程序，请确认可执行文件路径和权限。')))
-   spawned.on('close',(code,termination)=>{
-     signal.removeEventListener('abort',abort);clearTimeout(timer)
+   spawned.on('close',async(code,termination)=>{
+     signal.removeEventListener('abort',abort)
+     if(stopping)await stopping
      if(signal.aborted)return reject(Error(signalError(signal)))
      if(tooLarge)return reject(Error('CLI 输出超出限制。'))
      if(termination)return reject(Error('CLI 被系统信号 '+termination+' 中断，未收到完整结果。'))
@@ -181,7 +151,7 @@ function processText(exe,args,cwd,prompt,signal,onActivity,onChild){
      resolve(output.trim())
    })
    spawned.stdin.on('error',()=>{});spawned.stdin.end(prompt)
- })
+ }))
 }
 async function chatCLI(p,cwd,messages,signal,stream=()=>{},codexModel='',nativeOptions,onActivity,access,approve,onChild){
  const prompt=messages.map(m=>m.role+'\n'+m.content).join('\n\n')
@@ -189,13 +159,13 @@ async function chatCLI(p,cwd,messages,signal,stream=()=>{},codexModel='',nativeO
  if(p.kind==='kimiLocal'||p.kind==='acp'){
    const args=p.kind==='kimiLocal'?['acp']:p.args
    signal.throwIfAborted()
-   return chatACP(startLocal(p.exe,args,cwd,onChild),cwd,prompt,signal,stream,onActivity,{access,approve})
+   return startClient(p.exe,args,{cwd,onChild},child=>chatACP(child,cwd,prompt,signal,stream,onActivity,{access,approve}))
  }
  if(p.kind==='codex'){
    assert(nativeOptions,'请通过已绑定的 Codex 对话发送')
    // Both callers supply the resolved connection policy. Never silently choose between conflicting copies.
    assert(access==null||nativeOptions.access==null||access===nativeOptions.access,'Codex 连接权限参数不一致，未发送。')
-   const result=await require('./native').chat(p.exe,{...nativeOptions,access:access??nativeOptions.access,
+   const result=await require('./native').chat(p.exe,{...nativeOptions,onChild:nativeOptions.onChild??onChild,access:access??nativeOptions.access,
      approve:approve??nativeOptions.approve,cwd,model:codexModel,signal,stream,onActivity})
    nativeOptions.trace={threadId:result.threadId,turnId:result.turnId,...(result.checks?{checks:result.checks}:{}),...(result.usage?{usage:result.usage}:{})}
    return result.text

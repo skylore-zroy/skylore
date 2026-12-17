@@ -1,0 +1,24 @@
+ok 1 - scheduler serializes a shared file while a disjoint writer runs concurrently
+ok 2 - session permissions inherit project defaults and member overrides with no new tool or approval limits
+ok 3 - a scoped revision consumes the prior verified result without repeating an independent step
+ok 4 - file alias conflicts exclude hard links, directory links and case aliases across project roots after index reload
+ok 5 - native Windows: background single instance, ACL-protected records, named pipe auth and lock conflict # SKIP
+ok 6 - native Windows: PowerShell source entry runs isolated fixture lifecycle and preserves completed results across restart # SKIP
+ok 7 - real fixture worker crash at accepted preserves delivery identity over two restarts
+ok 8 - real fixture worker crash at claimed preserves delivery identity over two restarts
+ok 9 - real fixture worker crash at received preserves delivery identity over two restarts
+ok 10 - real fixture worker crash at work-committed preserves delivery identity over two restarts
+ok 11 - early ACP exit after initialize preserves the unresolved attempt and its original session
+ok 12 - controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+ok 13 - simulated Windows controllers: concurrent starts elect one owner and leave independent homes and processes parallel
+ok 14 - simulated Windows named pipe: lost frames, bad auth and partial writes keep one dispatch and clean ownership
+ok 15 - OS-06 Windows verification entry stays ASCII and lists every delivered test
+ok 16 - OS-06 deliverable manifest matches current files without stale entries
+ok 17 - a caller lost after writing a request frame recovers only through its receipt
+ok 18 - projects and tasks stay isolated across worker restart with sessions and receipts preserved
+# tests 18
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0

@@ -1,0 +1,24 @@
+{"file":"test/platform/darwin/regression/coverage.test.js","line":7,"name":"baseline order and the original Dock exception are pinned","outcome":"passed"}
+{"file":"test/platform/darwin/regression/coverage.test.js","line":19,"name":"common selection on either host excludes Swift, native installs, Dock and POSIX-only fixtures","outcome":"passed"}
+{"file":"test/platform/darwin/regression/coverage.test.js","line":31,"name":"a skip, missing case, duplicate, failure or replacement cannot pass coverage","outcome":"passed"}
+{"file":"test/platform/darwin/regression/coverage.test.js","line":43,"name":"headless and foreign-platform exclusions remain visible as not run","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/crash.test.js","line":62,"name":"real fixture worker crash at accepted preserves delivery identity over two restarts","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/crash.test.js","line":62,"name":"real fixture worker crash at claimed preserves delivery identity over two restarts","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/crash.test.js","line":62,"name":"real fixture worker crash at received preserves delivery identity over two restarts","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/crash.test.js","line":62,"name":"real fixture worker crash at work-committed preserves delivery identity over two restarts","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/crash.test.js","line":149,"name":"early ACP exit after initialize preserves the unresolved attempt and its original session","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/crash.test.js","line":171,"name":"controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/dock.test.js","line":7,"name":"native Dock coalesces concurrent launches, recovers one worker and exits with its daemon","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/transport.test.js","line":12,"name":"a caller lost after writing a real Unix socket frame recovers only by receipt","outcome":"passed"}
+{"file":"test/platform/darwin/resilience/transport.test.js","line":39,"name":"reservations survive index reload and exclude physical aliases across project roots","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":16,"name":"projection rejects changed paths and preserves a human edit, including directory aliases","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":31,"name":"archive rebuild and pruning refuse linked memory files and leave the other copy intact","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":44,"name":"file mail rejects linked and oversize letters without acknowledging the marker","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":58,"name":"large mailbox payload is private, exact and cleaned up only under its original identity","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":80,"name":"store refuses a changed writer lock before committing and does not unlink a successor","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":92,"name":"a dangling checkpoint is never replaced with a new database during open or inspection","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":100,"name":"store rejects a linked checkpoint and a linked journal before replay or append","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":114,"name":"write reservations match aliases, future files, NFC and path boundaries with separate member keys","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/files.test.js","line":135,"name":"the supervisor preserves a hard-link reservation across restart and releases only the owning project","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/headless.test.js","line":31,"name":"fixture CLI inspects a legacy copy and replays a sealed import without touching its source or acquiring execution","outcome":"passed"}
+{"file":"test/platform/darwin/runtime/headless.test.js","line":73,"name":"headless restart restores a switched session, receipt, attempts and role knowledge and releases both locks","outcome":"passed"}

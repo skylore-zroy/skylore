@@ -1,0 +1,17 @@
+OS-07-macos / tools/test/compare.cjs:23
+cd core
+node tools/test/compare.cjs check.9mxtuH
+exit 1
+AssertionError [ERR_ASSERTION]: Update the catalog for changed test files
+-   'test/platform/windows/regression/chain.test.js',
+-   'test/platform/windows/regression/native.test.js',
+-   'test/platform/windows/regression/static.test.js',
+-   'test/platform/windows/resilience/cooperation.test.js',
+-   'test/platform/windows/resilience/files.test.js',
+-   'test/platform/windows/resilience/native.test.js',
+-   'test/platform/windows/resilience/recovery.test.js',
+-   'test/platform/windows/resilience/simulation.test.js',
+-   'test/platform/windows/resilience/static.test.js',
+-   'test/platform/windows/resilience/transport.test.js',
+
+Inventory at OS-08: 52 catalog files, 10 direct Windows files. No change to the prior TAP or catalog.

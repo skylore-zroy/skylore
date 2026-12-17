@@ -1,0 +1,11 @@
+ok 1 - fixture CLI chain runs concurrent starts, isolated projects, dispatch, item review, revise, delivery, restart and quit
+ok 2 - native Windows: installed entry runs full isolated chain with install, concurrent start, pipe probe, clients, dispatch, review revise, delivery, quit and uninstall # SKIP
+ok 3 - OS-07 Windows verification entry stays ASCII and lists every delivered test and required business steps
+ok 4 - OS-07 full-chain tests isolate temporary installs, Chinese paths and owned process cleanup
+ok 5 - OS-07 deliverable manifest matches current files without stale entries
+# tests 5
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0

@@ -11,7 +11,12 @@
     "skylore-team": "l0/cli.mjs"
   },
   "scripts": {
-    "test": "node --test --test-concurrency=3 test/l0/*.test.js test/l0/*/*.test.js test/l1/*.test.js test/l2/*.test.js",
+    "test": "node tools/test/run.cjs",
+    "test:common": "node tools/test/run.cjs common",
+    "test:macos": "node tools/test/run.cjs macos",
+    "test:headless": "node tools/test/run.cjs headless",
+    "test:windows": "node tools/test/run.cjs windows",
+    "test:windows-sim": "node tools/test/run.cjs windows-sim",
     "build:dock": "./tools/l0/build-dock.sh"
   }
 }

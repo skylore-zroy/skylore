@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
-import net from 'node:net'
+import platform from '../src/platform/index.js'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {randomUUID,createHash} from 'node:crypto'
-import {spawn} from 'node:child_process'
 import {setTimeout as sleep} from 'node:timers/promises'
 import local from '../src/l0/local.js'
-const {defaultHome,check,privateDir,readJSON,encode,receive,error,codeOf,endpoint,exclusively}=local
+const {defaultHome,check,privateDir,readJSON,readIndex,encode,receive,error,codeOf,endpoint,exclusively}=local
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const argv=process.argv.slice(2)
 let fixture=false,noStart=false,headless=false,commandId=randomUUID(),home
 const usage=[
   'skylore [--home DIR] [--fixture] [--headless] [--no-start] [--id KEY] COMMAND',
   'connections | start | status | open DIR [NAME] | stop PROJECT | restart PROJECT | quit',
+  'connections --details [PROJECT TASK]    (read-only, never invokes a model)',
   'ask PROJECT TEXT | task PROJECT TEXT | read PROJECT TASK | receipt PROJECT KEY',
   'lead PROJECT JSON|- | mine PROJECT | wait PROJECT TASK | respond PROJECT TASK JSON|-',
   'decide PROJECT TASK REVISION DECISION TEXT',
@@ -41,14 +41,16 @@ function input(value){
     return x
   }catch{throw error('INVALID_INPUT')}
 }
-async function rpc(op,payload={},projectId,workerEpoch){
-  const {socket,secret,instanceId,fixture:isFixture}=endpoint(home)
+async function rpc(op,payload={},projectId,workerEpoch,expectedInstance){
+  const record=endpoint(home)
+  const {secret,instanceId,fixture:isFixture}=record
   check(fixture===isFixture,'MODE_MISMATCH')
+  if(expectedInstance)check(expectedInstance===instanceId,'STALE_INSTANCE')
   const requestId=randomUUID()
   const bytes=encode({v:1,type:'request',requestId,auth:secret,instanceId,
     commandId,op,projectId,workerEpoch,payload})
   return new Promise((resolve,reject)=>{
-    const client=net.createConnection(socket)
+    const client=platform.connect(record)
     let wrote=false,done=false
     const fail=e=>{
       if(done)return
@@ -79,7 +81,7 @@ async function ensure(launch) {
   if(old?.state==='stopping')throw error('STOPPING')
   if(!old&&!launch)throw error('OFFLINE')
   const until=Date.now()+27000
-  const index=()=>readJSON(path.join(home,'runtime-index.json'),{quitGeneration:0,fixture})
+  const index=()=>readIndex(home,fixture)
   const expected=index().quitGeneration
   let release,started=false,startError
   try{
@@ -93,15 +95,12 @@ async function ensure(launch) {
         catch(e){if(e.code!=='LOCKED')throw e}
         if(release){
           if(await online()){release();release=undefined;continue}
-          check(index().fixture===fixture,'MODE_MISMATCH')
-          const bundle=path.join(root,'..','构建','Skylore-L2.app','Contents','MacOS','Skylore-L2')
-          check(headless||fs.existsSync(bundle),'BUILD_DOCK_FIRST')
-          const exe=headless?process.execPath:bundle
-          const args=headless?[path.join(root,'src/l0/daemon.js')]:['--background','--home',home]
-          if(fixture)args.push('--fixture')
+          check(index().quitGeneration===expected,'STALE_START')
           const env={...process.env,SKYLORE_HOME:home,SKYLORE_START_GENERATION:String(expected)}
-          for(const k of ['SKYLORE_CONVERSATION_ID','CLAUDE_CODE_SESSION_ID','CODEX_THREAD_ID'])delete env[k]
-          const child=spawn(exe,args,{cwd:root,detached:true,stdio:'ignore',env})
+          // Node omits undefined entries. Keep the keys masked even if a
+          // launcher overlays the supplied environment on its own defaults.
+          for(const k of ['SKYLORE_CONVERSATION_ID','CLAUDE_CODE_SESSION_ID','CODEX_THREAD_ID'])env[k]=undefined
+          const child=platform.launch({root,home,fixture,headless,env})
           child.once('error',e=>{startError=e})
           child.once('exit',code=>{if(code)startError=error('START_FAILED')})
           child.unref();started=true
@@ -127,8 +126,22 @@ async function main(){
   if(!cmd||cmd==='help')return usage
   check(!fixture||process.env.SKYLORE_HOME,'TEST_HOME_REQUIRED')
   if(cmd==='connections'){
-    const {profiles}=await import('../src/l0/host-connection.js')
-    return profiles(fixture).filter(p=>fixture||p.exe).map(({id,name})=>({id,name}))
+    const {profiles,connectionDetails}=await import('../src/l0/host-connection.js')
+    const list=profiles(fixture)
+    if(argv[0]!=='--details')return list.filter(p=>fixture||p.exe).map(({id,name})=>({id,name}))
+    if(argv.length===1)return connectionDetails(list)
+    const [,projectId,taskId]=argv
+    check(argv.length===3&&projectId&&taskId,'INVALID_INPUT')
+    home=defaultHome()
+    try{home=privateDir(home,false)}catch(e){if(e.code==='ENOENT')throw error('OFFLINE');throw e}
+    const status=await online()
+    check(status,'OFFLINE')
+    const project=status.projects.find(p=>p.projectId===projectId)
+    check(project,'NO_PROJECT')
+    const read=(op,payload)=>rpc(op,payload,projectId,project.workerEpoch,status.instanceId)
+    const task=await read('task.read',{taskId})
+    check(task.taskId===taskId,'BAD_REPLY')
+    return connectionDetails(list,{task,sessions:memberId=>read('sessions.list',{memberId})})
   }
   const mayStart=!noStart&&['start','open','ask','task','lead'].includes(cmd)
   home=defaultHome()
@@ -149,13 +162,15 @@ async function main(){
     return {state:'unregistered',proposal:{root:folder,name:path.basename(folder)}}
   }
   if(cmd==='quit'){
-    if(!await online())return {state:'offline'}
-    const stopped=await rpc('runtime.quit',{source:'cli'})
+    const active=await online()
+    if(!active)return {state:'offline'}
+    const stopped=await rpc('runtime.quit',{source:'cli'},undefined,undefined,active.instanceId)
     const deadline=Date.now()+32000
     do {
       const last=readJSON(path.join(home,'last-stop.json'))
       if(last?.operationId===stopped.operationId && !fs.existsSync(path.join(home,'runtime.json'))){
-        check(last.released,'STOP_FAILED')
+        check(last.instanceId===active.instanceId&&last.quitGeneration===stopped.quitGeneration&&
+          last.released===true&&Array.isArray(last.unconfirmed)&&!last.unconfirmed.length,'STOP_FAILED')
         return last
       }
       await sleep(80)

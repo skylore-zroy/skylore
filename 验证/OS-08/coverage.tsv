@@ -1,0 +1,347 @@
+os01_id	group	headless	windows_suite_on_mac	file	name
+1	common	passed	not_run	test/l0/contract/contract.test.js	management v1 fixtures distinguish persistence, receipt, execution and progress
+2	darwin	passed	not_run	test/l0/contract/contract.test.js	Swift 6 public contract type checks and replays isolated fixtures
+3	darwin	passed	not_run	test/l0/integration.test.js	L3 caller is Project per task, same project, separate callers, no extra Project calls
+4	darwin	passed	not_run	test/l0/integration.test.js	L3 caller receives targeted mail and submits an explicit reply without leasing the Project session
+5	darwin	passed	not_run	test/l0/integration.test.js	L3 caller without a client thread id can follow task receipts, requests for staffing stay explicit
+6	darwin	passed	not_run	test/l0/integration.test.js	L3 caller can answer pending mail after handoff and project restart
+7	darwin	passed	not_run	test/l0/integration.test.js	L3 caller can answer pending mail after handoff and app restart
+8	darwin	passed	not_run	test/l0/integration.test.js	cold race, caller exit, repeated delivery, crash isolation, recovery, stop and stale-fence checks
+9	darwin	passed	not_run	test/l0/integration.test.js	template instantiation uses distinct mailboxes, persistent private sessions and independent names
+10	darwin	passed	not_run	test/l0/integration.test.js	resource conflicts survive restart, native thread ids stay out of the index
+11	dock	not_run	not_run	test/l0/integration.test.js	real Dock owner starts once, remains after CLI exits, drains its own worker and quits
+12	darwin	passed	not_run	test/l0/integration.test.js	missing project store never creates a new identity, restoring it recovers the original receipt
+13	darwin	passed	not_run	test/l0/integration.test.js	no provisional or sensitive registration and no cross-mode calls
+14	darwin	passed	not_run	test/l0/integration.test.js	cross-home race does not pin the losing provisional identity
+15	darwin	passed	not_run	test/l0/integration.test.js	stop during cold project initialization stays effective on next controller start
+16	darwin	passed	not_run	test/l0/integration.test.js	one stale inherited thread does not prevent disjoint members from reserving work
+17	darwin	passed	not_run	test/l0/integration.test.js	role knowledge survives restart, isolates projects, drops stale entries without model turns
+18	darwin	passed	not_run	test/l0/integration.test.js	startup is read-only and separates unassigned letters, roles and projects
+19	darwin	passed	not_run	test/l0/integration.test.js	RDK inbox imports once, user can consult, and group mail has independent receipts
+20	darwin	passed	not_run	test/l0/integration.test.js	new project, one approval adds one teammate, no reassignment or polling turns
+21	darwin	passed	not_run	test/l0/integration.test.js	live wire examples carry authentication, operation scope and correctly typed errors
+22	darwin	passed	not_run	test/l0/state/import.test.js	inspect v1 without a write and stage only the selected project, never issue a second execution right
+23	darwin	passed	not_run	test/l0/state/import.test.js	read v2, v3, v4 and complete journal frames without touching locks or preserving dispatch grants
+24	darwin	passed	not_run	test/l0/state/import.test.js	reject empty, changing, busy or linked sources without creating a staging directory
+25	darwin	passed	not_run	test/l0/state/import.test.js	reject concealed credentials and damaged result originals before publishing an isolated export
+26	darwin	passed	not_run	test/l0/state/project.test.js	one physical store with four usable seats, stable cross-home identity and strict fixture separation
+27	darwin	passed	not_run	test/l0/state/project.test.js	reject links, an active writer and a legacy checkpoint before any upgrade or memory mirror
+28	darwin	passed	not_run	test/l0/state/project.test.js	template instances are independent and replay-safe, updates use optimistic revisions
+29	darwin	passed	not_run	test/l0/state/project.test.js	reject history, private material and grants on templates with no registry or Store write
+30	darwin	passed	not_run	test/l0/state/project.test.js	members.role protects planned, paused, retrying and unresolved bindings before applying a local change
+31	darwin	passed	not_run	test/l0/state/sessions.test.js	preview is a local read, stale choices fail, selects and switch-back survive reopening
+32	darwin	passed	not_run	test/l0/state/sessions.test.js	fresh forbids old context and handoff only admits selected live revisions, including after revoke
+33	darwin	passed	not_run	test/l0/state/sessions.test.js	a real Host pins old stream, tools and usage while changing default, fresh and handoff stay isolated
+34	darwin	passed	not_run	test/l0/state/sessions.test.js	native inheritance checks an opaque completed turn and a verified fork before saving the new thread
+35	darwin	passed	not_run	test/l0/state/sessions.test.js	provider changes keep access scoped to the member and do not restore a revoked grant from an old session
+36	darwin	passed	not_run	test/l0/state/sessions.test.js	a native thread saved after a switch belongs to its original pinned room and completed attempt
+37	darwin	passed	not_run	test/l0/worker/checkpoint.test.js	L0-05 v3 uses the acknowledged v2 result of A after v1 interruption and keeps B intact
+38	darwin	passed	not_run	test/l0/worker/worker.test.js	kill at claimed and recover twice
+39	darwin	passed	not_run	test/l0/worker/worker.test.js	kill at preparing and recover twice
+40	darwin	passed	not_run	test/l0/worker/worker.test.js	kill at dispatch and recover twice
+41	darwin	passed	not_run	test/l0/worker/worker.test.js	kill at received and recover twice
+42	darwin	passed	not_run	test/l0/worker/worker.test.js	kill at committed and recover twice
+43	darwin	passed	not_run	test/l0/worker/worker.test.js	new provider during a live turn keeps the old route, receipts and task identity
+44	darwin	passed	not_run	test/l0/worker/worker.test.js	v2 team flow uses all four seats and reopens only unclaimed downstream work
+45	darwin	passed	not_run	test/l0/worker/worker.test.js	unclaimed task pause and step termination survive a restart and waking capacity
+46	darwin	passed	not_run	test/l0/worker/worker.test.js	lost parent stops claiming, persists uncertainty and requires a scoped response to reconcile
+47	darwin	passed	not_run	test/l0/worker/worker.test.js	a decision remains pending after restart without an explicit answer
+48	darwin	passed	not_run	test/l0/worker/worker.test.js	worker reaps its isolated unresponsive ACP child on parent disconnect
+49	darwin	passed	not_run	test/l0/worker/worker.test.js	status and command queries never invoke the synthetic adapter or accept sensitive input
+50	common	passed	not_run	test/l1/delivery.test.js	creation pins recipient and route, validates fields, detaches caller-owned delays
+51	common	passed	not_run	test/l1/delivery.test.js	claims need the pinned session and revision and a new attempt id
+52	common	passed	not_run	test/l1/delivery.test.js	dispatch, native acceptance, work, progress and completed result are distinct receipts
+53	common	passed	not_run	test/l1/delivery.test.js	durable retry budget survives restart, exact deadlines, duplicates and exhaustion
+54	common	passed	not_run	test/l1/delivery.test.js	retry requires definitive transient, unsent, terminated and no-effects evidence
+55	common	passed	not_run	test/l1/delivery.test.js	a disputed unsent receipt cancels waiting, a permanent failure cannot renew the timer
+56	common	passed	not_run	test/l1/delivery.test.js	no automatic resend after dispatch, turn confirmation, work, unknown impact or failure
+57	common	passed	not_run	test/l1/delivery.test.js	a late acceptance cancels retry, including an already due timer
+58	common	passed	not_run	test/l1/delivery.test.js	a late receipt for a different attempt preserves evidence and requires reconciliation
+59	common	passed	not_run	test/l1/delivery.test.js	out-of-order receipts retain confirmed work, separate conflicting turns and validate identity
+60	common	passed	not_run	test/l1/integration.test.js	真实 Store 的定向投递、全员副本、并发领取与重启去重
+61	common	passed	not_run	test/l1/integration.test.js	普通消息排队，跨任务不能误插，用户纠正只进入对应在途回合
+62	common	passed	not_run	test/l1/integration.test.js	占用与暂停不消耗次数，跨重启重试受原上限约束，耗尽只通知一次
+63	common	passed	not_run	test/l1/integration.test.js	接单回执迟到、绑定变化、断线以及进程崩溃都不会引起自动重做
+64	common	passed	not_run	test/l1/integration.test.js	T04 在原任务跨岗位整改，更新与信件原子落盘，保留最新成果并定向复验
+65	common	passed	not_run	test/l1/integration.test.js	特殊操作提示在独立通道内合并，纯读取，不会变成业务消息
+66	common	passed	not_run	test/l1/integration.test.js	不同任务的纠正互不阻塞，重试不能改投其他回合或另发新消息
+67	common	passed	not_run	test/l1/integration.test.js	撤销、项目串线和版本变化不会唤醒成员或产生旧补差
+68	common	passed	not_run	test/l1/integration.test.js	定时投递和确认撤销重试均不依赖轮询，关闭后迟到结果仍回原任务
+69	common	passed	not_run	test/l1/l0.test.js	L0 command.read 已提交不标记接单，真实协议样例逐条映射回执
+70	common	passed	not_run	test/l1/l0.test.js	旧工作进程、其他会话和失配成员不能确认本次消息，重试状态本身不授权重发
+71	common	passed	not_run	test/l1/l0.test.js	状态快照仅产生监测元数据，过期快照不得触发停工误报
+72	common	passed	not_run	test/l1/monitor.test.js	静默到阈值只提醒一次，心跳不算进展，进展恢复后可重新提醒
+73	common	passed	not_run	test/l1/monitor.test.js	排队、重试、长任务、审批、完成、时钟回拨均不报静默
+74	common	passed	not_run	test/l1/monitor.test.js	异常不等静默超时，重复快照合并，同一尝试从待核升级到退出会提醒
+75	common	passed	not_run	test/l1/monitor.test.js	跨项目、任务、收件人和尝试的提醒独立
+76	common	passed	not_run	test/l1/monitor.test.js	v2 派发、原生接单、首次输出、工具运行及结束分别投影，不采信旧尝试或别的步骤
+77	common	passed	not_run	test/l1/monitor.test.js	v2 技术问题待核、宿主丢失、失败和主动干预分开处理，不读正文也不改板
+78	common	passed	not_run	test/l1/monitor.test.js	v2 已知等待、用户暂停、历史完成和普通队列不会触发停工告警
+79	common	passed	not_run	test/l1/monitor.test.js	v2 持续流式回复刷新进度，已报给 Delivery 的技术问题和待裁决事项不重复告警
+80	common	passed	not_run	test/l1/repair.test.js	T04 retains completed work while Delivery asks the backend to repair and the reporter to retest
+81	common	passed	not_run	test/l1/repair.test.js	failed verification and a blocked fix stay on the same issue and stale replies cannot release it
+82	common	passed	not_run	test/l1/repair.test.js	an explicit escalation carries only the pending question and its references
+83	common	passed	not_run	test/l1/repair.test.js	only explicit scoped decisions and matching replies advance the discussion
+84	common	passed	not_run	test/l1/repair.test.js	latest result and any newer checkpoint are selected by revision then attempt, never array order
+85	common	passed	not_run	test/l1/repair.test.js	only selected evidence and public text are sent to the repair worker
+86	common	passed	not_run	test/l1/repair.test.js	v2 read-only import uses actual completed evidence, never the stale continuation
+87	common	passed	not_run	test/l2/curation.test.js	提取明确的交接字段与单条知识，保留原文和类型
+88	common	passed	not_run	test/l2/curation.test.js	不从普通叙述、提问、推断、引用、示例、代码和敏感数据写入事实
+89	common	passed	not_run	test/l2/curation.test.js	建议中文、英文及双语主题合并，保留来源顺序和全部原记录
+90	common	passed	not_run	test/l2/curation.test.js	仅通用词、跨岗位、过期、数值或设备版本有差异时不合并
+91	darwin	passed	not_run	test/l2/dispatch.test.js	T04/T07: notify before the impact check completes, keep conflicts isolated and never silently substitute
+92	darwin	passed	not_run	test/l2/dispatch.test.js	a consultation wakes the named teammate, one reply returns and no third turn is generated
+93	darwin	passed	not_run	test/l2/dispatch.test.js	10-minute Project deadline, decision approve
+94	darwin	passed	not_run	test/l2/dispatch.test.js	10-minute Project deadline, decision reject
+95	darwin	passed	not_run	test/l2/dispatch.test.js	10-minute Project deadline, decision observe
+96	darwin	passed	not_run	test/l2/dispatch.test.js	10-minute Project deadline, decision user-reject
+97	darwin	passed	not_run	test/l2/dispatch.test.js	Project ruling resumes the original step once: escalated
+98	darwin	passed	not_run	test/l2/dispatch.test.js	Project ruling resumes the original step once: second-failure
+99	darwin	passed	not_run	test/l2/dispatch.test.js	Project ruling resumes the original step once: user-reply
+100	darwin	passed	not_run	test/l2/file-mail.test.js	单人镜像、三行未读、已读附证据，重复同步不写文件也不回流
+101	darwin	passed	not_run	test/l2/file-mail.test.js	按日期取外部信，先处理后回写，镜像不重复入箱
+102	darwin	passed	not_run	test/l2/file-mail.test.js	人工信修改、同名占用、目录穿越和文件链接均不覆盖或跟随
+103	darwin	passed	not_run	test/l2/file-mail.test.js	保留人工占用的同名文件，不重建本地已删的未读标记
+104	darwin	passed	not_run	test/l2/file-mail.test.js	镜像隐藏敏感内容，人工修改的未读标记不会被删除
+105	darwin	passed	not_run	test/l2/knowledge.test.js	archive still searchable, bounded retrieval, no cross-member or implicit fresh handoff
+106	darwin	passed	not_run	test/l2/knowledge.test.js	dedup does not erase an incompatible conclusion; a versioned merge retains both sources
+107	darwin	passed	not_run	test/l2/knowledge.test.js	same technical meaning and exact content gain a searchable alias; numeric changes stay separate
+108	darwin	passed	not_run	test/l2/knowledge.test.js	verified result becomes a role note; later task recalls only its own role and retires the old reference
+109	darwin	passed	not_run	test/l2/knowledge.test.js	invalid optional role notes and checkpoints never turn successful work into a retry
+110	common	passed	not_run	test/l2/mail.test.js	直接咨询随事务持久化，重放和已读不再派发，不向原生队列或任务正文重复写信
+111	common	passed	not_run	test/l2/mail.test.js	拒绝换正文、同类换话题、换步骤、跨任务和非名录成员，失败的批量确认整批回滚
+112	common	passed	not_run	test/l2/mail.test.js	未读按入箱顺序限条数和正文长度，未确认的剩余部分可在下一次读取
+113	common	passed	not_run	test/l2/mail.test.js	特殊提示独立持久化，同一事件合并，旧事件滚动后仍保留证据引用
+114	common	passed	not_run	test/l2/mail.test.js	L1 只读监测投影 v2 步骤，静默、控制等待和送达待核区分，重复快照稳定
+115	common	passed	not_run	test/l2/mail.test.js	现有 L1 连接异常仅显示一次，v2 会话占用、重投、换人提供证据，不产生新信
+116	common	passed	not_run	test/l2/mail.test.js	暂停时保留未读，逐封回执不改变暂停状态，不重复生成步骤或原生投递
+117	darwin	passed	not_run	test/l2/repair.test.js	L2 核清后申请跨岗，明确批准才派发差额
+118	darwin	passed	not_run	test/l2/repair.test.js	L2 核清后申请跨岗，明确批准才派发差额并回到报告者复验
+119	darwin	passed	not_run	test/l2/repair.test.js	L2 拒绝换人后退回 Delivery，原执行者仅补差，不重用已拒绝请求
+120	darwin	passed	not_run	test/l2/repair.test.js	L2 替换审批依据或接手人绑定后，不派出补差
+121	darwin	passed	not_run	test/l2/repair.test.js	L2 已批跨岗执行异常，核清后沿用原回执仅重试补差
+122	darwin	passed	not_run	test/l2/repair.test.js	L2 未核清只提醒 Delivery，告警回复无权换人，核清后才可申请
+123	darwin	passed	not_run	test/l2/repair.test.js	L2 断线核清后由原成员原绑定原权限接续
+124	darwin	passed	not_run	test/l2/repair.test.js	L2 断线核清后提出换人转交 Project，不得派工
+125	darwin	passed	not_run	test/l2/repair.test.js	L2 派发前复核用户批准记录，审批失效不得出站
+126	darwin	passed	not_run	test/l2/repair.test.js	L2 已核清但需要裁决，升级给 Project 并继续保留原成果
+127	darwin	passed	not_run	test/l2/repair.test.js	L2 原会话恢复再次失败时只上报 Project，不盲重试或换人
+128	darwin	passed	not_run	test/l2/review.test.js	L2 组队按模型分级，客户端名和默认值不作为分级依据
+129	darwin	passed	not_run	test/l2/review.test.js	L2 组队建议只给派工环节，限定本任务的成员，不额外唤醒顾问
+130	darwin	passed	not_run	test/l2/review.test.js	L2 单项只调用七次，交接绑定 Delivery 送审和独立复核
+131	darwin	passed	not_run	test/l2/review.test.js	L2 单项退修仍经 Delivery 补差和重新送审，仅交接最后通过的版本
+132	darwin	passed	not_run	test/l2/review.test.js	L2 单项新增独立补差步骤后恢复跨项判断
+133	darwin	passed	not_run	test/l2/review.test.js	L2 独立小项先核验，另一项继续执行，依赖只在通过后释放
+134	darwin	passed	not_run	test/l2/review.test.js	L2 退回由 Delivery 在同一步安排补差，保留原件并重验新版，不中断独立项
+135	darwin	passed	not_run	test/l2/review.test.js	L2 联合审核只看 Delivery 指定风险和两项原件，退修后重新联验
+136	darwin	passed	not_run	test/l2/review.test.js	L2 拒绝旧送审编号及范围外整改，不可跳过复核直接交付
+137	darwin	passed	not_run	test/l2/review.test.js	L2 小项复核期间修订另一项，改版保留已通过的审核
+138	darwin	passed	not_run	test/l2/review.test.js	L2 小项复核期间修订另一项，改版保留退修意见
+139	darwin	passed	not_run	test/l2/review.test.js	L2 其他小项换人待批时仍能送审，无关结果不进入送审范围
+140	darwin	passed	not_run	test/l2/review.test.js	L2 同一任务并存两个送审编号，后提交的版本不能覆盖前一个
+141	common	passed	not_run	test/l2/roles.test.js	按实际职责匹配中英文范围，通用岗位词、排除说明及姓名不产生重合
+142	common	passed	not_run	test/l2/roles.test.js	按岗位绑定识别审核交集，仅提示未明确的核心岗位或任务声明的领域
+143	common	passed	not_run	test/l2/roles.test.js	只用最新方案的明确指派，跳过含凭据的字段，不读取个人记忆或工具授权
+144	common	passed	not_run	test/l2/roles.test.js	首次增员记录检查快照，重复申请复用快照，不重置计时或增加审批步骤
+145	common	passed	not_run	test/l2/staff.test.js	增员先询问用户，满 10 分钟仍待明确决定，唯当前 Project 可以接手授权
+146	common	passed	not_run	test/l2/staff.test.js	用户拒绝后不能由 Project 覆盖，不重复询问，不因重启或到期自动批准
+147	common	passed	not_run	test/l2/staff.test.js	用户到期前后均可明确答复，两端竞争只保留一个决定和一份新增授权
+148	common	passed	not_run	test/l2/staff.test.js	绑定项目、任务和方案版本，拒绝过期、被占用姓名或更换负责人后的旧授权
+149	common	passed	not_run	test/l2/staff.test.js	从 Project 对话提示起算十分钟，模型自填时间和此前排队均不能缩短等待
+150	common	passed	not_run	test/l2/staff.test.js	裁决提示与申请一一对应，拒绝回拨、未来时间、重复绑定和改写用户的答复
+151	darwin	passed	not_run	test/l2/workspace.test.js	成员工作区按 ID 隔离，提供短断点、计划和按日记录，不传递正文或秘密
+152	darwin	passed	not_run	test/l2/workspace.test.js	重复同步不改写，旧事件滚出后日志仍保留一次，计划随完成状态归档
+153	darwin	passed	not_run	test/l2/workspace.test.js	完整保留手工文件、尾注和信箱，不覆盖手改过的生成段
+154	darwin	passed	not_run	test/l2/workspace.test.js	链接、硬链接和越界成员 ID 都不能写到成员目录外
+155	darwin	passed	not_run	test/l2/workspace.test.js	个人记忆按主题分页，启动仅加载当前摘要，来源、成员和过期版本隔离
+156	darwin	passed	not_run	test/l2/workspace.test.js	知识撤销及主题缩页清除旧有效内容，保留人工文件和尾注
+157	darwin	passed	not_run	test/l2/workspace.test.js	岗位恢复只读本人当前版本，切换任务保留断点，不把已完成事项当作新指令
+158	darwin	passed	not_run	test/l2/workspace.test.js	同名岗位只能按 ID 恢复，过期知识、旧版任务、他人内容都不能成为接续依据
+	darwin	passed	not_run	test/platform/clients/client.test.js	Darwin uses absolute PATH entries, executable bits, user fallback and the active extension bundle
+	darwin	passed	not_run	test/platform/clients/client.test.js	Codex metadata reports a configured model only from the isolated supported catalog, with no client launch
+	darwin	passed	not_run	test/platform/clients/client.test.js	custom CLI preserves cwd, PATH, argv and stdin and reports only a classified error
+	darwin	passed	not_run	test/platform/clients/client.test.js	Claude and DeepSeek preserve native argv and only explicit full access adds the prior flags
+	darwin	passed	not_run	test/platform/clients/client.test.js	Kimi ACP ignores another session and obtains only the selected one-time approval
+	darwin	passed	not_run	test/platform/clients/client.test.js	Codex stdio resumes the pinned thread and preserves native policy
+	darwin	passed	not_run	test/platform/clients/client.test.js	Codex stdio resumes the pinned thread and preserves onRequest policy
+	darwin	passed	not_run	test/platform/clients/client.test.js	ordinary cancellation escalates to the owned unresponsive process group and confirms exit
+	darwin	passed	not_run	test/platform/clients/client.test.js	Darwin cancellation escalates after the group leader exits with inherited pipes open
+	common	passed	not_run	test/platform/clients/client.test.js	asynchronous tree failure is reported even when the direct process has exited
+	windows-sim	passed	not_run	test/platform/clients/client.test.js	simulated Windows selector uses the merged entry, preserves the runtime-only fixture path and propagates module faults
+	windows-sim	passed	not_run	test/platform/clients/client.test.js	Windows identity failure retains the worker handle and reports unconfirmed cleanup
+	windows-sim	passed	not_run	test/platform/clients/client.test.js	simulated Windows client receives unmodified argv, isolated environment and identity tracking before the callback
+	darwin	passed	not_run	test/platform/clients/client.test.js	a conflicting Codex access selection never starts the native peer
+	darwin	passed	not_run	test/platform/clients/client.test.js	registration failure closes the input and awaits confirmed cleanup before reporting
+	darwin	passed	not_run	test/platform/clients/entry.test.js	macOS links and repository wrapper share one isolated fixture, plain connections stays compatible
+	darwin	passed	not_run	test/platform/clients/entry.test.js	macOS installer refuses a different existing team entry
+	common	passed	not_run	test/platform/clients/entry.test.js	client module requires all three methods and discovery retains provider IDs
+	common	passed	not_run	test/platform/clients/entry.test.js	configuration metadata alone cannot attest login or successful calls and paths are never returned
+	common	passed	not_run	test/platform/clients/entry.test.js	only dispatched and acknowledged success on the exact member, session and route counts
+	darwin	passed	not_run	test/platform/clients/entry.test.js	a conflicting final skill is detected before installing even the first command
+	common	passed	not_run	test/platform/clients/entry.test.js	fixture discovery never requires a native client or catalog
+	common	passed	passed	test/platform/common/lifecycle.test.js	cold CLI race converges on one controller and worker, duplicate commands commit once
+	common	passed	passed	test/platform/common/lifecycle.test.js	project-scoped receipts and task reads remain isolated across worker restart
+	common	passed	passed	test/platform/common/scheduling.test.js	scheduler serializes a shared file while a disjoint writer runs concurrently
+	common	passed	passed	test/platform/common/scheduling.test.js	scheduler serializes a shared environment while a disjoint writer runs concurrently
+	common	passed	passed	test/platform/common/scheduling.test.js	L2 consultation and reply retain the pinned thread, access, tools and per-request approval
+	common	passed	passed	test/platform/common/scheduling.test.js	a scoped revision consumes the prior verified result without repeating an independent step
+	common	passed	not_run	test/platform/contract/read.test.js	T01 reads preserve event cursors, project identity, receipts, task and session bindings
+	common	passed	not_run	test/platform/contract/read.test.js	T01 progress.read uses the v2 task.command envelope and filters by taskId, excluding questions
+	common	passed	not_run	test/platform/contract/read.test.js	T01 mine and l2.mine scope caller tasks by project and conversation and retain formal displayNo
+	common	passed	not_run	test/platform/contract/runtime.test.js	backend is selected by the host, required methods are checked, Windows module loads without native I/O
+	common	passed	not_run	test/platform/contract/runtime.test.js	wire encoding stays length-prefixed, fragmented UTF-8 works and invalid frames never dispatch
+	darwin	passed	not_run	test/platform/contract/runtime.test.js	private records reject corruption, insecure permissions, links, and malformed launch generation
+	darwin	passed	not_run	test/platform/contract/runtime.test.js	Darwin endpoint validates every identity field, preserves non-sockets, cleans up a short fallback directory
+	darwin	passed	not_run	test/platform/contract/runtime.test.js	Darwin lifetime lock survives contention, release and holder death without unlinking the inode
+	darwin	passed	not_run	test/platform/contract/runtime.test.js	written requests are never replayed after disconnect or an unmatched receipt
+	darwin	passed	not_run	test/platform/contract/runtime.test.js	quit is pinned to the observed instance and rejects a mismatched stop generation
+	darwin	passed	not_run	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at accepted preserves delivery identity over two restarts
+	darwin	passed	not_run	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at claimed preserves delivery identity over two restarts
+	darwin	passed	not_run	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at received preserves delivery identity over two restarts
+	darwin	passed	not_run	test/platform/darwin/resilience/crash.test.js	real fixture worker crash at work-committed preserves delivery identity over two restarts
+	darwin	passed	not_run	test/platform/darwin/resilience/crash.test.js	early ACP exit after initialize preserves the unresolved attempt and its original session
+	darwin	passed	not_run	test/platform/darwin/resilience/crash.test.js	controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+	dock	not_run	not_run	test/platform/darwin/resilience/dock.test.js	native Dock coalesces concurrent launches, recovers one worker and exits with its daemon
+	darwin	passed	not_run	test/platform/darwin/resilience/transport.test.js	a caller lost after writing a real Unix socket frame recovers only by receipt
+	darwin	passed	not_run	test/platform/darwin/resilience/transport.test.js	reservations survive index reload and exclude physical aliases across project roots
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	projection rejects changed paths and preserves a human edit, including directory aliases
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	archive rebuild and pruning refuse linked memory files and leave the other copy intact
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	file mail rejects linked and oversize letters without acknowledging the marker
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	large mailbox payload is private, exact and cleaned up only under its original identity
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	store refuses a changed writer lock before committing and does not unlink a successor
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	a dangling checkpoint is never replaced with a new database during open or inspection
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	store rejects a linked checkpoint and a linked journal before replay or append
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	write reservations match aliases, future files, NFC and path boundaries with separate member keys
+	darwin	passed	not_run	test/platform/darwin/runtime/files.test.js	the supervisor preserves a hard-link reservation across restart and releases only the owning project
+	darwin	passed	not_run	test/platform/darwin/runtime/headless.test.js	fixture CLI inspects a legacy copy and replays a sealed import without touching its source or acquiring execution
+	darwin	passed	not_run	test/platform/darwin/runtime/headless.test.js	headless restart restores a switched session, receipt, attempts and role knowledge and releases both locks
+	windows-sim	passed	passed	test/platform/windows/clients/clients.test.js	Windows entry flat-exports OS-03 contract and three client methods without this binding
+	windows-sim	passed	passed	test/platform/windows/clients/clients.test.js	Windows native executables are callable while unsafe command scripts are skipped
+	windows-sim	passed	passed	test/platform/windows/clients/clients.test.js	simulated Windows PATH parsing handles quotes, env expansion and native-first candidates
+	windows-sim	passed	passed	test/platform/windows/clients/clients.test.js	recognised npm command shims dispatch to node with exact argv and reject unsafe shapes
+	windows-sim	passed	passed	test/platform/windows/clients/clients.test.js	spawnClient preserves spawn options, forces shell:false and ignores group on Windows
+	windows-sim	passed	passed	test/platform/windows/clients/clients.test.js	native PE dispatch runs a real isolated child with unmodified argv, cwd, env and stdio
+	windows	not_run	skipped	test/platform/windows/clients/install.test.js	native Windows: PowerShell installer is idempotent, links Skill and preserves conflicts
+	windows	not_run	skipped	test/platform/windows/clients/install.test.js	native Windows: installed entry drives isolated fixture lifecycle, stdin JSON, restart and quit
+	windows	not_run	skipped	test/platform/windows/clients/install.test.js	native Windows: uninstaller removes only verified entries and conflicts fail closed
+	windows	not_run	skipped	test/platform/windows/clients/native.test.js	native Windows: discovery distinguishes PE programs, safe npm shims and other scripts
+	windows	not_run	skipped	test/platform/windows/clients/native.test.js	native Windows: spawnClient launches a native PE child with exact argv, cwd, env and stdio
+	windows-sim	passed	passed	test/platform/windows/contract/entry.test.js	Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding
+	windows-sim	passed	passed	test/platform/windows/contract/entry.test.js	Windows platform modules never load shared local, Store, Host or connect modules
+	windows-sim	passed	passed	test/platform/windows/contract/entry.test.js	public selector loads windows/index.js on win32 and only falls back when it is absent
+	windows-sim	passed	passed	test/platform/windows/contract/entry.test.js	wired entry launch spawns the daemon detached with only the supplied environment
+	windows-sim	passed	passed	test/platform/windows/contract/errors.test.js	authentication failures reject wrong secret/instance and malformed requests before dispatch
+	windows-sim	passed	passed	test/platform/windows/contract/errors.test.js	endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect
+	windows-sim	passed	passed	test/platform/windows/contract/errors.test.js	missing or corrupt endpoint records fail before any connection
+	windows-sim	passed	passed	test/platform/windows/contract/errors.test.js	stop never deletes a modified or unverifiable lock and reports release failure
+	windows-sim	passed	passed	test/platform/windows/contract/lifecycle.test.js	wired controller starts, serves receipt/status requests and quits releasing lock and endpoint
+	windows-sim	passed	passed	test/platform/windows/contract/lifecycle.test.js	contending controller fails LOCKED without deleting valid lock or killing unrelated processes
+	windows-sim	passed	passed	test/platform/windows/contract/lifecycle.test.js	controller process exit cleanup removes only its own endpoint and lock
+	windows	not_run	skipped	test/platform/windows/contract/native.test.js	native Windows: wired controller start/request/receipt/status/quit with identity checks
+	windows	not_run	skipped	test/platform/windows/contract/native.test.js	native Windows: shared CLI start/status/hello/quit uses the public Windows entry
+	windows	not_run	skipped	test/platform/windows/installation/native.test.js	native Windows: root source entries run isolated fixture lifecycle with Chinese paths and UTF-8 stdin
+	windows	not_run	skipped	test/platform/windows/installation/native.test.js	native Windows: installer rejects missing node.exe before writing and uninstall preserves unrelated data
+	windows-sim	passed	passed	test/platform/windows/installation/static.test.js	OS-05 Windows source entry wrappers stay ASCII and preserve args, stdin and exit codes
+	windows-sim	passed	passed	test/platform/windows/installation/static.test.js	OS-05 installer and uninstaller keep encoding, preflight ordering and user-data boundaries
+	windows-sim	passed	passed	test/platform/windows/installation/static.test.js	OS-05 Windows Skill reference and docs cover entries, isolation and client probing
+	windows-sim	passed	passed	test/platform/windows/installation/static.test.js	OS-05 native verify entry matches test files, titles, expected count and ASCII constraints
+	windows-sim	passed	passed	test/platform/windows/installation/static.test.js	OS-05 missing dependencies fail closed and Chinese/space discovery stays isolated
+	windows-sim	passed	passed	test/platform/windows/installation/static.test.js	OS-05 deliverable manifest matches current files without stale entries
+	windows-sim	passed	passed	test/platform/windows/runtime/background.test.js	startBackground spawns detached, captures identity, waits for readiness and exposes safe stop
+	windows-sim	passed	passed	test/platform/windows/runtime/background.test.js	startBackground timeout reclaims only the verified child tree
+	windows-sim	passed	passed	test/platform/windows/runtime/background.test.js	startBackground fails closed when the child identity cannot be captured
+	windows-sim	passed	passed	test/platform/windows/runtime/background.test.js	startBackground validates command, args and spawn result
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	OS-01 contract surface exposes all required functions
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	contract defaultHome, privateDir, ownedDirectory, checkedFile, protectFile and syncDir
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	contract exclusively binds home, instance id and process creation time
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	contract validateEndpoint requires pipe identity, controller lock, instance and PID
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	contract isGone only treats definite absence as gone
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	contract launch spawns the daemon detached and hidden with only the supplied env
+	windows-sim	passed	passed	test/platform/windows/runtime/contract.test.js	contract tracks first creation time and reclaims the held tree without partial success
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	lock acquire/release creates a private record and is idempotent
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	concurrent acquire fails with LOCKED and never modifies the live lock
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	a dead recorded owner is verified stale, preserved as orphan, and reclaimed
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	a reused PID with a different CreationDate is stale, not a live owner
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	live owner and unverifiable states fail closed without deleting valid locks
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	verifyController checks lock home, instance, PID and CreationDate before credentials
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	an unsafe lock file fails with UNSAFE_LOCK and is not removed
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	release never deletes another instance lock or a still-live lock after a lost race
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	store residue is reclaimed only with matching identity, content and verified dead owner
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	exclusively binds a release function and attachExitCleanup is safe
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	multiple OS processes race for the same lock: exactly one owner wins
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	concurrent stale takeover: only one OS process wins and a new live lock is never moved
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	a lock with malformed CreationDate evidence is never treated as stale or reclaimed
+	windows-sim	passed	passed	test/platform/windows/runtime/lock.test.js	stale takeover claim left by a dead reaper is superseded without deleting the lock
+	windows	not_run	skipped	test/platform/windows/runtime/native.test.js	native Windows: private directories, files and ACL verification
+	windows	not_run	skipped	test/platform/windows/runtime/native.test.js	native Windows: lock contention, crash stale verification and orphan preservation
+	windows	not_run	skipped	test/platform/windows/runtime/native.test.js	native Windows: named pipe auth, framing and concurrent requests
+	windows	not_run	skipped	test/platform/windows/runtime/native.test.js	native Windows: background start, process tree reclaim and unrelated process protection
+	windows	not_run	skipped	test/platform/windows/runtime/native.test.js	native Windows: OS-01 contract adapter surface
+	windows-sim	passed	passed	test/platform/windows/runtime/paths.test.js	defaultHome honours SKYLORE_HOME and Windows profile defaults
+	windows-sim	passed	passed	test/platform/windows/runtime/paths.test.js	Windows path validation accepts Chinese, spaces and UNC but rejects unsafe components
+	windows-sim	passed	passed	test/platform/windows/runtime/paths.test.js	Windows path validation handles extended-length prefix only when explicitly allowed
+	windows-sim	passed	passed	test/platform/windows/runtime/paths.test.js	path keys normalise case and trailing separators for isolation comparisons
+	windows-sim	passed	passed	test/platform/windows/runtime/paths.test.js	realpath comparison tolerates Windows case and extended prefix only
+	windows-sim	passed	passed	test/platform/windows/runtime/paths.test.js	isInside uses component boundaries and stays case-insensitive on Windows
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	pipe names are local, fixed-length, derived from home and user SID
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	endpoint records require matching home, SID, pipe, secret, instance, PID and fixture flag
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	endpoint reads private runtime.json only while controller.lock matches
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	endpoint validation fails closed on wrong pipe, corrupt JSON, unsafe ACL or unknown lock
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	encode and receive implement the 4-byte length framing with strict bounds
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	receive destroys malformed, oversized, non-UTF8 and concatenated frames
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	authorize requires correct secret first, then instance, then payload shape
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	sendRequest round-trips receipts and maps server errors with committed state
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	sendRequest maps connect errors to OFFLINE and post-write failures to DELIVERY_UNKNOWN
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	sendRequest rejects mismatched or malformed replies and destroys the connection
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	listenPipe validates names, reports PIPE_BUSY and never unlinks a filesystem node
+	windows-sim	passed	passed	test/platform/windows/runtime/pipe.test.js	requestEndpoint validates controller identity before sending any credentials
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	process identity compares full FILETIME strings without precision loss
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	probeProcess distinguishes alive, stale, gone, unverified and query failure
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	processStartOf caches only the current process and fails closed on missing identity
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	collectTree orders descendants before parents and excludes unrelated, reused and protected PIDs
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminateTree kills verified descendants before the root and leaves unrelated processes alone
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminateTree refuses unverified roots, protects self and honours PID reuse
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminateTree re-verifies before kill and reports changed or failed children
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminateTree fails closed when a descendant CreationDate is missing and kills nothing
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminateTree reclaims a descendant that appears in the final pre-root snapshot
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminateTree re-snapshots to reclaim children spawned during shutdown
+	windows-sim	passed	passed	test/platform/windows/runtime/process.test.js	terminatePid checks CreationDate before killing and maps missing/replaced/failed cases
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	every PowerShell script is ASCII-only, literal-path safe and has no dynamic execution
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	PowerShell runner resolves the absolute system binary and passes env values only
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	PowerShell runner rejects non-Windows hosts and non-ASCII scripts before spawning
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	PowerShell runner reports timeout, exit status and malformed JSON deterministically
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	SID parsing and ACL/process normalisation reject malformed native output
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	system adapter spawns detached hidden without a shell
+	windows-sim	passed	passed	test/platform/windows/runtime/scripts.test.js	default adapter on a POSIX host fails closed with WINDOWS_REQUIRED
+	windows-sim	passed	passed	test/platform/windows/runtime/security.test.js	verifyAcl accepts only protected full-control ACLs for user, SYSTEM and Administrators
+	windows-sim	passed	passed	test/platform/windows/runtime/security.test.js	privateDir creates hardened nested Chinese/space directories on Windows semantics
+	windows-sim	passed	passed	test/platform/windows/runtime/security.test.js	privateDir rejects loose, symlinked and non-directory targets without repairing them
+	windows-sim	passed	passed	test/platform/windows/runtime/security.test.js	writeJSON and readJSON enforce private ACLs, hardlink count and corruption checks
+	windows-sim	passed	passed	test/platform/windows/runtime/security.test.js	simulated ACL model does not depend on POSIX process.getuid or mode bits
+	darwin	passed	not_run	test/platform/darwin/regression/coverage.test.js	baseline order and the original Dock exception are pinned
+	darwin	passed	not_run	test/platform/darwin/regression/coverage.test.js	common selection on either host excludes Swift, native installs, Dock and POSIX-only fixtures
+	darwin	passed	not_run	test/platform/darwin/regression/coverage.test.js	a skip, missing case, duplicate, failure or replacement cannot pass coverage
+	darwin	passed	not_run	test/platform/darwin/regression/coverage.test.js	headless and foreign-platform exclusions remain visible as not run
+	resilience	not_run	passed	test/platform/windows/resilience/simulation.test.js	simulated Windows controllers: concurrent starts elect one owner and leave independent homes and processes parallel
+	resilience	not_run	passed	test/platform/windows/resilience/simulation.test.js	simulated Windows named pipe: lost frames, bad auth and partial writes keep one dispatch and clean ownership
+	resilience	not_run	passed	test/platform/windows/resilience/files.test.js	file alias conflicts exclude hard links, directory links and case aliases across project roots after index reload
+	resilience	not_run	passed	test/platform/windows/resilience/transport.test.js	a caller lost after writing a request frame recovers only through its receipt
+	resilience	not_run	passed	test/platform/windows/resilience/transport.test.js	projects and tasks stay isolated across worker restart with sessions and receipts preserved
+	resilience	not_run	passed	test/platform/windows/resilience/recovery.test.js	real fixture worker crash at accepted preserves delivery identity over two restarts
+	resilience	not_run	passed	test/platform/windows/resilience/recovery.test.js	real fixture worker crash at claimed preserves delivery identity over two restarts
+	resilience	not_run	passed	test/platform/windows/resilience/recovery.test.js	real fixture worker crash at received preserves delivery identity over two restarts
+	resilience	not_run	passed	test/platform/windows/resilience/recovery.test.js	real fixture worker crash at work-committed preserves delivery identity over two restarts
+	resilience	not_run	passed	test/platform/windows/resilience/recovery.test.js	early ACP exit after initialize preserves the unresolved attempt and its original session
+	resilience	not_run	passed	test/platform/windows/resilience/recovery.test.js	controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+	resilience	not_run	passed	test/platform/windows/resilience/cooperation.test.js	scheduler serializes a shared file while a disjoint writer runs concurrently
+	resilience	not_run	passed	test/platform/windows/resilience/cooperation.test.js	session permissions inherit project defaults and member overrides with no new tool or approval limits
+	resilience	not_run	passed	test/platform/windows/resilience/cooperation.test.js	a scoped revision consumes the prior verified result without repeating an independent step
+	resilience	not_run	skipped	test/platform/windows/resilience/native.test.js	native Windows: background single instance, ACL-protected records, named pipe auth and lock conflict
+	resilience	not_run	skipped	test/platform/windows/resilience/native.test.js	native Windows: PowerShell source entry runs isolated fixture lifecycle and preserves completed results across restart
+	resilience	not_run	passed	test/platform/windows/resilience/static.test.js	OS-06 Windows verification entry stays ASCII and lists every delivered test
+	resilience	not_run	passed	test/platform/windows/resilience/static.test.js	OS-06 deliverable manifest matches current files without stale entries
+	regression	not_run	passed	test/platform/windows/regression/chain.test.js	fixture CLI chain runs concurrent starts, isolated projects, dispatch, item review, revise, delivery, restart and quit
+	regression	not_run	skipped	test/platform/windows/regression/native.test.js	native Windows: installed entry runs full isolated chain with install, concurrent start, pipe probe, clients, dispatch, review revise, delivery, quit and uninstall
+	regression	not_run	passed	test/platform/windows/regression/static.test.js	OS-07 Windows verification entry stays ASCII and lists every delivered test and required business steps
+	regression	not_run	passed	test/platform/windows/regression/static.test.js	OS-07 full-chain tests isolate temporary installs, Chinese paths and owned process cleanup
+	regression	not_run	passed	test/platform/windows/regression/static.test.js	OS-07 deliverable manifest matches current files without stale entries

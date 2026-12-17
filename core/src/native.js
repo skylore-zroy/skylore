@@ -1,7 +1,8 @@
 'use strict'
 // Codex app-server over stdio. The extension never edits the Codex database or its rollouts.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
-const {spawn}=require('node:child_process'),{createInterface}=require('node:readline')
+const {createInterface}=require('node:readline')
+const {startClient,stopClient}=require('./platform/common/clients')
 const {catalog,modelArgs}=require('./codex')
 const verification=require('./verification')
 const context=require('./turn-context')
@@ -40,9 +41,9 @@ async function withServer(exe,signal,run,{cwd=os.tmpdir(),home,extraArgs=[],mode
  signal.throwIfAborted()
  const info=catalog(home)
  const args=['app-server','--listen','stdio://',...modelArgs('',model?{...info,configured:model}:info),...extraArgs]
- const proc=spawn(exe,args,{cwd,stdio:'pipe',shell:false,windowsHide:true,
-   env:{...process.env,...(home?{CODEX_HOME:home}:{}),PATH:[path.dirname(exe),process.env.PATH,'/opt/homebrew/bin','/usr/local/bin'].filter(Boolean).join(path.delimiter)}})
- onChild?.(proc)
+ return startClient(exe,args,{cwd,home,onChild,group:false},proc=>runServer(proc,signal,run))
+}
+async function runServer(proc,signal,run){
  proc.stderr.resume()
  const reader=createInterface({input:proc.stdout,crlfDelay:Infinity})
  let seq=0,dead=false,watch,interrupt,review
@@ -113,9 +114,7 @@ async function withServer(exe,signal,run,{cwd=os.tmpdir(),home,extraArgs=[],mode
    watch=undefined;review=undefined
    reader.close()
    proc.stdin.end()
-   const kill=setTimeout(()=>{if(proc.exitCode==null)proc.kill('SIGTERM')},1000)
-   kill.unref()
-   proc.once('close',()=>clearTimeout(kill))
+   await stopClient(proc,{group:false,grace:1000})
  }
 }
 async function inspect(exe,id,options={}){

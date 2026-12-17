@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "backend": "darwin-shared",
+  "starts": 4,
+  "opens": 3,
+  "projects": 2,
+  "reviews": [
+    "revise",
+    "pass"
+  ],
+  "workAttempts": 2,
+  "reviseObserved": true,
+  "continuationMatched": true,
+  "deliveryReady": true,
+  "resultPreserved": true,
+  "isolationVerified": true,
+  "receiptIdempotent": true,
+  "processesExited": true,
+  "host": "darwin",
+  "arch": "arm64",
+  "node": "v24.24.0",
+  "recordedAt": "2026-12-17T15:27:25.588Z"
+}

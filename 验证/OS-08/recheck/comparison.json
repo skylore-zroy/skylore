@@ -1,0 +1,41 @@
+{
+  "run": "check.9mxtuH",
+  "testFiles": 62,
+  "baselineMatched": 158,
+  "catalogFiles": 52,
+  "directFiles": 10,
+  "directSuites": {
+    "resilience": 18,
+    "regression": 5
+  },
+  "directCases": 23,
+  "allCases": 346,
+  "windowsPlanned": 204,
+  "sharedTitles": 8,
+  "skippedToPassed": [
+    11
+  ],
+  "t01ReadMatched": 3,
+  "os06Matched": 21,
+  "os06Observations": [
+    "# 4 starts / 3 opens / 3 submissions -> 1 owner / 1 worker / 1 task / 7 attempts",
+    "# accepted / fixture calls 0 -> 1 / 1 command / 2 restarts",
+    "# claimed / fixture calls 0 -> 1 / 1 command / 2 restarts",
+    "# received / fixture calls 1 -> 1 / 1 command / 2 restarts",
+    "# work-committed / fixture calls 3 -> 7 / 1 command / 2 restarts",
+    "# daemon SIGKILL -> worker IPC disconnect -> ACP exit, both locks reacquired, no redispatch",
+    "# file / peak=2, one conflict queued, each writer entered once",
+    "# environment / peak=2, one conflict queued, each writer entered once"
+  ],
+  "os06HarnessMatches": 8,
+  "os06CodeMatches": 7,
+  "inventory": {
+    "total": 323,
+    "passed": 309,
+    "failed": 0,
+    "skipped": 0,
+    "not_run": 14,
+    "cancelled": 0,
+    "todo": 0
+  }
+}

@@ -1,0 +1,159 @@
+TAP version 13
+# Subtest: baseline order and the original Dock exception are pinned
+ok 1 - baseline order and the original Dock exception are pinned
+  ---
+  duration_ms: 0.926417
+  type: 'test'
+  ...
+# Subtest: common selection on either host excludes Swift, native installs, Dock and POSIX-only fixtures
+ok 2 - common selection on either host excludes Swift, native installs, Dock and POSIX-only fixtures
+  ---
+  duration_ms: 0.373958
+  type: 'test'
+  ...
+# Subtest: a skip, missing case, duplicate, failure or replacement cannot pass coverage
+ok 3 - a skip, missing case, duplicate, failure or replacement cannot pass coverage
+  ---
+  duration_ms: 2.756417
+  type: 'test'
+  ...
+# Subtest: headless and foreign-platform exclusions remain visible as not run
+ok 4 - headless and foreign-platform exclusions remain visible as not run
+  ---
+  duration_ms: 1.005334
+  type: 'test'
+  ...
+# Subtest: real fixture worker crash at accepted preserves delivery identity over two restarts
+ok 5 - real fixture worker crash at accepted preserves delivery identity over two restarts
+  ---
+  duration_ms: 1293.567542
+  type: 'test'
+  ...
+# accepted / fixture calls 0 -> 1 / 1 command / 2 restarts
+# Subtest: real fixture worker crash at claimed preserves delivery identity over two restarts
+ok 6 - real fixture worker crash at claimed preserves delivery identity over two restarts
+  ---
+  duration_ms: 1417.59025
+  type: 'test'
+  ...
+# claimed / fixture calls 0 -> 1 / 1 command / 2 restarts
+# Subtest: real fixture worker crash at received preserves delivery identity over two restarts
+ok 7 - real fixture worker crash at received preserves delivery identity over two restarts
+  ---
+  duration_ms: 1648.995541
+  type: 'test'
+  ...
+# received / fixture calls 1 -> 1 / 1 command / 2 restarts
+# Subtest: real fixture worker crash at work-committed preserves delivery identity over two restarts
+ok 8 - real fixture worker crash at work-committed preserves delivery identity over two restarts
+  ---
+  duration_ms: 3766.46425
+  type: 'test'
+  ...
+# work-committed / fixture calls 3 -> 7 / 1 command / 2 restarts
+# Subtest: early ACP exit after initialize preserves the unresolved attempt and its original session
+ok 9 - early ACP exit after initialize preserves the unresolved attempt and its original session
+  ---
+  duration_ms: 771.967708
+  type: 'test'
+  ...
+# Subtest: controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+ok 10 - controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+  ---
+  duration_ms: 2948.196416
+  type: 'test'
+  ...
+# daemon SIGKILL -> worker IPC disconnect -> ACP exit, both locks reacquired, no redispatch
+# Subtest: native Dock coalesces concurrent launches, recovers one worker and exits with its daemon
+ok 11 - native Dock coalesces concurrent launches, recovers one worker and exits with its daemon
+  ---
+  duration_ms: 1139.18925
+  type: 'test'
+  ...
+# Subtest: a caller lost after writing a real Unix socket frame recovers only by receipt
+ok 12 - a caller lost after writing a real Unix socket frame recovers only by receipt
+  ---
+  duration_ms: 1064.253458
+  type: 'test'
+  ...
+# Subtest: reservations survive index reload and exclude physical aliases across project roots
+ok 13 - reservations survive index reload and exclude physical aliases across project roots
+  ---
+  duration_ms: 46.061792
+  type: 'test'
+  ...
+# Subtest: projection rejects changed paths and preserves a human edit, including directory aliases
+ok 14 - projection rejects changed paths and preserves a human edit, including directory aliases
+  ---
+  duration_ms: 2.244458
+  type: 'test'
+  ...
+# Subtest: archive rebuild and pruning refuse linked memory files and leave the other copy intact
+ok 15 - archive rebuild and pruning refuse linked memory files and leave the other copy intact
+  ---
+  duration_ms: 4.751333
+  type: 'test'
+  ...
+# Subtest: file mail rejects linked and oversize letters without acknowledging the marker
+ok 16 - file mail rejects linked and oversize letters without acknowledging the marker
+  ---
+  duration_ms: 0.96925
+  type: 'test'
+  ...
+# Subtest: large mailbox payload is private, exact and cleaned up only under its original identity
+ok 17 - large mailbox payload is private, exact and cleaned up only under its original identity
+  ---
+  duration_ms: 1.356166
+  type: 'test'
+  ...
+# Subtest: store refuses a changed writer lock before committing and does not unlink a successor
+ok 18 - store refuses a changed writer lock before committing and does not unlink a successor
+  ---
+  duration_ms: 15.558208
+  type: 'test'
+  ...
+# Subtest: a dangling checkpoint is never replaced with a new database during open or inspection
+ok 19 - a dangling checkpoint is never replaced with a new database during open or inspection
+  ---
+  duration_ms: 0.533083
+  type: 'test'
+  ...
+# Subtest: store rejects a linked checkpoint and a linked journal before replay or append
+ok 20 - store rejects a linked checkpoint and a linked journal before replay or append
+  ---
+  duration_ms: 27.018292
+  type: 'test'
+  ...
+# Subtest: write reservations match aliases, future files, NFC and path boundaries with separate member keys
+ok 21 - write reservations match aliases, future files, NFC and path boundaries with separate member keys
+  ---
+  duration_ms: 1.682541
+  type: 'test'
+  ...
+# Subtest: the supervisor preserves a hard-link reservation across restart and releases only the owning project
+ok 22 - the supervisor preserves a hard-link reservation across restart and releases only the owning project
+  ---
+  duration_ms: 46.035875
+  type: 'test'
+  ...
+# Subtest: fixture CLI inspects a legacy copy and replays a sealed import without touching its source or acquiring execution
+ok 23 - fixture CLI inspects a legacy copy and replays a sealed import without touching its source or acquiring execution
+  ---
+  duration_ms: 605.705
+  type: 'test'
+  ...
+# Subtest: headless restart restores a switched session, receipt, attempts and role knowledge and releases both locks
+ok 24 - headless restart restores a switched session, receipt, attempts and role knowledge and releases both locks
+  ---
+  duration_ms: 3803.771333
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11881.856625

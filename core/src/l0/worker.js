@@ -5,6 +5,7 @@
 const fs=require('node:fs'),path=require('node:path')
 const {setTimeout:delay}=require('node:timers/promises')
 const {Host}=require('../v2/host')
+const {trackChild,terminate}=require('../platform')
 const {board,digest,id,need,now,str}=require('../v2/common')
 const {fields,secret}=require('./state-files')
 const {privateDir,codeOf}=require('./local')
@@ -65,6 +66,7 @@ function init(config){
   const children=new Set()
   function onChild(child){
     children.add(child)
+    trackChild?.(child)
     child.once('close',()=>children.delete(child))
   }
   const approvals=new Approvals(changed)
@@ -171,7 +173,9 @@ function init(config){
     host.close()
     const deadline=Date.now()+2500
     while((children.size||host.scheduler.active.size)&&Date.now()<deadline)await delay(25)
-    for(const child of children)if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL')
+    const reaped=await Promise.all([...children].filter(child=>child.exitCode===null&&child.signalCode===null)
+      .map(child=>terminate(child,'SIGKILL')))
+    need(reaped.every(r=>r!==false&&r?.ok!==false&&!r?.errors?.length),'STOP_FAILED')
     const reap=Date.now()+1400
     while(children.size&&Date.now()<reap)await delay(20)
     need(!children.size&&trusted(projectId),'STOP_FAILED')

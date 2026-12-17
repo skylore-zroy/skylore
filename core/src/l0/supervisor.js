@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),{fork}=require('node:child_process')
 const {randomUUID:id,createHash}=require('node:crypto')
-const {check,error,readJSON,writeJSON,codeOf}=require('./local')
+const {check,error,readIndex,writeJSON,codeOf}=require('./local')
 const {publicText,secret}=require('./state-files')
 const {overlaps}=require('../v2/resources')
 const identity=st=>st.dev+'/'+st.ino
@@ -17,7 +17,7 @@ const waitFor=(promise,timeout,code)=>{
 }
 function checkRoot(root){
   check(typeof root==='string'&&path.isAbsolute(root),'ROOT_REQUIRED')
-  const canonical=fs.realpathSync.native(root),st=fs.statSync(canonical)
+  const canonical=fs.realpathSync.native(root),st=fs.statSync(canonical,{bigint:true})
   check(!secret.test(canonical),'SENSITIVE_DATA')
   check(st.isDirectory(),'NOT_DIRECTORY')
   return {root:canonical,physical:identity(st)}
@@ -27,10 +27,7 @@ class Supervisor{
   constructor({home,instanceId,fixture=false,changed=()=>{}}){
     this.home=home;this.instanceId=instanceId;this.fixture=fixture;this.changed=changed
     this.indexFile=path.join(home,'runtime-index.json')
-    this.index=readJSON(this.indexFile,{version:1,projects:[],locks:[],fixture,quitGeneration:0})
-    check(this.index.version===1&&Array.isArray(this.index.projects)&&Array.isArray(this.index.locks)&&
-      Number.isSafeInteger(this.index.quitGeneration),'INVALID_INDEX')
-    check(this.index.fixture===fixture,'MODE_MISMATCH')
+    this.index=readIndex(home,fixture)
     this.slots=new Map()
     this.accepting=true
     this.requestTimeout=30000

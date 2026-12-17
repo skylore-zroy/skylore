@@ -38,8 +38,7 @@ function bundled(extension,platform=process.platform,arch=process.arch){
  try{
    const pkg=JSON.parse(fs.readFileSync(path.join(dir,'codex-package.json'),'utf8'))
    if(pkg.variant!=='codex'||!/^\d+\.\d+\.\d+(?:[-.][a-z0-9.]+)?$/i.test(pkg.version))return
-   fs.accessSync(exe,fs.constants.X_OK)
-   if(fs.statSync(exe).isFile())return {exe,name:'Codex CLI '+pkg.version+' · VS Code'}
+   if(require('./platform/common/clients').executable(exe))return {exe,name:'Codex CLI '+pkg.version+' · VS Code'}
  }catch{}
 }
 module.exports={catalog,modelArgs,valid,bundled}

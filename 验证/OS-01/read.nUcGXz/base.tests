@@ -1,0 +1,3 @@
+ok 1 - T01 reads preserve event cursors, project identity, receipts, task and session bindings
+ok 2 - T01 progress.read uses the v2 task.command envelope and filters by taskId, excluding questions
+ok 3 - T01 mine and l2.mine scope caller tasks by project and conversation and retain formal displayNo

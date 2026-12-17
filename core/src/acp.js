@@ -1,4 +1,5 @@
 'use strict'
+const {stopClient}=require('./platform/common/clients')
 const {limit,IncompleteReply,finishCode}=require('./completion')
 // The local ACP process owns its tools. Resolve only the current session's requests.
 function chatACP(child,cwd,prompt,signal,stream,onActivity,{access='native',approve}={}){
@@ -6,23 +7,16 @@ function chatACP(child,cwd,prompt,signal,stream,onActivity,{access='native',appr
    let pending=0,session='',reply='',buffer='',closed=false
    const write=packet=>{if(child.stdin.writable)child.stdin.write(JSON.stringify({jsonrpc:'2.0',...packet})+'\n')}
    const ask=(id,method,params)=>{pending=id;write({id,method,params})}
-   const kill=mode=>{
-     if(child.pid&&child.exitCode===null&&child.signalCode===null){
-       try{if(process.platform==='win32')child.kill(mode);else process.kill(-child.pid,mode)}catch{}
-     }
-   }
    function finish(error){
      if(closed)return
      closed=true
      signal.removeEventListener('abort',abort)
      if(child.stdin.writable)child.stdin.end()
-     kill('SIGTERM')
-     const timer=setTimeout(()=>kill('SIGKILL'),1400)
-     timer.unref()
-     child.once('close',()=>clearTimeout(timer))
-     if(error)reject(error instanceof Error?error:Error(error))
-     else if(!reply.trim())reject(Error('本地 Agent 未返回文本。'))
-     else resolve(reply.trim())
+     stopClient(child,{forceAfter:1400}).then(()=>{
+       if(error)reject(error instanceof Error?error:Error(error))
+       else if(!reply.trim())reject(Error('本地 Agent 未返回文本。'))
+       else resolve(reply.trim())
+     },reject)
    }
    function abort(){
      if(session)write({method:'session/cancel',params:{sessionId:session}})

@@ -1,7 +1,8 @@
 'use strict'
-// The Dock owner determines process lifetime. Commands enter through a single
-// private, per-user Unix socket. No project or provider is contacted on a poll.
-const net=require('node:net'),fs=require('node:fs'),path=require('node:path')
+// One authenticated local endpoint per home. The optional Dock owns the
+// daemon lifetime. Polls never contact projects or providers.
+const {listen}=require('../platform')
+const fs=require('node:fs'),path=require('node:path')
 const {randomUUID,randomBytes,createHash}=require('node:crypto')
 const {check,error,codeOf,defaultHome,privateDir,exclusively,readJSON,writeJSON,encode,receive}=require('./local')
 const {Supervisor}=require('./supervisor')
@@ -16,7 +17,7 @@ async function main(){
   process.umask(0o077)
   check(!fixture||process.env.SKYLORE_HOME,'TEST_HOME_REQUIRED')
   const home=privateDir(defaultHome())
-  const release=exclusively(path.join(home,'controller.lock'))
+  const release=exclusively(path.join(home,'controller.lock'),{home,instanceId})
   process.once('exit',release)
   let seq=0,state='starting',quit,quitting=false
   const waiting=new Set()
@@ -29,13 +30,6 @@ async function main(){
   if(expected!==undefined)check(String(supervisor.index.quitGeneration)===expected,'STALE_START')
   const indexFile=path.join(home,'runtime.json')
   const secret=randomBytes(32).toString('hex')
-  const folder=Buffer.byteLength(home+'/control.sock')>98?fs.mkdtempSync('/private/tmp/skylore-'):home
-  const socket=path.join(folder,'control.sock')
-  const stale=fs.lstatSync(socket,{throwIfNoEntry:false})
-  if(stale){
-    check(stale.isSocket() && stale.uid===process.getuid(),'UNSAFE_SOCKET')
-    fs.unlinkSync(socket)
-  }
   const buildHash=createHash('sha256').update(require('../v2/trace').runtimeHash)
     .update(fs.readFileSync(path.resolve(__dirname,'../../protocol/l0-wire.v1.json'))).digest('hex')
   const sockets=new Set()
@@ -59,7 +53,6 @@ async function main(){
           server.close()
           for(const client of sockets)client.end()
           fs.rmSync(indexFile,{force:true})
-          if(folder!==home)try{fs.rmdirSync(folder)}catch{}
           state='stopped'
           if(dock)process.stdin.pause()
           process.exitCode=unconfirmed.length?1:0
@@ -113,7 +106,7 @@ async function main(){
     }
     return supervisor.call(projectId,workerEpoch,op,payload,commandId)
   }
-  const server=net.createServer(client=>{
+  const server=await listen(home,instanceId,client=>{
     sockets.add(client)
     client.on('error',()=>client.destroy())
     client.on('close',()=>sockets.delete(client))
@@ -133,9 +126,9 @@ async function main(){
       reply().catch(()=>client.destroy())
     })
   })
-  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(socket,resolve)})
-  fs.chmodSync(socket,0o600)
-  writeJSON(indexFile,{instanceId,socket,secret,pid:process.pid,fixture,dock})
+  try{
+    writeJSON(indexFile,{instanceId,socket:server.socket,secret,pid:process.pid,fixture,dock})
+  }catch(e){server.close();throw e}
   for(const signal of ['SIGINT','SIGTERM','SIGHUP'])process.on(signal,beginStop)
   if(dock){
     process.stdin.on('end',beginStop)

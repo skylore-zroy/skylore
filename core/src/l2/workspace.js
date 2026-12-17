@@ -2,8 +2,8 @@
 // Read-only projections of board facts. Nothing in these files grants access,
 // creates work, changes the board or acknowledges a message.
 const fs=require('node:fs'),path=require('node:path')
-const {id,digest,position,need}=require('../v2/common')
-const {privateDir,checkedFile,secret}=require('../l0/state-files')
+const {digest,position,need}=require('../v2/common')
+const {privateDir,checkedFile,secret,projectionDir:folder,readChecked,sameVersion,publishProjection}=require('../l0/state-files')
 const history=require('../v2/plan-history')
 const roles={agent:'Project · 确认目标，向用户说明影响与取舍',planner:'Delivery · 拆分任务、协调执行、组织送审',
   worker:'工程 · 执行、自测与交接',review:'Review · 独立核验证据与版本',advisor:'顾问 · 提供建议'}
@@ -13,13 +13,6 @@ function label(x,n=64){
   const raw=String(x??'')
   return secret.test(raw)?'〔已隐藏〕':raw.replace(/[\x00-\x1f\x7f<>|\[\]`\\]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
 }
-function folder(parent,name){
-  const dir=path.join(parent,name)
-  if(!fs.lstatSync(dir,{throwIfNoEntry:false}))fs.mkdirSync(dir,{mode:0o700})
-  const st=fs.lstatSync(dir)
-  need(st.isDirectory()&&st.uid===process.getuid()&&fs.realpathSync.native(dir)===dir,'UNSAFE_DIRECTORY')
-  return dir
-}
 // Leave existing human files and edited machine sections alone. Preserve
 // notes outside the managed section verbatim. Never follow a file link.
 function put(dir,name,render){
@@ -27,12 +20,7 @@ function put(dir,name,render){
   let old='',body='',tail=''
   if(st){
     if(st.size>2*1024*1024)return
-    const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK)
-    try{
-      const current=fs.fstatSync(fd)
-      need(current.isFile()&&current.dev===st.dev&&current.ino===st.ino&&current.nlink===1,'UNSAFE_FILE')
-      old=fs.readFileSync(fd,'utf8')
-    }finally{fs.closeSync(fd)}
+    old=readChecked(file,st,2*1024*1024).toString('utf8')
     const m=/^<!-- skylore ([a-f0-9]{64}) -->\n([\s\S]*?)\n<!-- \/skylore -->\n/.exec(old)
     if(!m||m[1]!==digest(m[2]))return
     body=m[2];tail=old.slice(m[0].length)
@@ -42,7 +30,7 @@ function put(dir,name,render){
   if(render===null&&!tail){
     if(st){
       const current=checkedFile(file,false)
-      need(current?.ino===st.ino&&current.ctimeMs===st.ctimeMs&&fs.realpathSync.native(dir)===dir,'WORKSPACE_CHANGED')
+      need(sameVersion(current,st)&&fs.realpathSync.native(dir)===dir,'WORKSPACE_CHANGED')
       fs.unlinkSync(file)
     }
     return
@@ -50,15 +38,7 @@ function put(dir,name,render){
   const next=typeof render==='function'?render(body):render??''
   const text='<!-- skylore '+digest(next)+' -->\n'+next+'\n<!-- /skylore -->\n'+tail
   if(text===old)return
-  const tmp=path.join(dir,'.new-'+id())
-  const fd=fs.openSync(tmp,'wx',0o600)
-  try{
-    try{fs.writeFileSync(fd,text)}finally{fs.closeSync(fd)}
-    const current=checkedFile(file,false)
-    need(current?.ino===st?.ino&&current?.ctimeMs===st?.ctimeMs&&fs.realpathSync.native(dir)===dir,'WORKSPACE_CHANGED')
-    if(st)fs.renameSync(tmp,file)
-    else fs.linkSync(tmp,file)
-  }finally{fs.rmSync(tmp,{force:true})}
+  publishProjection(file,text,st)
 }
 const statuses={queued:'待领取',starting:'启动中',running:'执行中',blocked:'阻塞',paused:'已暂停',
   reconciling:'待核查，勿重投',failed:'失败',waiting_decision:'等待裁决',waiting_dependency:'等待依赖',
@@ -289,19 +269,14 @@ function startup(dir,ctx,member){
     need(privateDir(path.dirname(dest))===path.dirname(dest),'UNSAFE_DIRECTORY')
     const st=checkedFile(dest,false)
     if(!st||st.size>2*1024*1024)return ''
-    const fd=fs.openSync(dest,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK)
-    try{
-      const current=fs.fstatSync(fd)
-      need(st.dev===current.dev&&st.ino===current.ino&&current.nlink===1&&current.isFile(),'UNSAFE_FILE')
-      const raw=fs.readFileSync(fd,'utf8')
-      let text=raw.replace(/^<!-- skylore [a-f0-9]{64} -->\n/,'').replace('\n<!-- /skylore -->','')
-      if(file==='memory/current.md'&&raw.startsWith('<!-- skylore ')){
-        const tag='<!-- snapshot '+state.version+' -->\n'
-        if(!text.startsWith(tag))return ''
-        text=text.slice(tag.length)
-      }
-      return secret.test(text)?'〔已隐藏〕':text.slice(0,size)
-    }finally{fs.closeSync(fd)}
+    const raw=readChecked(dest,st,2*1024*1024).toString('utf8')
+    let text=raw.replace(/^<!-- skylore [a-f0-9]{64} -->\n/,'').replace('\n<!-- /skylore -->','')
+    if(file==='memory/current.md'&&raw.startsWith('<!-- skylore ')){
+      const tag='<!-- snapshot '+state.version+' -->\n'
+      if(!text.startsWith(tag))return ''
+      text=text.slice(tag.length)
+    }
+    return secret.test(text)?'〔已隐藏〕':text.slice(0,size)
   }
   const rows=b.l2Mail?.messages||[]
   const linked=new Set(rows.map(x=>x.fileKey).filter(Boolean))

@@ -5,7 +5,8 @@ const fs=require('node:fs'),path=require('node:path')
 const {randomUUID:id}=require('node:crypto')
 const {setTimeout:delay}=require('node:timers/promises')
 const {Store}=require('../../../src/store')
-const area=path.resolve(__dirname,'../../../../验证/后端/runtime')
+// Each run owns its scratch directory, including when started outside npm.
+const area=fs.realpathSync.native(require('node:os').tmpdir())
 const guard=path.resolve(__dirname,'../../../src/l0/worker-guard.js')
 const probe=path.resolve(__dirname,'probe.cjs')
 const until=async(fn,name)=>{

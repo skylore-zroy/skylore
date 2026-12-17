@@ -1,0 +1,9 @@
+e5ceac72c0aac27006dae8a0a8f6a8a8c7953b3ca57c1459de3926308e1a26c1  verify-windows.ps1
+ad7d4f6f18bad2e76a5ee295f8db04b98f77effc895d2e34335ee25df3d39c81  core/test/platform/windows/regression/chain.test.js
+9d6dae376d73c5143877df1aaeca60732b169fda4ceb0bc9bada49ce8a5d32e4  core/test/platform/windows/regression/native.test.js
+94d155148d43a89c6925129b2c2b322468bcd24e7cf544f730424a340939c3bb  core/test/platform/windows/regression/static.test.js
+da85a45e76c8628556067fcb6f2b781c8c0534631437992858140fd020a24341  core/test/platform/windows/regression/support.cjs
+65448b77b1e3a03dd11275095843051053d80ee58e781db53ea93c103a756e27  core/test/platform/windows/regression/probe.cjs
+40fe7993271b688f522e94e44b94468c3d34d27351b5e30b74e7c3c211464d9b  docs/platform/OS-07-windows.md
+f2284dfe506f077f7ec59b30b422fc8feeccb1ccabb3c6a0ccb91831a7383a07  验证/OS-07-windows/README.md
+7dc659e7f248a5490e0ec8b3736dd823357870918e762fb63ce5f9cad43e5d05  验证/OS-07-windows/verify-macos.sh

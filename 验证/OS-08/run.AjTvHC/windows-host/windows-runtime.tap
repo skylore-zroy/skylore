@@ -1,0 +1,77 @@
+ok 1 - startBackground spawns detached, captures identity, waits for readiness and exposes safe stop
+ok 2 - startBackground timeout reclaims only the verified child tree
+ok 3 - startBackground fails closed when the child identity cannot be captured
+ok 4 - startBackground validates command, args and spawn result
+ok 5 - OS-01 contract surface exposes all required functions
+ok 6 - contract defaultHome, privateDir, ownedDirectory, checkedFile, protectFile and syncDir
+ok 7 - contract exclusively binds home, instance id and process creation time
+ok 8 - contract validateEndpoint requires pipe identity, controller lock, instance and PID
+ok 9 - contract isGone only treats definite absence as gone
+ok 10 - contract launch spawns the daemon detached and hidden with only the supplied env
+ok 11 - contract tracks first creation time and reclaims the held tree without partial success
+ok 12 - lock acquire/release creates a private record and is idempotent
+ok 13 - concurrent acquire fails with LOCKED and never modifies the live lock
+ok 14 - a dead recorded owner is verified stale, preserved as orphan, and reclaimed
+ok 15 - a reused PID with a different CreationDate is stale, not a live owner
+ok 16 - live owner and unverifiable states fail closed without deleting valid locks
+ok 17 - verifyController checks lock home, instance, PID and CreationDate before credentials
+ok 18 - an unsafe lock file fails with UNSAFE_LOCK and is not removed
+ok 19 - release never deletes another instance lock or a still-live lock after a lost race
+ok 20 - store residue is reclaimed only with matching identity, content and verified dead owner
+ok 21 - exclusively binds a release function and attachExitCleanup is safe
+ok 22 - multiple OS processes race for the same lock: exactly one owner wins
+ok 23 - concurrent stale takeover: only one OS process wins and a new live lock is never moved
+ok 24 - a lock with malformed CreationDate evidence is never treated as stale or reclaimed
+ok 25 - stale takeover claim left by a dead reaper is superseded without deleting the lock
+ok 26 - native Windows: private directories, files and ACL verification # SKIP
+ok 27 - native Windows: lock contention, crash stale verification and orphan preservation # SKIP
+ok 28 - native Windows: named pipe auth, framing and concurrent requests # SKIP
+ok 29 - native Windows: background start, process tree reclaim and unrelated process protection # SKIP
+ok 30 - native Windows: OS-01 contract adapter surface # SKIP
+ok 31 - defaultHome honours SKYLORE_HOME and Windows profile defaults
+ok 32 - Windows path validation accepts Chinese, spaces and UNC but rejects unsafe components
+ok 33 - Windows path validation handles extended-length prefix only when explicitly allowed
+ok 34 - path keys normalise case and trailing separators for isolation comparisons
+ok 35 - realpath comparison tolerates Windows case and extended prefix only
+ok 36 - isInside uses component boundaries and stays case-insensitive on Windows
+ok 37 - pipe names are local, fixed-length, derived from home and user SID
+ok 38 - endpoint records require matching home, SID, pipe, secret, instance, PID and fixture flag
+ok 39 - endpoint reads private runtime.json only while controller.lock matches
+ok 40 - endpoint validation fails closed on wrong pipe, corrupt JSON, unsafe ACL or unknown lock
+ok 41 - encode and receive implement the 4-byte length framing with strict bounds
+ok 42 - receive destroys malformed, oversized, non-UTF8 and concatenated frames
+ok 43 - authorize requires correct secret first, then instance, then payload shape
+ok 44 - sendRequest round-trips receipts and maps server errors with committed state
+ok 45 - sendRequest maps connect errors to OFFLINE and post-write failures to DELIVERY_UNKNOWN
+ok 46 - sendRequest rejects mismatched or malformed replies and destroys the connection
+ok 47 - listenPipe validates names, reports PIPE_BUSY and never unlinks a filesystem node
+ok 48 - requestEndpoint validates controller identity before sending any credentials
+ok 49 - process identity compares full FILETIME strings without precision loss
+ok 50 - probeProcess distinguishes alive, stale, gone, unverified and query failure
+ok 51 - processStartOf caches only the current process and fails closed on missing identity
+ok 52 - collectTree orders descendants before parents and excludes unrelated, reused and protected PIDs
+ok 53 - terminateTree kills verified descendants before the root and leaves unrelated processes alone
+ok 54 - terminateTree refuses unverified roots, protects self and honours PID reuse
+ok 55 - terminateTree re-verifies before kill and reports changed or failed children
+ok 56 - terminateTree fails closed when a descendant CreationDate is missing and kills nothing
+ok 57 - terminateTree reclaims a descendant that appears in the final pre-root snapshot
+ok 58 - terminateTree re-snapshots to reclaim children spawned during shutdown
+ok 59 - terminatePid checks CreationDate before killing and maps missing/replaced/failed cases
+ok 60 - every PowerShell script is ASCII-only, literal-path safe and has no dynamic execution
+ok 61 - PowerShell runner resolves the absolute system binary and passes env values only
+ok 62 - PowerShell runner rejects non-Windows hosts and non-ASCII scripts before spawning
+ok 63 - PowerShell runner reports timeout, exit status and malformed JSON deterministically
+ok 64 - SID parsing and ACL/process normalisation reject malformed native output
+ok 65 - system adapter spawns detached hidden without a shell
+ok 66 - default adapter on a POSIX host fails closed with WINDOWS_REQUIRED
+ok 67 - verifyAcl accepts only protected full-control ACLs for user, SYSTEM and Administrators
+ok 68 - privateDir creates hardened nested Chinese/space directories on Windows semantics
+ok 69 - privateDir rejects loose, symlinked and non-directory targets without repairing them
+ok 70 - writeJSON and readJSON enforce private ACLs, hardlink count and corruption checks
+ok 71 - simulated ACL model does not depend on POSIX process.getuid or mode bits
+# tests 71
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 5
+# todo 0

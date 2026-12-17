@@ -4,7 +4,8 @@
 // or starts a turn. Only the project worker calls sync/consume after commit.
 const fs=require('node:fs'),path=require('node:path')
 const {id,need,digest}=require('../v2/common')
-const {privateDir,checkedFile,syncDir,secret}=require('../l0/state-files')
+const {privateDir,checkedFile,syncDir,secret,readChecked}=require('../l0/state-files')
+const {createPrivate}=require('../platform/common/files')
 const mirror=/^\d{8}-skylore-[a-f0-9]{64}\.md$/i
 const day=at=>new Date(at).toISOString().slice(0,10)
 const line=s=>String(s).replace(/\s+/gu,' ').trim()
@@ -28,18 +29,13 @@ function mailbox(dir,mid,create=false) {
 function read(file,max=80000) {
   const st=checkedFile(file,false)
   if(!st)return
-  const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK)
-  try {
-    const s=fs.fstatSync(fd)
-    need(s.isFile()&&s.dev===st.dev&&s.ino===st.ino&&s.nlink===1&&s.size<=max,'UNSAFE_FILE')
-    return decoder.decode(fs.readFileSync(fd))
-  } finally {fs.closeSync(fd)}
+  return decoder.decode(readChecked(file,st,max))
 }
 // New names must not replace a human letter. Replace an existing one only
 // after checking that it still contains the exact version we processed.
 function publish(file,text,prior) {
   const dir=path.dirname(file),tmp=path.join(dir,'.mail-'+id())
-  const fd=fs.openSync(tmp,'wx',0o600)
+  const fd=createPrivate(tmp)
   try {
     try {fs.writeFileSync(fd,text);fs.fsyncSync(fd)} finally {fs.closeSync(fd)}
     if(prior===undefined)fs.linkSync(tmp,file)

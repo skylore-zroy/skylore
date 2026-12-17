@@ -1,0 +1,10 @@
+ok 1 - cold CLI race converges on one controller and worker, duplicate commands commit once
+ok 2 - project-scoped receipts and task reads remain isolated across worker restart
+ok 3 - real fixture worker crash at accepted preserves delivery identity over two restarts
+ok 4 - real fixture worker crash at claimed preserves delivery identity over two restarts
+ok 5 - real fixture worker crash at received preserves delivery identity over two restarts
+ok 6 - real fixture worker crash at work-committed preserves delivery identity over two restarts
+ok 7 - early ACP exit after initialize preserves the unresolved attempt and its original session
+ok 8 - controller death disconnects its worker, reaps an unresponsive ACP client and preserves uncertainty
+ok 9 - a caller lost after writing a real Unix socket frame recovers only by receipt
+ok 10 - reservations survive index reload and exclude physical aliases across project roots

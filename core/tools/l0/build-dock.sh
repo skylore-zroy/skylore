@@ -35,7 +35,37 @@ for size in 16 32 128 256 512; do
       --out "$icons/icon_${size}x${size}${suffix}.png" >/dev/null
   done
 done
-iconutil -c icns "$icons" -o "$contents/Resources/Skylore.icns"
+icon="$contents/Resources/Skylore.icns"
+if ! iconutil -c icns "$icons" -o "$icon" 2>"$temp/iconutil.log"; then
+  # Some development environments can resize PNGs but cannot run the
+  # system ICNS encoder. Pack the same ten PNG representations losslessly.
+  cat "$temp/iconutil.log" >&2
+  echo "使用已生成的 PNG 尺寸组打包 ICNS。" >&2
+  "$node_bin" - "$icons" "$icon" <<'JS'
+const fs=require('node:fs'),path=require('node:path')
+const [, ,dir,out]=process.argv
+function chunk(type,data){
+  const header=Buffer.alloc(8)
+  header.write(type,0,4,'ascii')
+  header.writeUInt32BE(data.length+8,4)
+  return Buffer.concat([header,data])
+}
+const parts=[]
+for(const [size,standard,retina] of [[16,'icp4','ic11'],[32,'icp5','ic12'],
+  [128,'ic07','ic13'],[256,'ic08','ic14'],[512,'ic09','ic10']]){
+  for(const [scale,type] of [[1,standard],[2,retina]]){
+    const name='icon_'+size+'x'+size+(scale===2?'@2x':'')+'.png'
+    const png=fs.readFileSync(path.join(dir,name))
+    if(png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||
+      png.readUInt32BE(16)!==size*scale||png.readUInt32BE(20)!==size*scale)
+      throw Error('Invalid icon representation: '+name)
+    parts.push(chunk(type,png))
+  }
+}
+fs.writeFileSync(out,chunk('icns',Buffer.concat(parts)))
+JS
+fi
+sips -g format "$icon" | grep -q 'format: icns'
 codesign --force --sign - --timestamp=none "$bundle"
 codesign --verify --strict "$bundle"
 

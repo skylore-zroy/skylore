@@ -1,0 +1,4 @@
+ok 1 - scheduler serializes a shared file while a disjoint writer runs concurrently
+ok 2 - scheduler serializes a shared environment while a disjoint writer runs concurrently
+ok 3 - L2 consultation and reply retain the pinned thread, access, tools and per-request approval
+ok 4 - a scoped revision consumes the prior verified result without repeating an independent step

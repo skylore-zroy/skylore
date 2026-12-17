@@ -1,6 +1,7 @@
 'use strict'
 const core=require('../core'), hiring=require('../hiring')
 const adoption=require('./adoption')
+const {isGone}=require('../platform')
 const {issuesProof}=require('./issues')
 const selection=require('./selection')
 const supplements=require('./supplements')
@@ -557,11 +558,7 @@ class Host{
     for(const [tid,rev] of jobs)this.scheduler.grant(pid,tid,rev)
   }
   recover(){
-    const dead=pid=>{
-      if(!Number.isInteger(pid)||pid<=0)return false
-      try{process.kill(pid,0);return false}catch(e){return e.code==='ESRCH'}
-    }
-    const stale=a=>['starting','running'].includes(a.status)&&dead(a.pid)
+    const stale=a=>['starting','running'].includes(a.status)&&isGone(a.pid)
     if(this.store.load().boards.some(b=>b.attempts.some(stale)))this.store.change(db=>{
       for(const b of db.boards)for(const a of b.attempts.filter(stale)){
         const s=one(b.steps,'stepId',a.stepId)
@@ -569,7 +566,7 @@ class Host{
       }
     })
     for(const b of this.store.load().boards)if(b.steps.some(s=>s.mailbox&&s.state==='queued'))
-      this.recoverMail(b.projectId,dead)
+      this.recoverMail(b.projectId,isGone)
   }
   close(){this.scheduler.close()}
 }

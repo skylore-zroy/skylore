@@ -1,0 +1,544 @@
+TAP version 13
+# Subtest: Windows entry flat-exports OS-03 contract and three client methods without this binding
+ok 1 - Windows entry flat-exports OS-03 contract and three client methods without this binding
+  ---
+  duration_ms: 5.368667
+  type: 'test'
+  ...
+# Subtest: Windows native executables are callable while unsafe command scripts are skipped
+ok 2 - Windows native executables are callable while unsafe command scripts are skipped
+  ---
+  duration_ms: 1.387375
+  type: 'test'
+  ...
+# Subtest: simulated Windows PATH parsing handles quotes, env expansion and native-first candidates
+ok 3 - simulated Windows PATH parsing handles quotes, env expansion and native-first candidates
+  ---
+  duration_ms: 0.487084
+  type: 'test'
+  ...
+# Subtest: recognised npm command shims dispatch to node with exact argv and reject unsafe shapes
+ok 4 - recognised npm command shims dispatch to node with exact argv and reject unsafe shapes
+  ---
+  duration_ms: 23.527959
+  type: 'test'
+  ...
+# Subtest: spawnClient preserves spawn options, forces shell:false and ignores group on Windows
+ok 5 - spawnClient preserves spawn options, forces shell:false and ignores group on Windows
+  ---
+  duration_ms: 1.356625
+  type: 'test'
+  ...
+# Subtest: native PE dispatch runs a real isolated child with unmodified argv, cwd, env and stdio
+ok 6 - native PE dispatch runs a real isolated child with unmodified argv, cwd, env and stdio
+  ---
+  duration_ms: 21.65
+  type: 'test'
+  ...
+# Subtest: Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding
+ok 7 - Windows entry flat-exports the full OS-01 contract and OS-05 clients without this binding
+  ---
+  duration_ms: 1.93075
+  type: 'test'
+  ...
+# Subtest: Windows platform modules never load shared local, Store, Host or connect modules
+ok 8 - Windows platform modules never load shared local, Store, Host or connect modules
+  ---
+  duration_ms: 0.810167
+  type: 'test'
+  ...
+# Subtest: public selector loads windows/index.js on win32 and only falls back when it is absent
+ok 9 - public selector loads windows/index.js on win32 and only falls back when it is absent
+  ---
+  duration_ms: 48.247958
+  type: 'test'
+  ...
+# Subtest: wired entry launch spawns the daemon detached with only the supplied environment
+ok 10 - wired entry launch spawns the daemon detached with only the supplied environment
+  ---
+  duration_ms: 0.387291
+  type: 'test'
+  ...
+# Subtest: authentication failures reject wrong secret/instance and malformed requests before dispatch
+ok 11 - authentication failures reject wrong secret/instance and malformed requests before dispatch
+  ---
+  duration_ms: 16.0125
+  type: 'test'
+  ...
+# Subtest: endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect
+ok 12 - endpoint and controller identity checks reject tampering, dead/reused or unconfirmable owners before connect
+  ---
+  duration_ms: 59.617083
+  type: 'test'
+  ...
+# Subtest: missing or corrupt endpoint records fail before any connection
+ok 13 - missing or corrupt endpoint records fail before any connection
+  ---
+  duration_ms: 0.928667
+  type: 'test'
+  ...
+# Subtest: stop never deletes a modified or unverifiable lock and reports release failure
+ok 14 - stop never deletes a modified or unverifiable lock and reports release failure
+  ---
+  duration_ms: 11.057125
+  type: 'test'
+  ...
+# Subtest: wired controller starts, serves receipt/status requests and quits releasing lock and endpoint
+ok 15 - wired controller starts, serves receipt/status requests and quits releasing lock and endpoint
+  ---
+  duration_ms: 29.124833
+  type: 'test'
+  ...
+# Subtest: contending controller fails LOCKED without deleting valid lock or killing unrelated processes
+ok 16 - contending controller fails LOCKED without deleting valid lock or killing unrelated processes
+  ---
+  duration_ms: 12.045167
+  type: 'test'
+  ...
+# Subtest: controller process exit cleanup removes only its own endpoint and lock
+ok 17 - controller process exit cleanup removes only its own endpoint and lock
+  ---
+  duration_ms: 36.878
+  type: 'test'
+  ...
+# Subtest: OS-05 Windows source entry wrappers stay ASCII and preserve args, stdin and exit codes
+ok 18 - OS-05 Windows source entry wrappers stay ASCII and preserve args, stdin and exit codes
+  ---
+  duration_ms: 0.852084
+  type: 'test'
+  ...
+# Subtest: OS-05 installer and uninstaller keep encoding, preflight ordering and user-data boundaries
+ok 19 - OS-05 installer and uninstaller keep encoding, preflight ordering and user-data boundaries
+  ---
+  duration_ms: 0.577333
+  type: 'test'
+  ...
+# Subtest: OS-05 Windows Skill reference and docs cover entries, isolation and client probing
+ok 20 - OS-05 Windows Skill reference and docs cover entries, isolation and client probing
+  ---
+  duration_ms: 0.4975
+  type: 'test'
+  ...
+# Subtest: OS-05 native verify entry matches test files, titles, expected count and ASCII constraints
+ok 21 - OS-05 native verify entry matches test files, titles, expected count and ASCII constraints
+  ---
+  duration_ms: 1.688708
+  type: 'test'
+  ...
+# Subtest: OS-05 missing dependencies fail closed and Chinese/space discovery stays isolated
+ok 22 - OS-05 missing dependencies fail closed and Chinese/space discovery stays isolated
+  ---
+  duration_ms: 2.296333
+  type: 'test'
+  ...
+# Subtest: OS-05 deliverable manifest matches current files without stale entries
+ok 23 - OS-05 deliverable manifest matches current files without stale entries
+  ---
+  duration_ms: 1.1775
+  type: 'test'
+  ...
+# Subtest: startBackground spawns detached, captures identity, waits for readiness and exposes safe stop
+ok 24 - startBackground spawns detached, captures identity, waits for readiness and exposes safe stop
+  ---
+  duration_ms: 1.392292
+  type: 'test'
+  ...
+# Subtest: startBackground timeout reclaims only the verified child tree
+ok 25 - startBackground timeout reclaims only the verified child tree
+  ---
+  duration_ms: 19.430042
+  type: 'test'
+  ...
+# Subtest: startBackground fails closed when the child identity cannot be captured
+ok 26 - startBackground fails closed when the child identity cannot be captured
+  ---
+  duration_ms: 0.139167
+  type: 'test'
+  ...
+# Subtest: startBackground validates command, args and spawn result
+ok 27 - startBackground validates command, args and spawn result
+  ---
+  duration_ms: 0.119416
+  type: 'test'
+  ...
+# Subtest: OS-01 contract surface exposes all required functions
+ok 28 - OS-01 contract surface exposes all required functions
+  ---
+  duration_ms: 0.692875
+  type: 'test'
+  ...
+# Subtest: contract defaultHome, privateDir, ownedDirectory, checkedFile, protectFile and syncDir
+ok 29 - contract defaultHome, privateDir, ownedDirectory, checkedFile, protectFile and syncDir
+  ---
+  duration_ms: 1.853625
+  type: 'test'
+  ...
+# Subtest: contract exclusively binds home, instance id and process creation time
+ok 30 - contract exclusively binds home, instance id and process creation time
+  ---
+  duration_ms: 15.226833
+  type: 'test'
+  ...
+# Subtest: contract validateEndpoint requires pipe identity, controller lock, instance and PID
+ok 31 - contract validateEndpoint requires pipe identity, controller lock, instance and PID
+  ---
+  duration_ms: 6.03475
+  type: 'test'
+  ...
+# Subtest: contract isGone only treats definite absence as gone
+ok 32 - contract isGone only treats definite absence as gone
+  ---
+  duration_ms: 0.071916
+  type: 'test'
+  ...
+# Subtest: contract launch spawns the daemon detached and hidden with only the supplied env
+ok 33 - contract launch spawns the daemon detached and hidden with only the supplied env
+  ---
+  duration_ms: 0.173792
+  type: 'test'
+  ...
+# Subtest: contract tracks first creation time and reclaims the held tree without partial success
+ok 34 - contract tracks first creation time and reclaims the held tree without partial success
+  ---
+  duration_ms: 0.719
+  type: 'test'
+  ...
+# Subtest: lock acquire/release creates a private record and is idempotent
+ok 35 - lock acquire/release creates a private record and is idempotent
+  ---
+  duration_ms: 11.535166
+  type: 'test'
+  ...
+# Subtest: concurrent acquire fails with LOCKED and never modifies the live lock
+ok 36 - concurrent acquire fails with LOCKED and never modifies the live lock
+  ---
+  duration_ms: 12.693542
+  type: 'test'
+  ...
+# Subtest: a dead recorded owner is verified stale, preserved as orphan, and reclaimed
+ok 37 - a dead recorded owner is verified stale, preserved as orphan, and reclaimed
+  ---
+  duration_ms: 21.032041
+  type: 'test'
+  ...
+# Subtest: a reused PID with a different CreationDate is stale, not a live owner
+ok 38 - a reused PID with a different CreationDate is stale, not a live owner
+  ---
+  duration_ms: 15.735834
+  type: 'test'
+  ...
+# Subtest: live owner and unverifiable states fail closed without deleting valid locks
+ok 39 - live owner and unverifiable states fail closed without deleting valid locks
+  ---
+  duration_ms: 26.336667
+  type: 'test'
+  ...
+# Subtest: verifyController checks lock home, instance, PID and CreationDate before credentials
+ok 40 - verifyController checks lock home, instance, PID and CreationDate before credentials
+  ---
+  duration_ms: 9.136041
+  type: 'test'
+  ...
+# Subtest: an unsafe lock file fails with UNSAFE_LOCK and is not removed
+ok 41 - an unsafe lock file fails with UNSAFE_LOCK and is not removed
+  ---
+  duration_ms: 8.671833
+  type: 'test'
+  ...
+# Subtest: release never deletes another instance lock or a still-live lock after a lost race
+ok 42 - release never deletes another instance lock or a still-live lock after a lost race
+  ---
+  duration_ms: 15.938917
+  type: 'test'
+  ...
+# Subtest: store residue is reclaimed only with matching identity, content and verified dead owner
+ok 43 - store residue is reclaimed only with matching identity, content and verified dead owner
+  ---
+  duration_ms: 1.418625
+  type: 'test'
+  ...
+# Subtest: exclusively binds a release function and attachExitCleanup is safe
+ok 44 - exclusively binds a release function and attachExitCleanup is safe
+  ---
+  duration_ms: 4.30875
+  type: 'test'
+  ...
+# Subtest: multiple OS processes race for the same lock: exactly one owner wins
+ok 45 - multiple OS processes race for the same lock: exactly one owner wins
+  ---
+  duration_ms: 866.723167
+  type: 'test'
+  ...
+# Subtest: concurrent stale takeover: only one OS process wins and a new live lock is never moved
+ok 46 - concurrent stale takeover: only one OS process wins and a new live lock is never moved
+  ---
+  duration_ms: 989.4815
+  type: 'test'
+  ...
+# Subtest: a lock with malformed CreationDate evidence is never treated as stale or reclaimed
+ok 47 - a lock with malformed CreationDate evidence is never treated as stale or reclaimed
+  ---
+  duration_ms: 66.598542
+  type: 'test'
+  ...
+# Subtest: stale takeover claim left by a dead reaper is superseded without deleting the lock
+ok 48 - stale takeover claim left by a dead reaper is superseded without deleting the lock
+  ---
+  duration_ms: 35.831583
+  type: 'test'
+  ...
+# Subtest: defaultHome honours SKYLORE_HOME and Windows profile defaults
+ok 49 - defaultHome honours SKYLORE_HOME and Windows profile defaults
+  ---
+  duration_ms: 0.3975
+  type: 'test'
+  ...
+# Subtest: Windows path validation accepts Chinese, spaces and UNC but rejects unsafe components
+ok 50 - Windows path validation accepts Chinese, spaces and UNC but rejects unsafe components
+  ---
+  duration_ms: 1.204875
+  type: 'test'
+  ...
+# Subtest: Windows path validation handles extended-length prefix only when explicitly allowed
+ok 51 - Windows path validation handles extended-length prefix only when explicitly allowed
+  ---
+  duration_ms: 0.087625
+  type: 'test'
+  ...
+# Subtest: path keys normalise case and trailing separators for isolation comparisons
+ok 52 - path keys normalise case and trailing separators for isolation comparisons
+  ---
+  duration_ms: 0.195834
+  type: 'test'
+  ...
+# Subtest: realpath comparison tolerates Windows case and extended prefix only
+ok 53 - realpath comparison tolerates Windows case and extended prefix only
+  ---
+  duration_ms: 0.1535
+  type: 'test'
+  ...
+# Subtest: isInside uses component boundaries and stays case-insensitive on Windows
+ok 54 - isInside uses component boundaries and stays case-insensitive on Windows
+  ---
+  duration_ms: 0.114292
+  type: 'test'
+  ...
+# Subtest: pipe names are local, fixed-length, derived from home and user SID
+ok 55 - pipe names are local, fixed-length, derived from home and user SID
+  ---
+  duration_ms: 1.131042
+  type: 'test'
+  ...
+# Subtest: endpoint records require matching home, SID, pipe, secret, instance, PID and fixture flag
+ok 56 - endpoint records require matching home, SID, pipe, secret, instance, PID and fixture flag
+  ---
+  duration_ms: 0.333625
+  type: 'test'
+  ...
+# Subtest: endpoint reads private runtime.json only while controller.lock matches
+ok 57 - endpoint reads private runtime.json only while controller.lock matches
+  ---
+  duration_ms: 20.030708
+  type: 'test'
+  ...
+# Subtest: endpoint validation fails closed on wrong pipe, corrupt JSON, unsafe ACL or unknown lock
+ok 58 - endpoint validation fails closed on wrong pipe, corrupt JSON, unsafe ACL or unknown lock
+  ---
+  duration_ms: 13.305625
+  type: 'test'
+  ...
+# Subtest: encode and receive implement the 4-byte length framing with strict bounds
+ok 59 - encode and receive implement the 4-byte length framing with strict bounds
+  ---
+  duration_ms: 1.298334
+  type: 'test'
+  ...
+# Subtest: receive destroys malformed, oversized, non-UTF8 and concatenated frames
+ok 60 - receive destroys malformed, oversized, non-UTF8 and concatenated frames
+  ---
+  duration_ms: 0.181167
+  type: 'test'
+  ...
+# Subtest: authorize requires correct secret first, then instance, then payload shape
+ok 61 - authorize requires correct secret first, then instance, then payload shape
+  ---
+  duration_ms: 0.192209
+  type: 'test'
+  ...
+# Subtest: sendRequest round-trips receipts and maps server errors with committed state
+ok 62 - sendRequest round-trips receipts and maps server errors with committed state
+  ---
+  duration_ms: 1.749958
+  type: 'test'
+  ...
+# Subtest: sendRequest maps connect errors to OFFLINE and post-write failures to DELIVERY_UNKNOWN
+ok 63 - sendRequest maps connect errors to OFFLINE and post-write failures to DELIVERY_UNKNOWN
+  ---
+  duration_ms: 6.903667
+  type: 'test'
+  ...
+# Subtest: sendRequest rejects mismatched or malformed replies and destroys the connection
+ok 64 - sendRequest rejects mismatched or malformed replies and destroys the connection
+  ---
+  duration_ms: 0.577542
+  type: 'test'
+  ...
+# Subtest: listenPipe validates names, reports PIPE_BUSY and never unlinks a filesystem node
+ok 65 - listenPipe validates names, reports PIPE_BUSY and never unlinks a filesystem node
+  ---
+  duration_ms: 0.307459
+  type: 'test'
+  ...
+# Subtest: requestEndpoint validates controller identity before sending any credentials
+ok 66 - requestEndpoint validates controller identity before sending any credentials
+  ---
+  duration_ms: 16.746583
+  type: 'test'
+  ...
+# Subtest: process identity compares full FILETIME strings without precision loss
+ok 67 - process identity compares full FILETIME strings without precision loss
+  ---
+  duration_ms: 0.389584
+  type: 'test'
+  ...
+# Subtest: probeProcess distinguishes alive, stale, gone, unverified and query failure
+ok 68 - probeProcess distinguishes alive, stale, gone, unverified and query failure
+  ---
+  duration_ms: 0.195083
+  type: 'test'
+  ...
+# Subtest: processStartOf caches only the current process and fails closed on missing identity
+ok 69 - processStartOf caches only the current process and fails closed on missing identity
+  ---
+  duration_ms: 0.257292
+  type: 'test'
+  ...
+# Subtest: collectTree orders descendants before parents and excludes unrelated, reused and protected PIDs
+ok 70 - collectTree orders descendants before parents and excludes unrelated, reused and protected PIDs
+  ---
+  duration_ms: 0.386625
+  type: 'test'
+  ...
+# Subtest: terminateTree kills verified descendants before the root and leaves unrelated processes alone
+ok 71 - terminateTree kills verified descendants before the root and leaves unrelated processes alone
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  ...
+# Subtest: terminateTree refuses unverified roots, protects self and honours PID reuse
+ok 72 - terminateTree refuses unverified roots, protects self and honours PID reuse
+  ---
+  duration_ms: 0.171125
+  type: 'test'
+  ...
+# Subtest: terminateTree re-verifies before kill and reports changed or failed children
+ok 73 - terminateTree re-verifies before kill and reports changed or failed children
+  ---
+  duration_ms: 0.218167
+  type: 'test'
+  ...
+# Subtest: terminateTree fails closed when a descendant CreationDate is missing and kills nothing
+ok 74 - terminateTree fails closed when a descendant CreationDate is missing and kills nothing
+  ---
+  duration_ms: 0.063334
+  type: 'test'
+  ...
+# Subtest: terminateTree reclaims a descendant that appears in the final pre-root snapshot
+ok 75 - terminateTree reclaims a descendant that appears in the final pre-root snapshot
+  ---
+  duration_ms: 0.101958
+  type: 'test'
+  ...
+# Subtest: terminateTree re-snapshots to reclaim children spawned during shutdown
+ok 76 - terminateTree re-snapshots to reclaim children spawned during shutdown
+  ---
+  duration_ms: 0.124375
+  type: 'test'
+  ...
+# Subtest: terminatePid checks CreationDate before killing and maps missing/replaced/failed cases
+ok 77 - terminatePid checks CreationDate before killing and maps missing/replaced/failed cases
+  ---
+  duration_ms: 0.105792
+  type: 'test'
+  ...
+# Subtest: every PowerShell script is ASCII-only, literal-path safe and has no dynamic execution
+ok 78 - every PowerShell script is ASCII-only, literal-path safe and has no dynamic execution
+  ---
+  duration_ms: 0.707541
+  type: 'test'
+  ...
+# Subtest: PowerShell runner resolves the absolute system binary and passes env values only
+ok 79 - PowerShell runner resolves the absolute system binary and passes env values only
+  ---
+  duration_ms: 0.371042
+  type: 'test'
+  ...
+# Subtest: PowerShell runner rejects non-Windows hosts and non-ASCII scripts before spawning
+ok 80 - PowerShell runner rejects non-Windows hosts and non-ASCII scripts before spawning
+  ---
+  duration_ms: 0.174292
+  type: 'test'
+  ...
+# Subtest: PowerShell runner reports timeout, exit status and malformed JSON deterministically
+ok 81 - PowerShell runner reports timeout, exit status and malformed JSON deterministically
+  ---
+  duration_ms: 0.226083
+  type: 'test'
+  ...
+# Subtest: SID parsing and ACL/process normalisation reject malformed native output
+ok 82 - SID parsing and ACL/process normalisation reject malformed native output
+  ---
+  duration_ms: 0.147417
+  type: 'test'
+  ...
+# Subtest: system adapter spawns detached hidden without a shell
+ok 83 - system adapter spawns detached hidden without a shell
+  ---
+  duration_ms: 0.135875
+  type: 'test'
+  ...
+# Subtest: default adapter on a POSIX host fails closed with WINDOWS_REQUIRED
+ok 84 - default adapter on a POSIX host fails closed with WINDOWS_REQUIRED
+  ---
+  duration_ms: 0.135375
+  type: 'test'
+  ...
+# Subtest: verifyAcl accepts only protected full-control ACLs for user, SYSTEM and Administrators
+ok 85 - verifyAcl accepts only protected full-control ACLs for user, SYSTEM and Administrators
+  ---
+  duration_ms: 1.000625
+  type: 'test'
+  ...
+# Subtest: privateDir creates hardened nested Chinese/space directories on Windows semantics
+ok 86 - privateDir creates hardened nested Chinese/space directories on Windows semantics
+  ---
+  duration_ms: 0.999958
+  type: 'test'
+  ...
+# Subtest: privateDir rejects loose, symlinked and non-directory targets without repairing them
+ok 87 - privateDir rejects loose, symlinked and non-directory targets without repairing them
+  ---
+  duration_ms: 0.796459
+  type: 'test'
+  ...
+# Subtest: writeJSON and readJSON enforce private ACLs, hardlink count and corruption checks
+ok 88 - writeJSON and readJSON enforce private ACLs, hardlink count and corruption checks
+  ---
+  duration_ms: 5.898583
+  type: 'test'
+  ...
+# Subtest: simulated ACL model does not depend on POSIX process.getuid or mode bits
+ok 89 - simulated ACL model does not depend on POSIX process.getuid or mode bits
+  ---
+  duration_ms: 4.704125
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2908.850042
