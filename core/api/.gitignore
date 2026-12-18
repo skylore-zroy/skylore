@@ -1,0 +1,9 @@
+dist/
+**/evidence/
+**/out/
+contract/run-*/
+**/target.json
+**/dsh-projects.json
+**/dsh-selection.json
+**/bindings/
+**/checks/

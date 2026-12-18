@@ -1,0 +1,8 @@
+{
+  "meta": { "title": "Skylore 任务看板", "description": "查看所选项目的任务进度、执行尝试和有记录的交接。" },
+  "board": "Skylore 任务看板", "workspace": "工作区", "choose": "选择工作区",
+  "toggle": "展开或收起右侧 Skylore 看板", "guide": "对话时查看任务进度、团队分工与交接记录",
+  "project": "项目", "hint": "在对话右上角点 Skylore，可并排查看看板。",
+  "refresh": "刷新", "close": "关闭看板", "missing": "没有可选工作区", "unavailable": "所选项目未打开或暂时不可用",
+  "lost": "宿主连接中断，正在重连", "loading": "正在定位项目…", "disconnected": "无法连接宿主，请刷新重试"
+}

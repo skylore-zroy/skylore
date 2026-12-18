@@ -1,0 +1,568 @@
+{
+  "schema": "skylore-board-reads/v1",
+  "status.read": {
+    "state": "ready",
+    "asOf": 1797506667965,
+    "stale": false,
+    "cursor": {
+      "instanceId": "demo-001",
+      "seq": 7
+    },
+    "projects": [
+      {
+        "projectId": "demo-002",
+        "name": "review",
+        "projectRev": 60,
+        "state": "ready",
+        "asOf": 1797506667815,
+        "stale": false,
+        "members": [
+          {
+            "id": "demo-003",
+            "name": "project",
+            "position": "agent",
+            "role": "Project Lead"
+          },
+          {
+            "id": "demo-004",
+            "name": "delivery",
+            "position": "planner",
+            "role": "Delivery Lead"
+          },
+          {
+            "id": "demo-005",
+            "name": "review",
+            "position": "review",
+            "role": "独立审核"
+          },
+          {
+            "id": "demo-006",
+            "name": "工程师",
+            "position": "worker",
+            "role": "工程实现与自测"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "demo-007",
+            "displayNo": "T01",
+            "phase": "delivery_ready",
+            "paused": false,
+            "planRev": 1,
+            "l2": true
+          }
+        ],
+        "attempts": []
+      }
+    ]
+  },
+  "events.subscribe": {
+    "state": "ready",
+    "asOf": 1797506668063,
+    "stale": false,
+    "cursor": {
+      "instanceId": "demo-001",
+      "seq": 8
+    },
+    "projects": [
+      {
+        "projectId": "demo-002",
+        "name": "review",
+        "projectRev": 60,
+        "state": "ready",
+        "asOf": 1797506667815,
+        "stale": false,
+        "members": [
+          {
+            "id": "demo-003",
+            "name": "project",
+            "position": "agent",
+            "role": "Project Lead"
+          },
+          {
+            "id": "demo-004",
+            "name": "delivery",
+            "position": "planner",
+            "role": "Delivery Lead"
+          },
+          {
+            "id": "demo-005",
+            "name": "review",
+            "position": "review",
+            "role": "独立审核"
+          },
+          {
+            "id": "demo-006",
+            "name": "工程师",
+            "position": "worker",
+            "role": "工程实现与自测"
+          }
+        ],
+        "tasks": [
+          {
+            "taskId": "demo-007",
+            "displayNo": "T01",
+            "phase": "delivery_ready",
+            "paused": false,
+            "planRev": 1,
+            "l2": true
+          }
+        ],
+        "attempts": []
+      }
+    ]
+  },
+  "progress.read": {
+    "asOf": "2026-12-17T11:24:28.614Z",
+    "items": [
+      {
+        "taskId": "demo-007",
+        "title": "实现离线列表",
+        "phase": "delivery_ready",
+        "planRev": 1,
+        "updatedAt": "2026-12-17T11:24:26.801Z",
+        "steps": [
+          {
+            "stepId": "demo-008",
+            "ownerId": "demo-003",
+            "title": "实现离线列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.517Z"
+          },
+          {
+            "stepId": "demo-009",
+            "ownerId": "demo-004",
+            "title": "编排已确认范围内的工作",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.542Z"
+          },
+          {
+            "stepId": "demo-010",
+            "ownerId": "demo-006",
+            "title": "实现列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.718Z"
+          },
+          {
+            "stepId": "demo-011",
+            "ownerId": "demo-004",
+            "title": "核对并送审 · 列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.593Z"
+          },
+          {
+            "stepId": "demo-012",
+            "ownerId": "demo-004",
+            "title": "处理项目来信",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.637Z"
+          },
+          {
+            "stepId": "demo-013",
+            "ownerId": "demo-005",
+            "title": "独立复核 · 列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.643Z"
+          },
+          {
+            "stepId": "demo-014",
+            "ownerId": "demo-006",
+            "title": "处理项目来信",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.688Z"
+          },
+          {
+            "stepId": "demo-015",
+            "ownerId": "demo-004",
+            "title": "按退回意见安排补差 · 列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.692Z"
+          },
+          {
+            "stepId": "demo-016",
+            "ownerId": "demo-004",
+            "title": "核对并送审 · 列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.746Z"
+          },
+          {
+            "stepId": "demo-017",
+            "ownerId": "demo-005",
+            "title": "独立复核 · 列表",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.772Z"
+          },
+          {
+            "stepId": "demo-018",
+            "ownerId": "demo-004",
+            "title": "交接已通过复核的最新结果",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.796Z"
+          },
+          {
+            "stepId": "demo-019",
+            "ownerId": "demo-003",
+            "title": "汇总证据，等待交付",
+            "state": "succeeded",
+            "reason": "succeeded",
+            "next": "已完成",
+            "updatedAt": "2026-12-17T11:24:26.801Z"
+          }
+        ]
+      }
+    ]
+  },
+  "task.read": {
+    "taskId": "demo-007",
+    "phase": "delivery_ready",
+    "planRev": 1,
+    "paused": false,
+    "pendingDecision": false,
+    "result": "离线验证 handoff",
+    "l2": true,
+    "steps": [
+      {
+        "stepId": "demo-008",
+        "kind": "brief",
+        "state": "succeeded",
+        "source": "caller",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 3
+        }
+      },
+      {
+        "stepId": "demo-009",
+        "kind": "plan",
+        "state": "succeeded",
+        "memberId": "demo-004",
+        "attemptId": "demo-020",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 4
+        }
+      },
+      {
+        "stepId": "demo-010",
+        "kind": "work",
+        "state": "succeeded",
+        "memberId": "demo-006",
+        "attemptId": "demo-021",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 9
+        }
+      },
+      {
+        "stepId": "demo-011",
+        "kind": "delivery",
+        "state": "succeeded",
+        "memberId": "demo-004",
+        "attemptId": "demo-022",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 5
+        }
+      },
+      {
+        "stepId": "demo-012",
+        "kind": "l2Delivery",
+        "state": "succeeded",
+        "memberId": "demo-004",
+        "attemptId": "demo-023",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 4
+        }
+      },
+      {
+        "stepId": "demo-013",
+        "kind": "review",
+        "state": "succeeded",
+        "memberId": "demo-005",
+        "attemptId": "demo-024",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 5
+        }
+      },
+      {
+        "stepId": "demo-014",
+        "kind": "l2Worker",
+        "state": "succeeded",
+        "memberId": "demo-006",
+        "attemptId": "demo-025",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 4
+        }
+      },
+      {
+        "stepId": "demo-015",
+        "kind": "delivery",
+        "state": "succeeded",
+        "memberId": "demo-004",
+        "attemptId": "demo-026",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 5
+        }
+      },
+      {
+        "stepId": "demo-016",
+        "kind": "delivery",
+        "state": "succeeded",
+        "memberId": "demo-004",
+        "attemptId": "demo-027",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 5
+        }
+      },
+      {
+        "stepId": "demo-017",
+        "kind": "review",
+        "state": "succeeded",
+        "memberId": "demo-005",
+        "attemptId": "demo-028",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 5
+        }
+      },
+      {
+        "stepId": "demo-018",
+        "kind": "handoff",
+        "state": "succeeded",
+        "memberId": "demo-004",
+        "attemptId": "demo-029",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 4
+        }
+      },
+      {
+        "stepId": "demo-019",
+        "kind": "summary",
+        "state": "succeeded",
+        "source": "handoff",
+        "expected": {
+          "planRev": 1,
+          "stepRev": 3
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "attemptId": "demo-020",
+        "stepId": "demo-009",
+        "memberId": "demo-004",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.522Z",
+        "preparingAt": "2026-12-17T11:24:26.529Z",
+        "dispatchAt": "2026-12-17T11:24:26.534Z",
+        "finishedAt": "2026-12-17T11:24:26.542Z"
+      },
+      {
+        "attemptId": "demo-030",
+        "stepId": "demo-010",
+        "memberId": "demo-006",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.548Z",
+        "preparingAt": "2026-12-17T11:24:26.553Z",
+        "dispatchAt": "2026-12-17T11:24:26.557Z",
+        "finishedAt": "2026-12-17T11:24:26.568Z"
+      },
+      {
+        "attemptId": "demo-022",
+        "stepId": "demo-011",
+        "memberId": "demo-004",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.573Z",
+        "preparingAt": "2026-12-17T11:24:26.579Z",
+        "dispatchAt": "2026-12-17T11:24:26.583Z",
+        "finishedAt": "2026-12-17T11:24:26.593Z"
+      },
+      {
+        "attemptId": "demo-023",
+        "stepId": "demo-012",
+        "memberId": "demo-004",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.598Z",
+        "preparingAt": "2026-12-17T11:24:26.602Z",
+        "dispatchAt": "2026-12-17T11:24:26.606Z",
+        "finishedAt": "2026-12-17T11:24:26.637Z"
+      },
+      {
+        "attemptId": "demo-024",
+        "stepId": "demo-013",
+        "memberId": "demo-005",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.617Z",
+        "preparingAt": "2026-12-17T11:24:26.622Z",
+        "dispatchAt": "2026-12-17T11:24:26.626Z",
+        "finishedAt": "2026-12-17T11:24:26.643Z"
+      },
+      {
+        "attemptId": "demo-025",
+        "stepId": "demo-014",
+        "memberId": "demo-006",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.648Z",
+        "preparingAt": "2026-12-17T11:24:26.652Z",
+        "dispatchAt": "2026-12-17T11:24:26.658Z",
+        "finishedAt": "2026-12-17T11:24:26.688Z"
+      },
+      {
+        "attemptId": "demo-026",
+        "stepId": "demo-015",
+        "memberId": "demo-004",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.667Z",
+        "preparingAt": "2026-12-17T11:24:26.673Z",
+        "dispatchAt": "2026-12-17T11:24:26.677Z",
+        "finishedAt": "2026-12-17T11:24:26.692Z"
+      },
+      {
+        "attemptId": "demo-021",
+        "stepId": "demo-010",
+        "memberId": "demo-006",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.698Z",
+        "preparingAt": "2026-12-17T11:24:26.704Z",
+        "dispatchAt": "2026-12-17T11:24:26.708Z",
+        "finishedAt": "2026-12-17T11:24:26.718Z"
+      },
+      {
+        "attemptId": "demo-027",
+        "stepId": "demo-016",
+        "memberId": "demo-004",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.725Z",
+        "preparingAt": "2026-12-17T11:24:26.731Z",
+        "dispatchAt": "2026-12-17T11:24:26.736Z",
+        "finishedAt": "2026-12-17T11:24:26.746Z"
+      },
+      {
+        "attemptId": "demo-028",
+        "stepId": "demo-017",
+        "memberId": "demo-005",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.752Z",
+        "preparingAt": "2026-12-17T11:24:26.757Z",
+        "dispatchAt": "2026-12-17T11:24:26.761Z",
+        "finishedAt": "2026-12-17T11:24:26.772Z"
+      },
+      {
+        "attemptId": "demo-029",
+        "stepId": "demo-018",
+        "memberId": "demo-004",
+        "status": "succeeded",
+        "deliveryState": "acknowledged",
+        "claimedAt": "2026-12-17T11:24:26.777Z",
+        "preparingAt": "2026-12-17T11:24:26.783Z",
+        "dispatchAt": "2026-12-17T11:24:26.787Z",
+        "finishedAt": "2026-12-17T11:24:26.796Z"
+      }
+    ],
+    "reviews": [
+      {
+        "submissionId": "demo-031",
+        "planRev": 1,
+        "verdict": "revise"
+      },
+      {
+        "submissionId": "demo-032",
+        "planRev": 1,
+        "verdict": "pass"
+      }
+    ]
+  },
+  "l2.read": {
+    "taskId": "demo-007",
+    "total": 2,
+    "l2": true,
+    "letters": [
+      {
+        "taskId": "demo-007",
+        "stepId": "demo-012",
+        "id": "demo-033",
+        "kind": "consult",
+        "from": "demo-006",
+        "to": "demo-004",
+        "createdAt": 1797506666568,
+        "readAt": 1797506666637,
+        "text": "请确认范围",
+        "planRev": 1
+      },
+      {
+        "taskId": "demo-007",
+        "stepId": "demo-014",
+        "id": "demo-034",
+        "kind": "reply",
+        "from": "demo-004",
+        "to": "demo-006",
+        "createdAt": 1797506666637,
+        "readAt": 1797506666688,
+        "text": "离线验证 l2Delivery",
+        "planRev": 1
+      }
+    ],
+    "reviews": [
+      {
+        "submissionId": "demo-031",
+        "planRev": 1,
+        "verdict": "revise"
+      },
+      {
+        "submissionId": "demo-032",
+        "planRev": 1,
+        "verdict": "pass"
+      }
+    ]
+  },
+  "l2.mine": {
+    "total": 1,
+    "tasks": [
+      {
+        "taskId": "demo-007",
+        "title": "实现离线列表",
+        "displayNo": "T01",
+        "phase": "delivery_ready",
+        "paused": false
+      }
+    ]
+  }
+}

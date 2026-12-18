@@ -1,0 +1,8 @@
+{
+  "meta": { "title": "Skylore task board", "description": "Inspect progress, attempts and recorded handoffs in the selected project." },
+  "board": "Skylore task board", "workspace": "Workspace", "choose": "Choose a workspace",
+  "toggle": "Toggle Skylore in the right sidebar", "guide": "Follow tasks, teammates and handoffs alongside your chat",
+  "project": "Project", "hint": "Select Skylore in the chat header to view the board alongside your conversation.",
+  "refresh": "Refresh", "close": "Close board", "missing": "No workspaces available", "unavailable": "Project closed or unavailable",
+  "lost": "Host connection lost. Reconnecting…", "loading": "Locating project…", "disconnected": "Cannot reach the host. Refresh to retry."
+}

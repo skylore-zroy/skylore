@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skylore-board",
+  "version": "1.0.0",
+  "description": "当前工作区的本地只读任务看板，按需查看执行、审核与交接。",
+  "extensions": { "com.openai": { "interface": { "displayName": "Skylore 任务看板" } } }
+}

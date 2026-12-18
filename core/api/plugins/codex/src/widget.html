@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Skylore · 当前工作区</title>
+<style>
+  body{margin:0;background:#f5f7fa;color:#172535;font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;display:flex;flex-direction:column;height:100dvh}
+  .viewport{flex:1;min-height:0;overflow-y:auto;position:relative;contain:layout paint}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px max(3%,12px);background:#fff;border-bottom:1px solid #dce3eb}
+  #status{margin-right:auto;color:#526478}
+  button{cursor:pointer;border-radius:7px;border:1px solid #dce3eb;background:#fff;font:inherit;color:inherit;padding:5px 11px}
+  button:hover{background:#eaf1ff}
+  button:focus-visible{outline:3px solid #1459d5;outline-offset:2px}
+  button:disabled{opacity:.6;cursor:default}
+  #refresh,#reopen{background:#1e3655;color:white;border-color:#1e3655}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span id="status" role="status">正在连接本地看板…</span>
+  <button id="refresh" disabled>刷新</button>
+  <button id="close">关闭看板</button>
+  <button id="reopen" hidden>重开看板</button>
+</div>
+<div class="viewport"><div id="slot"></div></div>
+<script>
+(() => {
+  'use strict'
+  /* BOARD */
+  const get=id=>document.getElementById(id)
+  const refresh=get('refresh'), close=get('close'), reopen=get('reopen'), status=get('status')
+  let ui, last, pending, deadline, expiry, serial=0, selected=[]
+  let ready=false, closed=false, disposed=false, initial=true, origin='*'
+  const send=message=>parent.postMessage({jsonrpc:'2.0',...message},origin==='null'?'*':origin)
+  function finish() {
+    clearTimeout(deadline)
+    pending=undefined
+    refresh.disabled=!ready || closed
+  }
+  function cancel() {
+    if (pending && ready) send({method:'notifications/cancelled',params:{requestId:pending,reason:'View changed'}})
+    finish()
+  }
+  function failed(reason='offline') {
+    finish()
+    clearTimeout(expiry)
+    if (closed || disposed) return
+    if (reason==='scope') {
+      last=null
+      selected=[]
+      status.textContent='未绑定当前工作区，请用本地启动器重开。'
+    } else status.textContent=ready?'读取中断，请检查项目后刷新。':'未连接界面桥，请查看工具文字结果。'
+    if (last) ui.update({...last,connection:'offline'})
+    else ui.fail()
+  }
+  function expire() {
+    if (!last || closed || disposed || last.connection!=='ready') return
+    last={...last,connection:'stale'}
+    status.textContent='快照已过期，请刷新。'
+    ui.update(last)
+  }
+  function render(result) {
+    finish()
+    clearTimeout(expiry)
+    const view=result?._meta?.skyloreView
+    if (result?.isError || view?.schema!=='skylore-board/v1') return failed(result?.structuredContent?.status)
+    if (last && last.projectId!==view.projectId) return failed('scope')
+    if (!ui.update(view)) return failed('scope')
+    last=view
+    status.textContent=view.connection==='ready'?'当前工作区 · 手动刷新':'当前状态未知，请刷新。'
+    if (view.connection==='ready') {
+      const ttl=Date.parse(view.syncedAt)+45000-Date.now()
+      if (!(ttl>0)) expire()
+      else expiry=setTimeout(expire,Math.min(45000,ttl))
+    }
+  }
+  function request(method,params) {
+    cancel()
+    const id=pending=++serial
+    refresh.disabled=true
+    deadline=setTimeout(()=>{if (pending===id) {cancel();failed()}},ready?24000:8000)
+    send({id:pending,method,params})
+  }
+  function load(ids=selected) {
+    if (!ready || closed || disposed) return
+    initial=false
+    selected=ids.slice()
+    status.textContent=ids.length?'正在读取任务详情…':'正在刷新任务目录…'
+    request('tools/call',{name:'skylore_board',arguments:{taskIds:ids}})
+  }
+  function mount() {
+    closed=false
+    ui=mountBoard(get('slot'),{onSelection:load})
+    close.hidden=refresh.hidden=false
+    reopen.hidden=true
+  }
+  function hide() {
+    closed=true
+    initial=false
+    cancel()
+    clearTimeout(expiry)
+    ui?.destroy()
+    ui=last=null
+    selected=[]
+    close.hidden=refresh.hidden=true
+    reopen.hidden=false
+    status.textContent='看板已关闭'
+  }
+  function dispose() {
+    if (disposed) return
+    hide()
+    disposed=true
+    window.removeEventListener('message',receive)
+    document.body.replaceChildren()
+  }
+  function receive(event) {
+    const m=event.data
+    if (disposed || event.source!==parent || !m || m.jsonrpc!=='2.0' || (origin!=='*' && event.origin!==origin)) return
+    if (m.method==='ui/resource-teardown') {
+      dispose()
+      send({id:m.id,result:{}})
+      return
+    }
+    if (closed) return
+    if (ready && initial && m.method==='ui/notifications/tool-result') {
+      initial=false
+      render(m.params)
+      return
+    }
+    if (pending===undefined || pending!==m.id || m.method) return
+    if (m.error || !m.result) return failed()
+    if (ready) return render(m.result)
+    if (m.result.protocolVersion!=='2026-01-26') return failed()
+    origin=event.origin
+    ready=true
+    finish()
+    send({method:'ui/notifications/initialized',params:{}})
+    deadline=setTimeout(()=>{if (initial) {initial=false;failed()}},24000)
+  }
+  function connect() {
+    if (window===parent) return failed()
+    initial=true
+    request('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'skylore-board',version:'1.0.0'},appCapabilities:{}})
+  }
+  refresh.onclick=()=>load()
+  close.onclick=()=>{hide();reopen.focus()}
+  reopen.onclick=()=>{mount();if (ready) load([]);else connect()}
+  window.addEventListener('message',receive)
+  window.addEventListener('pagehide',dispose,{once:true})
+  mount()
+  connect()
+})()
+</script>
+</body>
+</html>

@@ -10,5 +10,5 @@
 node_modules/
 构建/
 验证/
-api/
+/api/
 *.app/

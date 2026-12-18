@@ -1,8 +1,10 @@
-# Skylore Core
+# Skylore Core 与桌面看板
+
+本分支收录 [Codex 与 DeepSeek Harness 看板源码和构建说明](core/api/README.md)。仅使用 Core 时可直接选择 [main](https://github.com/skylore-zroy/skylore/tree/main)。
 
 在 macOS 本地组织多智能体开发。用户与当前对话商定目标，Delivery 负责派工与接续，成员可以直接协作，Review 按工作项核验结果。后台独立运行，关闭管理窗口后任务可以继续执行。
 
-此仓库保存 Core 的独立源码快照，包括命令行、原生 Dock 宿主、会话适配、项目通信、调度、记忆和协作 Skill。双端可视化插件、旧版 VS Code 扩展、用户项目数据和编译产物均不随源码分发。
+此仓库保存 Core 的独立源码快照，包括命令行、原生 Dock 宿主、会话适配、项目通信、调度、记忆和协作 Skill。旧版 VS Code 扩展、用户项目数据和编译产物均不随源码分发。
 
 ## 运行
 

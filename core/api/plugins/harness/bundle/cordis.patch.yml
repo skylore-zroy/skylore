@@ -1,0 +1,3 @@
+- insert:
+    - id: skylore-task-board
+      name: '@local/skylore-task-board'
