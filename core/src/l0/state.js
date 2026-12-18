@@ -143,7 +143,7 @@ function changeRole({p,b},x){
   return {memberId:m.id,role:m.role,bindingRev:binding(p,m)}
 }
 function projectOp({store,home,projectId,fixture=false,profiles,op,payload={},commandId}){
-  const write=['sessions.commit','templates.instantiate','members.role'].includes(op)
+  const write=['instances.add','sessions.commit','templates.instantiate','members.role'].includes(op)
   const run=db=>{
     const ctx=board(db,projectId,false),{p,b}=ctx
     need(p.l0&&db.l0?.fixture===fixture,'MODE_MISMATCH')
@@ -159,6 +159,7 @@ function projectOp({store,home,projectId,fixture=false,profiles,op,payload={},co
     }
     let result
     if(op==='templates.instantiate')result=instantiate(ctx,home,payload,profiles,fixture)
+    else if(op==='instances.add')result=require('./instances').add(ctx,payload,commandId,profiles)
     else if(op==='members.role')result=changeRole(ctx,payload)
     else if(['sessions.list','sessions.preview','sessions.commit'].includes(op))
       result=sessions.operation(ctx,{op,payload,commandId,profiles,fixture})

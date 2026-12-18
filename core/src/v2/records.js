@@ -1,6 +1,6 @@
 'use strict'
 const {now,need,one,digest}=require('./common')
-const lanes={agent:'project',planner:'delivery',worker:'agent',review:'review',user:'project'}
+const lanes={agent:'project',planner:'delivery',worker:'agent',advisor:'agent',review:'review',user:'project'}
 const lane=position=>lanes[position]||'unknown'
 const compact=x=>JSON.parse(JSON.stringify(x))
 const head=text=>String(text||'').slice(0,96)

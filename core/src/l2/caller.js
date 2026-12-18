@@ -16,9 +16,10 @@ function ready(b,t,s){
 }
 function begin(ctx,t,x){
   need(t.l2&&ctx.p.l0&&!t.question&&!t.caller,'L2_NOT_ENABLED')
-  fields(x,['ref','acceptance','domains','prerequisites','designConfirmation'])
+  fields(x,['ref','plan','acceptance','domains','prerequisites','designConfirmation'])
   need(x.ref===null||typeof x.ref==='string'&&/^[0-9a-f]{64}$/.test(x.ref),'INVALID_INPUT')
-  const {ref,...meta}=x
+  const {ref,plan,...meta}=x
+  t.plan=require('./brief').plan(plan)
   for(const k of ['acceptance','domains','prerequisites'])if(meta[k]!==undefined){
     need(Array.isArray(meta[k])&&meta[k].length<=64,'INVALID_INPUT')
     meta[k].forEach(v=>str(v,4000))
@@ -47,6 +48,7 @@ function record(ctx,t,s,text,meta){
   const at=now(),a={attemptId:id(),taskId:t.taskId,stepId:s.stepId,planRev:s.planRev,
     bindingRev:s.bindingRev,memberId:s.ownerId,local:true,status:'running',claimedAt:at,
     inputHash:digest([t.caller,s.stepId,s.stepRev,text,meta]),deliveryState:'acknowledged'}
+  if(s.kind==='projectRepair')a.acceptanceHash=require('./review').scope(b,t,s).acceptanceHash
   if(s.kind==='resolve'){
     a.resolutionHash=contract.resolution(b,t)
     const request=contract.designRequest(b,t)
@@ -74,7 +76,7 @@ function requests(ctx,t){
     else {
       const {materials}=require('../v2/context').pack(ctx.p,b,t,s,null,true,[])
       item.required=materials.required
-      item.question=t.hold?.reason
+      item.question=s.kind==='projectRepair'?s.title:t.hold?.reason
       item.userAnswer=t.hold?.userAnswer
       if(s.kind==='resolve')item.proposals=t.proposals.filter(v=>v.planRev===t.planRev)
     }

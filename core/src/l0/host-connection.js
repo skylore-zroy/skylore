@@ -5,6 +5,20 @@ const {need,position}=require('../v2/common')
 const {createAdapter}=require('../v2/adapter')
 const {builtins}=require('../connect')
 const state=require('./state')
+const {memberAccess}=require('../core')
+const {readJSON}=require('./local')
+const path=require('node:path')
+
+// Only a private, user-owned runtime preference can opt into this default.
+// Never take it from a team template, imported project or agent message.
+function accessPolicy({home,fixture}){
+  const full=!fixture&&readJSON(path.join(home,'execution.json'))?.defaultAccess==='full'
+  return (p,m,profile)=>{
+    const access=memberAccess(p,m)
+    if(!full||access!=='native'||m.access!=null||m.provider==='codex'&&p.codexAccess!=null)return access
+    return ['codex','claude','dsh','kimiLocal','acp'].includes(profile?.kind)?'full':access
+  }
+}
 
 function profiles(fixture){
   return fixture?[
@@ -24,7 +38,9 @@ function offline(job,ms){
     const meta={
       brief:{acceptance:['离线验收'],domains:['测试'],designConfirmation:'none'},
       plan:{jobs:[{key:'fixture',to:worker?.name,task:'离线验证',acceptance:'完成验证',dependsOn:[],writes:[],environments:[]}]},
-      delivery:s.l2Review?.stage==='final'?{action:'finish'}:{action:'submit',artifactSha256:'a'.repeat(64)},
+      delivery:s.l2Review?.stage==='final'?{action:'finish'}:
+        ['solution','repair'].includes(s.l2Review?.stage)?{action:'rework',affected:s.l2Review.keys}:
+          {action:'submit',artifactSha256:'a'.repeat(64)},
       l2Delivery:{action:'observe'},l2Project:{action:'observe'},
       review:{submissionId:s.submissionId||t.activeSubmissionId,verdict:'pass'}
     }[s.kind]
@@ -41,4 +57,4 @@ function connection(config,options){
   if(!config.fixture)return createAdapter(identity)
   return (job,api)=>createAdapter({...identity,call:offline(job,ms)})(job,api)
 }
-module.exports={profiles,connection}
+module.exports={profiles,connection,accessPolicy}

@@ -56,13 +56,13 @@ function memoryRev(b,p,m,notes){
     ...(b.l2Knowledge||[]).filter(n=>n.memberId===m.id&&selected.has(n.id))
       .map(n=>[n.id,n.revision,n.status,digest(n.text)])])
 }
-function pack(p,b,t,s,session,allowed=true,sessionNotes){
+function pack(p,b,t,s,session,allowed=true,sessionNotes,access=s.access){
   need(allowed&&p.id===b.projectId&&b.tasks.includes(t)&&s.taskId===t.taskId,'NOT_AUTHORIZED')
   const member=get(p,s.ownerId)
   const assignment=s.continuation?.remaining||s.revisedAssignment||s.title
   contract.validate(b,t,s)
   if(s.kind==='plan'&&t.designPending)need(contract.minimum(t)<=32,'CONTEXT_TOO_LARGE','独立提案超过计划容量，请拆分任务')
-  const required={...contract.fields(t),permissions:s.access,pending:t.pending||[],
+  const required={...contract.fields(t),permissions:access,pending:t.pending||[],
     ...(assignment===t.goal?{assignmentRef:'goal'}:{assignment}),supplements:s.supplements||[]}
   Object.assign(required,require('./guidance').packet(b,t,s))
   if(s.control?.checkpoint)required.checkpoint=s.control.checkpoint
@@ -90,7 +90,7 @@ function pack(p,b,t,s,session,allowed=true,sessionNotes){
     const rows=require('./supplements').read(b,t,true).filter(x=>!x.retired)
     if(rows.length)required.supplementSteps=[...new Set(rows.map(x=>x.w))].map(w=>({stepId:w.stepId,key:w.key,assignment:w.title,acceptance:w.acceptance}))
   }
-  if(s.kind==='delivery'||s.kind==='review'){
+  if(s.kind==='delivery'||s.kind==='review'||s.kind==='projectRepair'){
     // Mandatory even for a session with an acknowledged memory delta.
     Object.assign(required,s.l2Review&&t.l2?require('../l2/review').scope(b,t,s):requirements.scope(b,t))
   }
@@ -129,7 +129,7 @@ function pack(p,b,t,s,session,allowed=true,sessionNotes){
     }
   }
   const anchor=digest([p.id,t.taskId,t.planRev,s.bindingRev,session,b.scopeRev,
-    ...(p.l0?[member.currentSessionId,member.routeRev]:[])])
+    ...(p.l0?[s.instanceSessionId||member.currentSessionId,member.routeRev]:[])])
   const prior=session&&b.receipts.find(r=>r.anchor===anchor)
   const hashes=notes.map(n=>digest(n))
   const proofRefs=b.steps.filter(x=>x.taskId===t.taskId&&x.evidenceId&&

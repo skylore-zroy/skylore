@@ -5,9 +5,10 @@ const net=require('node:net'),fs=require('node:fs'),path=require('node:path')
 const {randomUUID,randomBytes,createHash}=require('node:crypto')
 const {check,error,codeOf,defaultHome,privateDir,exclusively,readJSON,writeJSON,encode,receive}=require('./local')
 const {Supervisor}=require('./supervisor')
+const {MAX_CONCURRENT}=require('../v2/resources')
 const projectOps=new Set(['l2.read','l2.send','l2.staff','l2.decide','l2.answer','l2.sync','l2.receipt','l2.startup',
   'l2.remember','l2.recall','l2.assess','l2.respond','l2.mine',
-  'task.command','task.read','command.read','sessions.list','sessions.preview',
+  'task.command','task.read','command.read','instances.add','instances.list','sessions.list','sessions.preview',
   'sessions.commit','templates.instantiate','members.role','approval.respond','approval.list','project.stop','project.restart'])
 const globalOps=new Set(['templates.list','templates.save','import.inspect','import.stage'])
 const dock=process.argv.includes('--dock'),fixture=process.argv.includes('--fixture')
@@ -20,11 +21,28 @@ async function main(){
   process.once('exit',release)
   let seq=0,state='starting',quit,quitting=false
   const waiting=new Set()
+  let scheduled=false,dirty=false
+  function scheduleWake(){
+    if(state!=='ready')return
+    dirty=true
+    if(scheduled)return
+    scheduled=true
+    setTimeout(async()=>{
+      dirty=false
+      try{if(state==='ready')await monitor.scan(supervisor.list())}
+      catch(e){monitor.error=codeOf(e)}
+      finally{scheduled=false;if(dirty)scheduleWake()}
+    },300).unref()
+  }
   function changed(){
     seq++
     for(const wake of waiting)wake()
+    scheduleWake()
   }
   const supervisor=new Supervisor({home,instanceId,fixture,changed})
+  const monitor=new (require('./project-wake').Monitor)(home,
+    (p,taskId)=>supervisor.call(p.projectId,p.workerEpoch,'task.read',{taskId},randomUUID()),
+    fixture?async()=>'fixture':undefined)
   const expected=process.env.SKYLORE_START_GENERATION
   if(expected!==undefined)check(String(supervisor.index.quitGeneration)===expected,'STALE_START')
   const indexFile=path.join(home,'runtime.json')
@@ -40,7 +58,7 @@ async function main(){
     .update(fs.readFileSync(path.resolve(__dirname,'../../protocol/l0-wire.v1.json'))).digest('hex')
   const sockets=new Set()
   const cursor=()=>({instanceId,seq})
-  const status=()=>({instanceId,pid:process.pid,ownerPid:dock?process.ppid:null,dock,fixture,state,
+  const status=()=>({instanceId,projectWake:true,...(monitor.error?{wakeError:monitor.error}:{}),pid:process.pid,ownerPid:dock?process.ppid:null,dock,fixture,state,maxConcurrent:MAX_CONCURRENT,
     asOf:Date.now(),cursor:cursor(),stale:false,projects:supervisor.list(),...(quit?{stopping:quit}:{})})
   function beginStop(){
     if(!quit){
@@ -81,6 +99,7 @@ async function main(){
     check(payload && typeof payload==='object' && !Array.isArray(payload),'INVALID_PAYLOAD')
     if(op==='hello')return {protocolRev:1,buildHash,state,cursor:cursor(),capabilities:['project','sessions','templates','import','task','status'],quitGeneration:supervisor.index.quitGeneration}
     if(op==='status.read')return status()
+    if(op==='wake.refresh'){scheduleWake();return {scheduled:state==='ready'}}
     if(op==='events.subscribe'){
       const last=payload.cursor
       if(state==='ready'&&last?.instanceId===instanceId&&last.seq===seq){

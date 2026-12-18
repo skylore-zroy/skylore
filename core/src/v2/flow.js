@@ -12,7 +12,7 @@ const issues=require('./issues')
 const history=require('./plan-history')
 const review=require('../l2/review')
 const seat={projectSync:'agent',deliverySync:'planner',coordinate:'planner',brief:'agent',answer:'agent',resolve:'agent',plan:'planner',work:'worker',delivery:'planner',
-  l2Delivery:'planner',l2Worker:'worker',l2Project:'agent',l2Review:'review',
+  l2Delivery:'planner',l2Worker:'worker',l2Advisor:'advisor',l2Project:'agent',l2Review:'review',projectRepair:'agent',
   review:'review',handoff:'planner',summary:'agent'}
 const active=s=>['starting','running','reconciling','pausing'].includes(s.state)
 const stepsOf=(b,t)=>b.steps.filter(s=>s.taskId===t.taskId)
@@ -122,6 +122,10 @@ function dependenciesReady(b,t,s){
 // Only the brief may pass that hold, and its resolution waits for the result.
 function allowed(t,s){
   if(!require('./guidance').allowed(t,s)||t.paused||t.adoption&&t.adoption.state!=='started')return false
+  if(t.hold?.kind==='legacyRework')return s.kind==='projectRepair'&&s.stepId===t.hold.projectStepId
+  // A direct clarification can inform the pending decision. It cannot
+  // release the hold, accept a change or resume a paused work item.
+  if(t.l2&&s.l2Mail?.type==='consult'&&(s.l2Mail.returnReceipt||s.l2Mail.projectQuestion))return true
   if(s.kind==='coordinate'&&t.hold?.kind==='change')return true
   if(t.designPending&&['delivery','review','handoff','summary'].includes(s.kind))return false
   if(t.designPending&&s.kind==='work'&&s.mode!=='proposal')return false
@@ -159,6 +163,7 @@ function refresh(b,t){
       }
     }
     s.blockers=blocked.length?[{code:'needs_result',stepIds:blocked}]:[]
+    if(!blocked.length&&t.l2===true)review.readyItem(b,t,s)
     transition(b,s,blocked.length?'waiting_dependency':'queued')
   }
 }
@@ -202,6 +207,10 @@ function installPlan(ctx,t,jobs,origin){
     if(prior){assigned.set(key,prior);continue}
     const s=insert(ctx,t,'work',str(job.task,2400),[],m.id)
     s.key=key
+    if(t.l2&&job.mode!=='proposal'){
+      need(job.reviewRoute==null||['direct','delivery'].includes(job.reviewRoute),'INVALID_PLAN')
+      s.reviewRoute=job.reviewRoute??'direct'
+    }
     if(t.adoption){
       const inputs=[...t.adoption.manifest.reuse,...t.adoption.manifest.remaining]
       s.legacyInputs=job.legacyInputs??inputs.map(x=>x.id)
@@ -367,7 +376,7 @@ function complete(ctx,t,s,a,result){
   contract.validate(b,t,s)
   if(s.kind==='resolve')need(a.resolutionHash===contract.resolution(b,t),'STALE_SUBMISSION')
   if(s.kind==='work')need(a.assignmentHash===digest(requirements.assignment(b,t,s)),'STALE_SUBMISSION')
-  if(s.kind==='delivery'||s.kind==='review'){
+  if(s.kind==='delivery'||s.kind==='review'||s.kind==='projectRepair'){
     const current=t.l2===true&&s.l2Review?review.scope(b,t,s):requirements.scope(b,t)
     need(a.acceptanceHash===current.acceptanceHash,'STALE_SUBMISSION')
   }
@@ -416,7 +425,8 @@ function complete(ctx,t,s,a,result){
     refresh(b,t);return
   }
   transition(b,s,'succeeded')
-  if(t.hold&&!['brief','resolve','work','coordinate'].includes(s.kind)) {
+  if(t.hold&&!['brief','resolve','work','coordinate'].includes(s.kind)&&
+    !(t.hold.kind==='legacyRework'&&s.stepId===t.hold.projectStepId)) {
     transition(b,s,'superseded');refresh(b,t);return
   }
   const hold=(reason,requiresUser=false,affected=null)=>{
@@ -470,6 +480,8 @@ function complete(ctx,t,s,a,result){
       else installPlan(ctx,t,meta.jobs,s)
       break
     case 'work':{
+      if(t.l2&&typeof meta.artifactSha256==='string'&&/^[a-f0-9]{64}$/.test(meta.artifactSha256))
+        a.artifactSha256=meta.artifactSha256
       issues.resolved(b,t,s,a)
       handoff(p,b,t,s,m,meta.mail)
       if(meta.proposal||meta.objection||s.mode==='proposal'){
@@ -528,6 +540,7 @@ function complete(ctx,t,s,a,result){
       }
       break
     }
+    case 'projectRepair':review.solution(ctx,t,s,meta);break
     case 'delivery':
       if(t.l2===true&&s.l2Review){review.deliver(ctx,t,s,meta,text);break}
       if(meta.action==='rework'){reopen(ctx,t,meta.affected,text);break}

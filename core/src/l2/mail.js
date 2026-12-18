@@ -74,6 +74,7 @@ function inbox(ctx,t,memberId,messageId) {
   for (const m of messages) {
     const d=unread.get(m.messageId)
     if (!d) continue
+    if (m.topic==='alert'&&ctx.b.steps.some(s=>s.taskId===t.taskId&&s.stepId===m.stepId&&s.state==='superseded')) continue
     if (rows.length===BATCH || m.text.length>budget) break
     rows.push(project(m,d))
     budget-=m.text.length
@@ -191,4 +192,4 @@ function notes(ctx,t) {
   return [...items.values()].sort((a,b)=>a.at-b.at)
 }
 
-module.exports={record,inbox,ack,history,note,monitor,notes}
+module.exports={TEXT,record,inbox,ack,history,note,monitor,notes}

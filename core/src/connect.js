@@ -183,7 +183,7 @@ function processText(exe,args,cwd,prompt,signal,onActivity,onChild){
    spawned.stdin.on('error',()=>{});spawned.stdin.end(prompt)
  })
 }
-async function chatCLI(p,cwd,messages,signal,stream=()=>{},codexModel='',nativeOptions,onActivity,access,approve,onChild){
+async function chatCLI(p,cwd,messages,signal,stream=()=>{},codexModel='',nativeOptions,onActivity,access,approve,onChild,claudeSessionId,resumeClaude){
  const prompt=messages.map(m=>m.role+'\n'+m.content).join('\n\n')
  if(p.kind==='dsh')return processText(p.exe,['headless',...(access==='full'?['--permission-mode','danger-full-access','--approval-policy','never']:[]),'-'],cwd,prompt,signal,onActivity,onChild)
  if(p.kind==='kimiLocal'||p.kind==='acp'){
@@ -200,16 +200,16 @@ async function chatCLI(p,cwd,messages,signal,stream=()=>{},codexModel='',nativeO
    nativeOptions.trace={threadId:result.threadId,turnId:result.turnId,...(result.checks?{checks:result.checks}:{}),...(result.usage?{usage:result.usage}:{})}
    return result.text
  }
- const args=p.kind==='claude'?['-p',...(access==='full'?['--permission-mode','bypassPermissions']:[]),'--output-format','text']:p.args
+ const args=p.kind==='claude'?['-p',...(claudeSessionId?[resumeClaude?'--resume':'--session-id',claudeSessionId]:[]),...(access==='full'?['--permission-mode','bypassPermissions']:[]),'--output-format','text']:p.args
  return processText(p.exe,args,cwd,prompt,signal,onActivity,onChild)
 }
-async function call(p,{key,cwd,messages,signal,stream=()=>{},codexModel='',nativeOptions,onActivity,access,approve,onUsage,onChild}){
+async function call(p,{key,cwd,messages,signal,stream=()=>{},codexModel='',nativeOptions,onActivity,access,approve,onUsage,onChild,claudeSessionId,resumeClaude}){
  if(p.kind==='echo'){
    const last=messages.at(-1).content
    return '【离线回声 · 未调用模型】\n'+last.slice(0,600)
  }
  if(isCLI(p)){
-   const answer=await chatCLI(p,cwd,messages,signal,stream,codexModel,nativeOptions,onActivity,access,approve,onChild)
+   const answer=await chatCLI(p,cwd,messages,signal,stream,codexModel,nativeOptions,onActivity,access,approve,onChild,claudeSessionId,resumeClaude)
    assert(answer,'CLI 未返回文本。')
    return checkAnswer(answer)
  }

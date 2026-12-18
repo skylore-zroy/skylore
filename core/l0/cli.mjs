@@ -1,25 +1,31 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
-import net from 'node:net'
+import client from '../src/l0/rpc-client.js'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {randomUUID,createHash} from 'node:crypto'
 import {spawn} from 'node:child_process'
 import {setTimeout as sleep} from 'node:timers/promises'
 import local from '../src/l0/local.js'
-const {defaultHome,check,privateDir,readJSON,encode,receive,error,codeOf,endpoint,exclusively}=local
+import projectWake from '../src/l0/project-wake.js'
+import briefSpec from '../src/l2/brief.js'
+const {defaultHome,check,privateDir,readJSON,error,codeOf,exclusively}=local
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const argv=process.argv.slice(2)
-let fixture=false,noStart=false,headless=false,commandId=randomUUID(),home
+let fixture=false,noStart=false,headless=false,commandId=randomUUID(),home,attemptId
 const usage=[
   'skylore [--home DIR] [--fixture] [--headless] [--no-start] [--id KEY] COMMAND',
   'connections | start | status | open DIR [NAME] | stop PROJECT | restart PROJECT | quit',
   'ask PROJECT TEXT | task PROJECT TEXT | read PROJECT TASK | receipt PROJECT KEY',
   'lead PROJECT JSON|- | mine PROJECT | wait PROJECT TASK | respond PROJECT TASK JSON|-',
+  'lead JSON: {"goal":"目标","plan":"已定技术方向","acceptance":["验收标准"]} (goal and plan required)',
+  'wake-bind PROJECT TASK | wake-status PROJECT TASK',
   'decide PROJECT TASK REVISION DECISION TEXT',
+  'instances PROJECT | instance-add PROJECT TASK MEMBER NUMBER --user-approved',
   'sessions PROJECT MEMBER | approve PROJECT CHALLENGE | deny PROJECT CHALLENGE',
   'inbox PROJECT TASK | answer PROJECT TASK DECISION TEXT | sync PROJECT TASK',
   'send PROJECT TASK MEMBER[,MEMBER] TEXT | consult PROJECT TASK MEMBER TEXT',
+  '--attempt ATTEMPT consult PROJECT TASK MEMBER TEXT   (active team member)',
   'reply PROJECT TASK MESSAGE | role PROJECT MEMBER | here [DIR]',
   'assess PROJECT NAME ROLE [TASK]',
   'remember PROJECT MEMBER KIND TOPIC TEXT | recall PROJECT MEMBER [QUERY]',
@@ -27,12 +33,12 @@ const usage=[
   'rpc OP JSON [PROJECT]    (use - to read JSON from stdin)',
   'l2.read | l2.send | l2.answer | l2.staff | l2.decide'
 ]
+function origin(){
+  return projectWake.origin(process.env)
+}
 function conversationRef(projectId){
-  for(const name of ['SKYLORE_CONVERSATION_ID','CLAUDE_CODE_SESSION_ID','CODEX_THREAD_ID']){
-    const id=process.env[name]
-    if(id)return createHash('sha256').update(JSON.stringify([name,projectId,id])).digest('hex')
-  }
-  return null
+  const source=origin()
+  return source?createHash('sha256').update(JSON.stringify([source[0],projectId,source[1]])).digest('hex'):null
 }
 function input(value){
   try{
@@ -41,32 +47,8 @@ function input(value){
     return x
   }catch{throw error('INVALID_INPUT')}
 }
-async function rpc(op,payload={},projectId,workerEpoch){
-  const {socket,secret,instanceId,fixture:isFixture}=endpoint(home)
-  check(fixture===isFixture,'MODE_MISMATCH')
-  const requestId=randomUUID()
-  const bytes=encode({v:1,type:'request',requestId,auth:secret,instanceId,
-    commandId,op,projectId,workerEpoch,payload})
-  return new Promise((resolve,reject)=>{
-    const client=net.createConnection(socket)
-    let wrote=false,done=false
-    const fail=e=>{
-      if(done)return
-      done=true;client.destroy()
-      reject(wrote?error('DELIVERY_UNKNOWN'):e)
-    }
-    client.setTimeout(36000,()=>fail(error('TIMEOUT')))
-    client.on('error',fail)
-    client.on('end',()=>fail(error('OFFLINE')))
-    client.on('close',()=>fail(error('OFFLINE')))
-    client.on('connect',()=>{wrote=true;client.write(bytes)})
-    receive(client,reply=>{
-      if(!reply||reply.requestId!==requestId||reply.instanceId!==instanceId)return fail(error('BAD_REPLY'))
-      done=true;client.end()
-      if(!reply.ok)return reject(Object.assign(error(reply.error),{committed:reply.committed}))
-      resolve(reply.data)
-    })
-  })
+function rpc(...args){
+  return client.rpc({home,fixture,commandId},...args)
 }
 function offline(e){return ['OFFLINE','ENOENT','ECONNREFUSED'].includes(e.code)}
 async function online(){
@@ -100,7 +82,7 @@ async function ensure(launch) {
           const args=headless?[path.join(root,'src/l0/daemon.js')]:['--background','--home',home]
           if(fixture)args.push('--fixture')
           const env={...process.env,SKYLORE_HOME:home,SKYLORE_START_GENERATION:String(expected)}
-          for(const k of ['SKYLORE_CONVERSATION_ID','CLAUDE_CODE_SESSION_ID','CODEX_THREAD_ID'])delete env[k]
+          for(const k of ['SKYLORE_CONVERSATION_ID','CLAUDE_CODE_SESSION_ID','CODEX_THREAD_ID','DSH_SESSION_ID'])delete env[k]
           const child=spawn(exe,args,{cwd:root,detached:true,stdio:'ignore',env})
           child.once('error',e=>{startError=e})
           child.once('exit',code=>{if(code)startError=error('START_FAILED')})
@@ -119,12 +101,17 @@ async function main(){
     else if(flag==='--fixture')fixture=true
     else if(flag==='--headless')headless=true
     else if(flag==='--no-start')noStart=true
+    else if(flag==='--attempt'){check(argv[0],'INVALID_TARGET');attemptId=argv.shift()}
     else if(flag==='--id'){check(argv[0],'COMMAND_ID_REQUIRED');commandId=argv.shift()}
     else if(flag==='--help')return usage
     else throw error('INVALID_FLAG')
   }
   const cmd=argv.shift()
+  if(attemptId)check(cmd==='consult','INVALID_TARGET')
   if(!cmd||cmd==='help')return usage
+  // Read stdin exactly once, before any process start or workspace reopen.
+  const lead=cmd==='lead'?input(argv[1]):null
+  if(lead)lead.plan=briefSpec.plan(lead.plan)
   check(!fixture||process.env.SKYLORE_HOME,'TEST_HOME_REQUIRED')
   if(cmd==='connections'){
     const {profiles}=await import('../src/l0/host-connection.js')
@@ -168,6 +155,23 @@ async function main(){
   }
   const status=await ensure(mayStart)
   if(cmd==='start')return status
+  // A running older Dock can keep executing while the new CLI observes its
+  // authenticated event stream. This bridge ends with that exact daemon.
+  if(cmd==='wake-listen'){
+    check(!status.projectWake&&status.instanceId===argv[0]&&!fixture,'STALE_INSTANCE')
+    const unlock=exclusively(path.join(home,'wake-listener.lock'))
+    try{
+      const monitor=new projectWake.Monitor(home,(p,taskId)=>rpc('task.read',{taskId},p.projectId,p.workerEpoch))
+      let frame=status
+      while(frame.state==='ready'&&frame.instanceId===status.instanceId){
+        await monitor.scan(frame.projects)
+        const next=await rpc('events.subscribe',{cursor:frame.cursor})
+        if(frame.cursor.seq!==next.cursor.seq)await sleep(300)
+        frame=next
+      }
+    }finally{unlock()}
+    return {stopped:true}
+  }
   if(cmd==='open'){
     check(argv[0],'ROOT_REQUIRED')
     return rpc('project.open',{root:path.resolve(argv[0]),name:argv[1]})
@@ -177,11 +181,41 @@ async function main(){
   check(p,'NO_PROJECT')
   if(['ask','task','lead'].includes(cmd)&&p.state==='closed'&&mayStart)p=await rpc('project.open',{projectId})
   const send=(op,data={})=>rpc(op,data,projectId,p.workerEpoch)
+  async function bindWake(taskId){
+    const task=await send('task.read',{taskId})
+    const source=origin()
+    projectWake.register(home,projectId,task,source)
+    if(projectWake.providerOf(source)==='dsh')return projectWake.report(home,projectId,taskId)
+    if(status.projectWake)await rpc('wake.refresh')
+    else if(!fixture){
+      const env={...process.env,SKYLORE_HOME:home}
+      for(const k of ['CODEX_THREAD_ID','CLAUDE_CODE_SESSION_ID','SKYLORE_CONVERSATION_ID','DSH_SESSION_ID'])delete env[k]
+      const child=spawn(process.execPath,[fileURLToPath(import.meta.url),'--no-start','wake-listen',status.instanceId],
+        {detached:true,cwd:root,env,stdio:'ignore'})
+      await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject)})
+      child.unref()
+    }
+    return projectWake.report(home,projectId,taskId)
+  }
   switch(cmd){
-    case 'rpc':return send(argv[0],JSON.parse(argv[1]==='-'?fs.readFileSync(0,'utf8'):argv[1]||'{}'))
+    case 'rpc':{
+      const payload=JSON.parse(argv[1]==='-'?fs.readFileSync(0,'utf8'):argv[1]||'{}')
+      const result=await send(argv[0],payload)
+      if(noStart&&!fixture&&process.env.SKYLORE_BOARD_ACTIVITY==='1'&&
+          argv[0]==='task.command'&&payload?.op==='progress.read'&&payload.projectId===p.projectId){
+        try{(await import('../src/l0/native-progress.js')).default.observe(p,result)}catch{}
+      }
+      if(noStart&&!fixture&&process.env.SKYLORE_BOARD_CHAT==='1'&&argv[0]==='task.read'&&
+         result.taskId===payload.taskId){
+        try{(await import('../src/l0/board-chat.js')).default.attach(p,result)}catch{}
+      }
+      return result
+    }
     case 'stop':return send('project.stop')
     case 'restart':return send('project.restart')
     case 'read':return send('task.read',{taskId:argv[1]})
+    case 'wake-bind':return bindWake(argv[1])
+    case 'wake-status':return projectWake.report(home,projectId,argv[1])
     case 'mine':{
       const ref=conversationRef(projectId)
       if(!ref)return {state:'task_id_required',tasks:[]}
@@ -205,6 +239,16 @@ async function main(){
         check(p&&p.state!=='closed'&&p.state!=='crashed','PROJECT_OFFLINE')
       }
     }
+    case 'instances':return send('instances.list')
+    case 'instance-add':{
+      check(argv.length===5&&argv[4]==='--user-approved','USER_APPROVAL_REQUIRED')
+      const matches=p.members.filter(m=>m.name===argv[2])
+      const m=p.members.find(m=>m.id===argv[2])||(matches.length===1&&matches[0])
+      check(m,matches.length>1?'NAME_CONFLICT':'NOT_FOUND')
+      const number=Number(argv[3])
+      check(Number.isSafeInteger(number)&&number>=2,'INVALID_INPUT')
+      return send('instances.add',{taskId:argv[1],memberId:m.id,number,bindingRev:m.bindingRev,origin:origin(),approved:true})
+    }
     case 'role':return send('l2.startup',{member:argv[1]})
     case 'assess':return send('l2.assess',{name:argv[1],role:argv[2],taskId:argv[3]})
     case 'recall':case 'history':return send('l2.recall',{member:argv[1],history:cmd==='history',query:argv.slice(2).join(' ')})
@@ -224,7 +268,12 @@ async function main(){
       })
       check(cmd!=='consult'||memberIds.length===1,'INVALID_TARGET')
       const text=argv[3]==='-'?fs.readFileSync(0,'utf8'):argv.slice(3).join(' ')
-      const accepted=await send('l2.send',{taskId,memberIds,text})
+      // A native Project reads its own receipt. No other conversation can
+      // claim this identity just by passing a member name.
+      const ref=conversationRef(projectId)
+      const fromProject=ref&&p.tasks?.some(t=>t.taskId===taskId&&t.caller?.ref===ref)
+      const sender=attemptId?{attemptId}:fromProject?{ref}:{}
+      const accepted=await send('l2.send',{taskId,memberIds,text,...sender})
       if(cmd==='send')return accepted
       let cursor=status.cursor
       do{
@@ -245,20 +294,26 @@ async function main(){
       let text,caller
       if(cmd==='lead'){
         check(p.l2,'L2_NOT_ENABLED')
-        const {goal,...brief}=input(argv[1])
+        const {goal,...brief}=lead
         text=goal
         caller={...brief,ref:conversationRef(projectId)}
       }else text=argv[1]==='-'?fs.readFileSync(0,'utf8'):argv.slice(1).join(' ')
       check(typeof text==='string'&&text.trim(),'TEXT_REQUIRED')
       const payload={text,caller,memberId:p.managerId,bindingRev:manager.bindingRev,
         ...(cmd==='ask'?{intent:'question'}:{intent:'new_task',startIntent:'explicit_action'})}
-      return send('task.command',{v:2,type:'command',op:'inbox.submit',commandId,projectId,viewId:p.viewId,payload})
+      const receipt=await send('task.command',{v:2,type:'command',op:'inbox.submit',commandId,projectId,viewId:p.viewId,payload})
+      if(cmd==='lead'&&receipt.committed&&receipt.taskId&&projectWake.providerOf(origin())){
+        try{await bindWake(receipt.taskId)}
+        catch(e){return {...receipt,wakeError:codeOf(e)}}
+      }
+      return receipt
     }
     default:throw error('UNSUPPORTED_COMMAND')
   }
 }
 try{console.log(JSON.stringify({ok:true,data:await main()}))}
 catch(e){
-  console.log(JSON.stringify({ok:false,error:offline(e)?'OFFLINE':codeOf(e),commandId,committed:e.committed}))
+  const hint=e.code==='PLAN_REQUIRED'?'lead 必须提供非空字符串 plan，写明已定技术方向。':undefined
+  console.log(JSON.stringify({ok:false,error:offline(e)?'OFFLINE':codeOf(e),hint,commandId,committed:e.committed}))
   process.exitCode=1
 }

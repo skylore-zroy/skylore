@@ -11,9 +11,8 @@ const adoption=require('./adoption')
 const keyOf=(pid,tid)=>JSON.stringify([pid,tid])
 const epoch=t=>t.adoption?.ownerRev||t.executorRev
 const controls=require('./member-control'),guidance=require('./guidance')
-const MAX=4
 const mailbox=require('./mailbox')
-const {resources,overlaps,write}=require('./resources')
+const {resources,overlaps,write,MAX_CONCURRENT}=require('./resources')
 function held(db){
   return db.boards.flatMap(b=>b.steps.filter(flow.active).map(s=>({pid:b.projectId,s})))
 }
@@ -35,7 +34,11 @@ function verifyWriteReservation(ctx,s,m,profile){
     need(!keys.some(k=>other.some(v=>overlaps(k,v))),'WRITE_SCOPE_CHANGED')
   }
 }
+const instances=require('./instances')
 function blockers(ctx,s,profiles){
+  return instances.choose(ctx,s,profiles,blockedAt).busy
+}
+function blockedAt(ctx,s,profiles){
   const {p,b,db}=ctx,m=p.members.find(m=>m.id===s.ownerId)
   if(!m)return [{code:'binding_changed'}]
   const profile=profiles.find(x=>x.id===m.provider)
@@ -45,7 +48,7 @@ function blockers(ctx,s,profiles){
   const busy=[]
   if(s.mailbox&&Date.parse(s.mailbox.retryAt)>Date.now())busy.push({code:'mailbox_wait'})
   if(db.legacyLeases.length)busy.push({code:'legacy_busy',redacted:true})
-  if(all.length>=MAX)busy.push({code:'capacity',redacted:true})
+  if(all.length>=MAX_CONCURRENT)busy.push({code:'capacity',redacted:true})
   for(const k of keys){
     const locked=all.filter(x=>x.keys.some(j=>overlaps(k,j)))
     if(locked.length)busy.push({code:k.startsWith('environment:')?'environment_busy':write(k)?'write_scope':'binding_busy',
@@ -158,7 +161,9 @@ function reconcile(ctx,s,proof){
   need((s.state==='reconciling'||blocked)&&proof?.attemptId===a.attemptId,'RECONCILE_REQUIRED')
   if(blocked)need(!['succeeded','not_sent'].includes(proof.outcome),'RECONCILE_REQUIRED')
   const {outcome,effects,terminated}=proof
-  if(s.syncId||['review','coordinate'].includes(s.kind))need(outcome!=='succeeded','RECONCILE_REQUIRED')
+  if(s.syncId||s.kind==='coordinate')need(outcome!=='succeeded','RECONCILE_REQUIRED')
+  if(s.kind==='review'&&outcome==='succeeded')
+    need(require('../l0/claude-receipt').verified(proof,s,a),'RECONCILE_REQUIRED')
   if(controls.stopping(s))need(outcome!=='succeeded','RECONCILE_REQUIRED')
   if(a.incompleteResponse)need(!['not_sent','succeeded'].includes(outcome),'RECONCILE_REQUIRED')
   if(outcome==='not_sent')need(mayMarkUnsent(b,a)&&effects==='none','RECONCILE_REQUIRED')
@@ -173,6 +178,14 @@ function reconcile(ctx,s,proof){
   if(outcome==='succeeded'&&proof.result){
     if(s.pauseAfterCheck){delete s.pauseAfterCheck;s.pausePending=true}
     close(ctx,one(b.tasks,'taskId',s.taskId),s,a,proof.result)
+    // Retire only a conclusively unsent alert for the recovered attempt.
+    for(const row of b.steps){
+      const letter=row.l2Mail
+      if(row.taskId!==s.taskId||row.state!=='failed'||letter?.type!=='alert'||
+        letter.sourceId!==s.stepId||letter.attemptId!==a.attemptId)continue
+      if(mailbox.unsent(b.attempts.find(x=>x.attemptId===row.activeAttemptId)))
+        flow.transition(b,row,'superseded')
+    }
   }else if(outcome==='not_sent'&&!a.startEvidence||outcome==='failed'||outcome==='cancelled'){
     a.status=outcome==='not_sent'?'abandoned':outcome
     if(outcome==='not_sent'){
@@ -278,13 +291,15 @@ class Scheduler{
     this.timer.unref?.()
   }
   pick(db,onWait){
-    if(this.stopped||held(db).length>=MAX)return
+    if(this.stopped)return
+    const full=held(db).length>=MAX_CONCURRENT
     for(const b of db.boards){
       const pid=b.projectId
       if(!this.o.trusted(pid))continue
       const base=board(db,pid),profiles=this.o.profiles(db)
       const waiting=b.steps.filter(s=>s.state==='queued'&&this.permits.has(keyOf(pid,s.taskId))).sort(ordered)
       for(const s of waiting){
+        if(full&&!s.waitSignature)continue
         const t=one(b.tasks,'taskId',s.taskId)
         if(t.caller&&require('../l2/caller').local(t,s))continue
         if(!flow.allowed(t,s)||!guidance.current(t,s))continue
@@ -296,7 +311,7 @@ class Scheduler{
         }
         const due=Date.parse(s.mailbox?.retryAt)
         if(due>Date.now()){this.wakeAt(due);continue}
-        const busy=blockers(ctx,s,profiles)
+        const {slot,busy}=instances.choose(ctx,s,profiles,blockedAt)
         let available
         // Only Delivery-listed interchangeable owners, before first claim,
         // and never after a direct message, pause or previous attempt.
@@ -320,9 +335,12 @@ class Scheduler{
         if(!flow.ready(b,t,s))continue
         // Optional process-wide reservations are asynchronous. Probe again
         // under the synchronous Store lock before consuming a granted slot.
-        const ticket=this.o.reservations?.candidate(ctx,s,available,profiles)
-        if(this.o.reservations&&!ticket)continue
-        return {ctx,s,t,available,ticket}
+        const ticket=this.o.reservations?.candidate(ctx,slot,available,profiles)
+        if(this.o.reservations&&!ticket){
+          if(s.waitSignature)onWait?.(b,s,[])
+          continue
+        }
+        return {ctx,s,t,available,ticket,instanceSessionId:slot.instanceSessionId}
       }
     }
   }
@@ -349,7 +367,7 @@ class Scheduler{
         const candidate=this.pick(db,(b,w,reasons)=>{
           trace.waiting(b,w,reasons)
           const t=one(b.tasks,'taskId',w.taskId)
-          if(t.l2&&w.kind==='work'){
+          if(reasons.length&&t.l2&&w.kind==='work'){
             const count=b.steps.length
             require('../l2/dispatch').stalled(board(db,b.projectId),t,w)
             if(b.steps.length!==count)queueMicrotask(()=>this.kick())
@@ -369,18 +387,19 @@ class Scheduler{
         }
         if(s.submissionId)flow.checkReview(ctx,t,s)
         const profile=one(this.o.profiles(db),'id',m.provider)
+        if(candidate.instanceSessionId)s.instanceSessionId=candidate.instanceSessionId
         s.keys=resources(p,m,profile,s)
         const at=now()
         const a={attemptId:ticket||id(),stepId:s.stepId,taskId:t.taskId,planRev:s.planRev,bindingRev:s.bindingRev,hostId:this.hostId,ownerRev:epoch(t),
-          pid:process.pid,status:'starting',deliveryState:'not_sent',claimedAt:at,reservedAt:at,readyAt:s.readyAt,access:s.access,lastActivityAt:at,requestId:id(),retryOf:s.retryOf,
+          pid:process.pid,status:'starting',deliveryState:'not_sent',claimedAt:at,reservedAt:at,readyAt:s.readyAt,access:this.o.executionAccess?.(p,m,profile)??s.access,lastActivityAt:at,requestId:id(),retryOf:s.retryOf,
           continuationOf:s.continuation?.attemptId,
           ordinal:b.attempts.filter(x=>x.stepId===s.stepId).length+1}
         this.o.claimed?.(ctx,s,a,t,m,profile)
         b.attempts.push(a)
         s.activeAttemptId=a.attemptId;delete s.startedAt
         flow.transition(b,s,'starting')
-        const boundId=profile.kind==='codex'&&core.boundRoom(p,m)?.codexThread?.id
-        trace.mark(b,s,a,'reserved',{configured:s.access,readyAt:s.readyAt,resourceHash:digest(s.keys),
+        const boundId=profile.kind==='codex'&&core.boundRoom(p,instances.physical(m,s))?.codexThread?.id
+        trace.mark(b,s,a,'reserved',{configured:a.access,readyAt:s.readyAt,resourceHash:digest(s.keys),
           ...(boundId?{bindingRef:trace.anon(s,['binding',a.bindingRev]),boundSession:trace.anon(s,boundId)}:{}),
           files:trace.files(p,s),retryOf:a.retryOf,continuationOf:a.continuationOf,
           dependencies:s.dependsOn.map(d=>({stepId:d.producerStepId,rev:d.artifactRev,sha256:d.sha256}))})
@@ -429,11 +448,13 @@ class Scheduler{
       const job=checked((ctx,s,a,t,m)=>{
         const {p,b}=ctx
         if(s.kind==='work')issues.checkRepair(b,t,s,a)
+        m=instances.physical(m,s)
         const link=core.boundRoom(p,m)?.codexThread
-        const allowFork=!t.l2&&!t.adoption&&mailbox.mayFork(b,s,link)
+        const profile=one(this.o.profiles(ctx.db),'id',m.provider)
+        const allowFork=!t.adoption&&profile.kind==='codex'&&mailbox.mayFork(b,s,link)
         // A fork can only inherit verified completed turns. Do not depend on
         // cached acknowledgements of the parent when preparing that envelope.
-        const pack=memory.pack(p,b,t,s,allowFork?null:link?.id,true,s.l2Mail?[]:this.o.notes?.(p,b,m,t.taskId))
+        const pack=memory.pack(p,b,t,s,allowFork?null:link?.id,true,s.l2Mail?[]:this.o.notes?.(p,b,m,t.taskId),a.access)
         if(s.kind==='work')a.assignmentHash=digest(requirements.assignment(b,t,s))
         const mails=b.messages.filter(x=>x.taskId===t.taskId&&x.recipientIds.includes(m.id)&&
           (guidance.mailFor(s,x)||(!s.continuation||t.l2&&s.issueId)&&x.messageId===s.assignmentId&&
@@ -442,7 +463,6 @@ class Scheduler{
         a.inputRefs=mails.map(x=>x.messageId);a.ack=pack.ack
         const selected=pack.materials.notes
         a.memoryRev=memory.memoryRev(b,p,m,selected)
-        const profile=one(this.o.profiles(ctx.db),'id',m.provider)
         return {p,b,t,s,a,m,profile,link,allowFork,materials:pack.materials,selected,mails,signal}
       },true)
       const ref={requestId:job.a.requestId,providerId:job.m.provider,
@@ -499,7 +519,7 @@ class Scheduler{
                   digest(packet.supplementRefs||[])===digest(refs),'STALE_SUBMISSION')
               }
             }
-            if(s.kind==='delivery'||s.kind==='review'){
+            if(s.kind==='delivery'||s.kind==='review'||s.kind==='projectRepair'){
               const current=t.l2&&s.l2Review?require('../l2/review').scope(b,t,s):requirements.scope(b,t),packet=job.materials.required
               a.acceptanceHash=current.acceptanceHash
               need(current.acceptanceHash===packet.acceptanceHash&&
@@ -528,6 +548,7 @@ class Scheduler{
           this.o.changed(pid)
         },
         native:x=>checked(({p,b},s,a,t,m)=>{
+          m=instances.physical(m,s)
           trace.native(b,s,a,x,core.boundRoom(p,m)?.codexThread?.id)
           this.o.nativeProof?.(p,m,a,x)
         }),
@@ -543,7 +564,7 @@ class Scheduler{
           s.keys=next
         }):undefined,
         save:thread=>checked(({db,p,b},s,a,t,m)=>{
-          const room=core.boundRoom(p,m),initial=!room.codexThread
+          const room=core.boundRoom(p,instances.physical(m,s)),initial=!room.codexThread
           core.saveNative(db,p,room,m,thread)
           if(initial)room.v2InitialThreadId=thread.id
           need(binding(p,m)===s.bindingRev,'BINDING_CHANGED')

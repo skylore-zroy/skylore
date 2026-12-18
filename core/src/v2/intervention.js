@@ -25,6 +25,7 @@ function task(ctx,t,op,x){
   const pause=op==='task.pause'
   need(t.planRev===x.planRev&&!!t.paused!==pause&&!t.question&&!['delivery_ready','delivered'].includes(t.phase),'STALE_REVISION')
   record(ctx,t,null,op,x.text)
+  if(!pause&&x.reviewViaDelivery!==undefined)require('../l2/review').upgrade(ctx,t,x.reviewViaDelivery)
   t.paused=pause
   event(ctx.b,pause?'task.paused':'task.continued',{taskId:t.taskId,planRev:t.planRev})
   flow.refresh(ctx.b,t)

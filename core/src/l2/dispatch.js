@@ -4,9 +4,9 @@
 const {get,one,need,position,id,digest,event,evidence,binding,str}=require('../v2/common')
 const flow=()=>require('../v2/flow')
 const mail=require('./mail'),consent=require('./consent'),staff=require('./staff')
-const kinds={planner:'l2Delivery',worker:'l2Worker',agent:'l2Project',review:'l2Review'}
+const kinds={planner:'l2Delivery',worker:'l2Worker',advisor:'l2Advisor',agent:'l2Project',review:'l2Review'}
 const active=t=>t.l2===true&&!['delivery_ready','delivered','answered','terminated','cancelled'].includes(t.phase)
-function send(ctx,t,{key,from,to,type,text,source,staffId}){
+function send(ctx,t,{key,from,to,type,text,source,staffId,returnReceipt=false}){
   const {p,b}=ctx
   need(active(t)&&!!t.briefId,'NO_ACTIVE_PLAN')
   const messageId=digest(['l2',t.taskId,key])
@@ -17,6 +17,9 @@ function send(ctx,t,{key,from,to,type,text,source,staffId}){
   const s=flow().insert(ctx,t,kinds[position(p,m)],'处理项目来信',[],to)
   s.resources={writes:[],environments:[]}
   s.l2Mail={id:messageId,from,type,sourceId:source?.stepId,attemptId:source?.activeAttemptId,sourceRev:source?.stepRev,staffId}
+  if(returnReceipt)s.l2Mail.returnReceipt=true
+  if(type==='consult'&&to===p.leaderId&&from!=='user'&&from!==to&&source)
+    s.l2Mail.projectQuestion=true
   mail.record(ctx,t,{id:messageId,from,to,kind:type==='staff'?'request':type,text,stepId:s.stepId})
   return s
 }
@@ -25,6 +28,7 @@ function packet(ctx,t,s){
   need(msg&&!msg.readAt,'STALE_MAIL')
   const source=ctx.b.steps.find(w=>w.taskId===t.taskId&&w.stepId===s.l2Mail.sourceId)
   return {id:msg.id,kind:s.l2Mail.type,from:msg.from==='user'?'user':get(ctx.p,msg.from).name,text:msg.text,
+    ...(s.l2Mail.projectQuestion?{projectQuestion:true}:{}),
     ...(s.l2Mail.staffId?{request:staff.history(ctx,t).find(r=>r.id===s.l2Mail.staffId)}:{}),
     ...(source?{related:{key:source.key,stepId:source.stepId,owner:get(ctx.p,source.ownerId).name,
       state:source.state,accessToResult:!!source.evidenceId,attemptId:source.activeAttemptId}}:{})}
@@ -84,7 +88,15 @@ function after(ctx,t,s,a,result){
   if(s.kind==='work'&&s.state==='blocked'&&!s.issueId)alert(ctx,t,s,a,s.blockedReason||'执行受阻')
   if(s.kind==='work'&&result.meta?.mail&&!s.issueId&&s.state!=='blocked'){
     const x=result.meta.mail,to=one(p.members,'name',x.to)
-    send(ctx,t,{key:'mail/'+a.attemptId,from:s.ownerId,to:to.id,type:'consult',text:str(x.text,400),source:s})
+    // Optional handoffs have the same capacity as the project mailbox.
+    // A malformed attachment must not roll back a verified work result.
+    const key='mail/'+a.attemptId
+    if(typeof x.text!=='string'||!x.text.trim()||x.text.includes('\0')||x.text.length>mail.TEXT){
+      const saved=typeof x.text==='string'&&x.text.length>mail.TEXT&&!x.text.includes('\0')&&
+        evidence(b,t.taskId,s.stepId,a.attemptId,x.text,'undelivered_mail')
+      if(saved)a.undeliveredMail={evidenceId:saved.evidenceId,recipientId:to.id}
+      note(ctx,t,s,key,'mail.invalid',saved?'交接信超过信箱容量，原文已保留，需拆分后另发。':'交接信内容无效，未投递。工作结果已保留。')
+    }else send(ctx,t,{key,from:s.ownerId,to:to.id,type:'consult',text:x.text,source:s})
   }
   if(s.kind==='coordinate'){
     const q=b.issues.find(x=>x.coordinateStepId===s.stepId)
@@ -115,7 +127,7 @@ function complete(ctx,t,s,a,{text,meta={}}){
         consent.propose(ctx,t,{type:'queue',stepId:w.stepId,from:w.ownerId,to:next.id,reason:text.slice(0,320)})
     }
     note(ctx,t,s,'diagnosis/'+x.id,'diagnosis','Delivery · '+text.slice(0,320))
-  }else if(x.type==='consult'&&x.from!=='user'&&active(t)){
+  }else if(x.type==='consult'&&x.from!=='user'&&!x.returnReceipt&&active(t)){
     send(ctx,t,{key:'reply/'+x.id,from:s.ownerId,to:x.from,type:'reply',text:text.slice(0,4000),source:w})
   }else if(x.type==='decision'){
     const proposal=x.staffId?staff.pending(ctx,t).find(r=>r.id===x.staffId):

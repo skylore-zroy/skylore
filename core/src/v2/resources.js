@@ -43,8 +43,9 @@ function fileKeys(root,name){
   }
 }
 function resources(p,m,profile,s={}){
-  const room=core.boundRoom(p,m)
-  const keys=['member:'+m.id,'binding:'+(room?.id||m.id)]
+  const room=core.boundRoom(p,require('./instances').physical(m,s))
+  const seat=s.instanceSessionId?'instance:'+m.id+':'+room.id:'member:'+m.id
+  const keys=[seat,'binding:'+(room?.id||m.id)]
   if(room?.codexThread?.id)keys.push('thread:'+room.codexThread.id)
   const cli=!profile||isCLI(profile)
   if(s.resources){
@@ -74,4 +75,7 @@ function overlaps(k,j){
   const inside=(x,y)=>{const rel=path.relative(x,y);return !rel||!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel)}
   return inside(a,b)||inside(b,a)
 }
-module.exports={resources,scope,overlaps,write}
+// Both the project scheduler and the shared supervisor enforce this ceiling.
+// Session, environment and overlapping write reservations remain independent.
+const MAX_CONCURRENT=16
+module.exports={resources,scope,overlaps,write,MAX_CONCURRENT}

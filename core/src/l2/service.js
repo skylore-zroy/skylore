@@ -25,12 +25,13 @@ function inspect(ctx,t){
     return {...r,question:clean(one(ctx.b.evidence,'evidenceId',s.evidenceId).body.slice(0,2400)),
       needsReconcile:one(ctx.b.steps,'stepId',r.stepId).state==='reconciling'}
   })
-  return {l2:true,decisions:pending(ctx,t),notices:notes,rulings,
+  return {l2:true,...(t.plan?{plan:clean(t.plan)}:{}),decisions:pending(ctx,t),notices:notes,rulings,
     transfers:(t.transfers||[]).map(({id,status,stepId,type,fromName,toName,at,decidedAt})=>
       ({id,status,stepId,type,fromName,toName,at,decidedAt})),
     staffing:staff.history(ctx,t).map(({id,name,role,status,askedAt,dueAt,decidedBy,memberId,assessment,userAnsweredAt})=>
       ({id,name,role,status,askedAt,dueAt,decidedBy,memberId,assessment,userAnsweredAt})),
-    reviews:t.submissions.map(({submissionId,verdict,planRev})=>({submissionId,verdict,planRev}))}
+    reviews:t.submissions.map(({submissionId,verdict,planRev,route,keys,sourceStepId,reviewStepId})=>
+      ({submissionId,verdict,planRev,route:route||'delivery',keys,sourceStepId,reviewStepId}))}
 }
 // Only narrow, explicitly approved grants are materialised; they do not
 // change any step, claim any work, inherit secrets, or reuse a lost thread.
@@ -108,12 +109,25 @@ function request({op,payload:x,store,host,projectId,profiles,commandId:cid}){
       const row=dispatch.staffing(ctx,t,{...x,from:'user'})
       result={id:row.id,status:row.status,assessment:row.assessment}
     }else if(op==='l2.send'){
-      fields(x,['taskId','memberId','memberIds','text'])
+      fields(x,['taskId','memberId','memberIds','text','ref','attemptId'])
       need((x.memberId==null)!==(x.memberIds==null),'INVALID_TARGET')
       const recipients=x.memberIds??[x.memberId]
       need(Array.isArray(recipients)&&recipients.length,'INVALID_TARGET')
+      let from='user',source
+      if(x.ref!==undefined){
+        need(t.caller?.ref&&x.ref===t.caller.ref&&x.attemptId===undefined,'WRONG_CONVERSATION')
+        from=ctx.p.leaderId
+      }else if(x.attemptId!==undefined){
+        const attempt=one(b.attempts,'attemptId',str(x.attemptId,160))
+        source=one(b.steps,'stepId',attempt.stepId)
+        need(attempt.taskId===t.taskId&&source.taskId===t.taskId&&source.activeAttemptId===attempt.attemptId&&
+          source.state==='running'&&attempt.status==='running'&&source.planRev===t.planRev,'STALE_REVISION')
+        from=source.ownerId
+      }
       const deliveries=[...new Set(recipients)].map(to=>{
-        const s=dispatch.send(ctx,t,{key:'user/'+digest([cid,to]),from:'user',to,text:str(x.text,12000),type:'consult'})
+        need(to!==from,'INVALID_TARGET')
+        const s=dispatch.send(ctx,t,{key:'user/'+digest([cid,to]),from,to,text:str(x.text,12000),
+          type:'consult',source,returnReceipt:from!=='user'})
         return {stepId:s.stepId,messageId:s.l2Mail.id,memberId:to}
       })
       result=deliveries.length===1?deliveries[0]:{deliveries}

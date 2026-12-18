@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),{fork}=require('node:child
 const {randomUUID:id,createHash}=require('node:crypto')
 const {check,error,readJSON,writeJSON,codeOf}=require('./local')
 const {publicText,secret}=require('./state-files')
-const {overlaps}=require('../v2/resources')
+const {overlaps,MAX_CONCURRENT}=require('../v2/resources')
 const identity=st=>st.dev+'/'+st.ino
 function deferred(){
   let resolve,reject
@@ -107,7 +107,7 @@ class Supervisor{
       msg.keys.every(k=>typeof k==='string')&&(!prior||prior.projectId===row.projectId)
     const keys=valid?msg.keys.map(k=>k.startsWith('thread:')?'thread:'+createHash('sha256').update(k).digest('hex'):k):[]
     const conflict=valid&&held.some(x=>x.id!==msg.id&&x.keys.some(k=>keys.some(j=>overlaps(k,j))))
-    const ok=valid&&this.accepting&&!slot.draining&&!conflict&&!!(prior||held.length<4)
+    const ok=valid&&this.accepting&&!slot.draining&&!conflict&&!!(prior||held.length<MAX_CONCURRENT)
     if(ok){
       if(prior)prior.keys=keys
       else held.push({projectId:row.projectId,id:msg.id,keys})

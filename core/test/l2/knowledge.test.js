@@ -75,7 +75,7 @@ test('verified result becomes a role note; later task recalls only its own role 
     await h.submit('检查机械臂驱动 '+i)
     const end=await h.idle()
     assert.equal(end.tasks.at(-1).phase,'delivery_ready')
-    assert.equal(h.calls.length,7*i)
+    assert.deepEqual(h.calls.slice(6*(i-1)),['brief','plan','机械臂驱动','review','handoff','summary'])
   }
   const {b}=h.ctx()
   const first=b.steps.find(s=>s.kind==='work')

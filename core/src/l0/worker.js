@@ -12,7 +12,7 @@ const state=require('./state')
 const {policy,recover}=require('./host-recovery')
 const {Reservations}=require('./host-reservations')
 const {Approvals}=require('./host-approval')
-const {profiles,connection}=require('./host-connection')
+const {profiles,connection,accessPolicy}=require('./host-connection')
 const {summary,taskRead}=require('./host-view')
 
 const writable=new Set(['inbox.submit','inbox.resolve','task.pause','task.resume','task.continue',
@@ -45,6 +45,7 @@ function init(config){
   }
   const folderOpen=folder=>folder===root&&trusted(projectId)
   const list=profiles(fixture)
+  const executionAccess=accessPolicy(config)
   const params={root,projectId,name,fixture,home,profiles:list,expectStore:!!config.expectStore,l2:!!config.l2}
   const store=state.openProject(params)
   const workspace=digest(['skylore.l0',projectId,root,owner,disk])
@@ -55,11 +56,16 @@ function init(config){
     const db=store.load(),{b}=board(db,projectId,false)
     reservations.sync(b)
     const decisions=b.tasks.filter(t=>t.l2).flatMap(t=>require('../l2/service').pending(board(db,projectId,false),t))
-    return {...summary(db,config,view.viewId,draining),approvals:approvals.list().concat(decisions),l2:!!db.projects[0].l2,
+    return {...summary(db,config,view.viewId,draining,m=>executionAccess(db.projects[0],m,list.find(v=>v.id===m.provider))),approvals:approvals.list().concat(decisions),l2:!!db.projects[0].l2,
       blockedRoutes:[...reservations.blocked.values()],...(fault?{fault}:{}),
       ...(bridge?.fault?{workspaceWarning:bridge.fault}:{})}
   }
+  let lastApproval=0,approving=false
+  const capacitySince=()=>approvals.list().length?Date.now():lastApproval
   function changed(){
+    const pending=approvals.list().length>0
+    if(approving||pending)lastApproval=Date.now()
+    approving=pending
     try{send({type:'status',status:status()});bridge?.schedule()}catch(e){fatal(e)}
   }
   const children=new Set()
@@ -67,12 +73,20 @@ function init(config){
     children.add(child)
     child.once('close',()=>children.delete(child))
   }
-  const approvals=new Approvals(changed)
+  const approvals=new Approvals(changed,fixture?null:(s,a,session,evidence)=>{
+    need(trusted(projectId)&&!draining,'PROJECT_CHANGED')
+    const ctx=require('./host-recovery').route(board(store.load(),projectId,false),s.taskId)
+    return require('./dsh-receipt').recover(ctx,s.stepId,a.attemptId,session,evidence)
+  },fixture?null:(s,a,evidence)=>{
+    need(trusted(projectId)&&!draining,'PROJECT_CHANGED')
+    const ctx=require('./host-recovery').route(board(store.load(),projectId,false),s.taskId)
+    return require('./claude-receipt').recover(ctx,s.stepId,a.attemptId,evidence)
+  })
   const reservations=new Reservations(send,()=>host.scheduler.kick(),state.nativeSource,changed)
   const tmp=fs.mkdtempSync(path.join(home,'batch-'))
-  const execute=connection(config,{dir:tmp,confirm:approvals.confirm,folderOpen,onChild})
-  const host=new Host(store,{...policy(config,list,workspace),trusted,folderOpen,profiles:()=>list,
-    execute,changed,confirm:approvals.confirm,verify:approvals.verify,verifyIssue:approvals.verifyIssue,
+  const execute=connection(config,{executionAccess,dir:tmp,confirm:approvals.confirm,folderOpen,onChild})
+  const host=new Host(store,{...policy(config,list,workspace,capacitySince),trusted,folderOpen,profiles:()=>list,
+    execute,executionAccess,changed,confirm:approvals.confirm,verify:approvals.verify,verifyIssue:approvals.verifyIssue,
     directAnswer:true,reservations,error(e){fault=codeOf(e)}})
   recover(host,config,list,workspace)
   reservations.sync(board(store.load(),projectId,false).b,true)
@@ -85,6 +99,12 @@ function init(config){
     need(!draining,'STOPPING')
     need(trusted(projectId),'PROJECT_CHANGED')
     if(op==='status.read')return status()
+    if(op==='instances.list'){
+      const {members,asOf,approvals:pending}=status()
+      const {p,b}=board(store.load(),projectId,false)
+      const instanceCapacity=pending.length?[]:require('../v2/capacity').capacity(p,b,asOf,capacitySince())
+      return {members,instanceCapacity,asOf}
+    }
     if(op==='approval.list')return {approvals:status().approvals}
     need(!secret.test(JSON.stringify(payload)),'SENSITIVE_DATA')
     if(op==='approval.respond'){
@@ -155,6 +175,7 @@ function init(config){
       if(pending)return {commandId:cid,committed:false,state:'pending_approval',challengeId:pending.challengeId}
     }
     const result=state.projectOp({...params,store,op,payload,commandId})
+    if(op==='instances.add'){host.scheduler.kick();changed()}
     if(['templates.instantiate','members.role','sessions.commit'].includes(op))bridge?.schedule(true)
     return result
   }

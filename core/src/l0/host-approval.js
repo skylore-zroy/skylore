@@ -5,7 +5,9 @@ const {id,digest,need,str}=require('../v2/common')
 const {fields,secret,publicText}=require('./state-files')
 
 class Approvals{
-  constructor(changed){
+  constructor(changed,restoreDsh,restoreReview){
+    this.restoreReview=restoreReview
+    this.restoreDsh=restoreDsh
     this.context=new AsyncLocalStorage()
     this.changed=changed
     this.pending=new Map()
@@ -50,8 +52,20 @@ class Approvals{
   }
   confirm=async(op,detail)=>!!(await this.ask(op,detail))?.approve
   verify=async(s,a,{mayMarkUnsent})=>{
-    const reply=await this.ask('attempt.reconcile','核对原轮次已终止及外部影响。只能登记未知、核清失败或有凭据的未发。',a,mayMarkUnsent)
+    const recoverable=this.restoreDsh&&a.providerId==='dsh'&&['INVALID_INPUT','INVALID_CONTROL'].includes(a.reason)&&s.kind==='work'
+    const review=this.restoreReview&&a.providerId==='claude'&&a.reason==='INVALID_SCOPE'&&s.kind==='review'
+    const reply=await this.ask('attempt.reconcile','核对原轮次已终止及外部影响。可登记未知、核清失败或有凭据的未发。'+
+      (recoverable?'也可指定已完成的 DSH 原生会话，核验派工、时序与交接信后恢复原结果。':'')+
+      (review?'可核对 Claude 原会话、派工和送审版本，恢复原退修意见。':''),a,mayMarkUnsent)
     if(!reply?.approve)return
+    if(reply.outcome==='claude_review'){
+      need(review,'RECONCILE_REQUIRED')
+      return this.restoreReview(s,a,reply.evidence)
+    }
+    if(reply.outcome==='dsh_completed'){
+      need(recoverable,'RECONCILE_REQUIRED')
+      return this.restoreDsh(s,a,reply.dshSession,reply.evidence)
+    }
     const {outcome,evidence}=reply
     return {attemptId:a.attemptId,outcome,terminated:outcome!=='unknown',evidence,
       effects:outcome==='unknown'?'unknown':outcome==='not_sent'?'none':'cleared'}
@@ -61,14 +75,16 @@ class Approvals{
     if(reply?.approve)return {attemptId:a.attemptId,terminated:true,effects:'cleared',evidence:reply.evidence}
   }
   async respond(payload){
-    fields(payload,['challengeId','approve','outcome','evidence'])
+    fields(payload,['challengeId','approve','outcome','evidence','dshSession'])
     const item=this.pending.get(str(payload.challengeId,128))
     need(item,'STALE_APPROVAL')
     need(typeof payload.approve==='boolean','INVALID_INPUT')
     if(payload.approve&&item.info.attemptId){
       publicText(payload.evidence,500)
       if(item.info.op==='attempt.reconcile')need(['unknown','failed'].includes(payload.outcome)||
-        payload.outcome==='not_sent'&&item.info.mayMarkUnsent,'RECONCILE_REQUIRED')
+        payload.outcome==='not_sent'&&item.info.mayMarkUnsent||
+        payload.outcome==='claude_review'&&this.restoreReview||
+        payload.outcome==='dsh_completed'&&this.restoreDsh&&typeof payload.dshSession==='string','RECONCILE_REQUIRED')
     }
     item.done(payload)
     if(item.slot){

@@ -24,7 +24,7 @@ class Reservations{
     // A changed source invalidates this fork only. Do not let it abort the
     // scheduler scan before unrelated queue entries get a chance to run.
     let source
-    try{source=this.nativeSource?.(p,m)}
+    try{source=this.nativeSource?.(p,require('../v2/instances').physical(m,s))}
     catch(e){
       if(!['BINDING_CHANGED','NOT_FOUND','WORKSPACE_CHANGED'].includes(e.code))throw e
       const prior=this.offers.get(s.stepId)

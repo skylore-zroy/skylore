@@ -186,7 +186,7 @@ function nativeBindings(db){
       if(room.readOnly)continue
       if(room.privateTo){
         const m=members.get(room.privateTo)
-        if(m?.boundRoomId===room.id&&room.codexThread)
+        if(room.codexThread&&(m?.boundRoomId===room.id||m?.sessions?.some(q=>q.instanceOf&&q.roomId===room.id)))
           active.set(room.codexThread.id,{p,room,mid:m.id,label:p.name+' / '+m.name})
       }else for(const [mid,link] of Object.entries(room.codexThreads||{})){
         const m=members.get(mid)

@@ -43,12 +43,51 @@ function rig(t,{dock=false,long=false}={}){
   })
   return {dir,home,folder,call,as}
 }
+test('lead validates the technical plan before submission and retains it across calls',async t=>{
+  const {call,as,folder}=rig(t)
+  const {projectId:pid}=await call('open',folder('任务书'))
+  const lead=plan=>as('甲','--id','with-plan','lead',pid,JSON.stringify({goal:'实现导出功能',plan}))
+  for(const bad of [undefined,'  \n',null,{},[]])
+    await assert.rejects(lead(bad),{code:'PLAN_REQUIRED'})
+  assert.equal((await call('status')).projects[0].tasks.length,0)
+  const plan='沿用原数据库\n导出层复用已有序列化器'
+  const {taskId}=await lead(plan)
+  assert.equal((await call('read',pid,taskId)).plan,plan)
+  assert.equal((await lead(plan)).taskId,taskId)
+  await assert.rejects(lead('改写存储层'),{code:'ID_REUSE'})
+  assert.equal((await call('wait',pid,taskId)).phase,'delivery_ready')
+  await call('restart',pid)
+  assert.equal((await call('read',pid,taskId)).plan,plan)
+})
+test('Project consults an advisor and an engineer directly, with no relay or extra Project turn',async t=>{
+  const {call,as,folder}=rig(t)
+  const {projectId:pid,managerId,members}=await call('open',folder('直接沟通'))
+  const worker=members.find(m=>m.position==='worker')
+  const delivery=members.find(m=>m.position==='planner')
+  const spec=await call('rpc','templates.save',JSON.stringify({name:'架构顾问',role:'技术咨询'}))
+  const advisor=await call('rpc','templates.instantiate',JSON.stringify({templateId:spec.templateId,revision:spec.revision}),pid)
+  const {taskId:tid}=await as('项目甲','lead',pid,JSON.stringify({goal:'实现一轮验证',plan:'顾问指导原工程师复用接口'}))
+  const query=(id,to)=>as('项目甲','--id',id,'consult',pid,tid,to,'确认接口格式')
+  const [advice,answer]=await Promise.all([query('to-advisor',advisor.memberId),query('to-worker',worker.name)])
+  assert.match(advice.text,/l2Advisor/)
+  assert.match(answer.text,/l2Worker/)
+  assert.equal((await query('to-advisor',advisor.memberId)).messageId,advice.messageId)
+  const done=await call('wait',pid,tid)
+  assert.equal(done.phase,'delivery_ready')
+  const inbox=await call('inbox',pid,tid)
+  assert.equal(inbox.letters.length,2)
+  assert.ok(inbox.letters.every(l=>l.readAt&&l.from===managerId&&l.to!==delivery.id))
+  assert.equal(done.steps.some(s=>s.kind==='l2Delivery'||s.kind==='l2Project'),false)
+  assert.equal(done.attempts.length,6)
+  assert.equal(done.attempts.some(a=>a.memberId===managerId),false)
+  assert.equal((await call('reply',pid,tid,advice.messageId)).text,advice.text)
+})
 test('L3 caller is Project per task, same project, separate callers, no extra Project calls',async t=>{
   const {call,as,folder}=rig(t)
   const root=folder('双对话')
   const {projectId:pid,managerId}=await call('open',root)
-  const first=JSON.stringify({goal:'实现功能甲',acceptance:['甲可验证']})
-  const second=JSON.stringify({goal:'实现功能乙'})
+  const first=JSON.stringify({goal:'实现功能甲',plan:'沿用现有接口，按模块甲实现',acceptance:['甲可验证']})
+  const second=JSON.stringify({goal:'实现功能乙',plan:'复用模块乙的输出格式'})
   const a=await as('甲','--id','caller-a','lead',pid,first)
   const b=await as('乙','--id','caller-b','lead',pid,second)
   assert.notEqual(a.taskId,b.taskId)
@@ -60,7 +99,7 @@ test('L3 caller is Project per task, same project, separate callers, no extra Pr
   for(const task of [a,b]){
     const done=await call('wait',pid,task.taskId)
     assert.equal(done.phase,'delivery_ready',JSON.stringify(done))
-    assert.equal(done.attempts.length,5)
+    assert.equal(done.attempts.length,4)
     assert.ok(!done.attempts.some(run=>run.memberId===managerId))
     assert.equal(done.steps.find(s=>s.kind==='brief').source,'caller')
     assert.equal(done.steps.find(s=>s.kind==='summary').source,'handoff')
@@ -76,7 +115,7 @@ test('L3 caller is Project per task, same project, separate callers, no extra Pr
 test('L3 caller receives targeted mail and submits an explicit reply without leasing the Project session',async t=>{
   const {call,as,folder}=rig(t)
   const {projectId:pid,managerId}=await call('open',folder('发信'))
-  const {taskId:tid}=await as('项目甲','lead',pid,JSON.stringify({goal:'执行一轮验证'}))
+  const {taskId:tid}=await as('项目甲','lead',pid,JSON.stringify({goal:'执行一轮验证',plan:'使用原接口离线校验'}))
   const sent=await call('send',pid,tid,managerId,'请核对甲的接口')
   const read=await call('wait',pid,tid)
   assert.equal(read.projectRequests.length,1)
@@ -92,13 +131,13 @@ test('L3 caller receives targeted mail and submits an explicit reply without lea
   assert.equal((await call('reply',pid,tid,sent.messageId)).text,'已核对接口甲')
   const done=await call('wait',pid,tid)
   assert.equal(done.phase,'delivery_ready')
-  assert.equal(done.attempts.length,5)
+  assert.equal(done.attempts.length,4)
 })
 test('L3 caller without a client thread id can follow task receipts, requests for staffing stay explicit',async t=>{
   const {call,as,folder}=rig(t)
   const root=folder('无会话标识')
   const {projectId:pid}=await call('open',root)
-  const submit=(goal,other={})=>as('','lead',pid,JSON.stringify({goal,...other}))
+  const submit=(goal,other={})=>as('','lead',pid,JSON.stringify({goal,plan:'沿用现有接口做离线联调',...other}))
   await assert.rejects(submit('仅讨论，先不要开发'),{code:'INVALID_TARGET'})
   await assert.rejects(submit('执行测试',{acceptance:'invalid'}),{code:'INVALID_INPUT'})
   assert.equal((await call('status')).projects[0].tasks.length,0)
@@ -123,7 +162,7 @@ for(const restart of ['project','app'])test('L3 caller can answer pending mail a
   const {call,as,folder}=rig(t)
   const root=folder('未读来信')
   const {projectId:pid,managerId}=await call('open',root)
-  const {taskId:tid}=await as('发起者','lead',pid,JSON.stringify({goal:'完成一次离线验收'}))
+  const {taskId:tid}=await as('发起者','lead',pid,JSON.stringify({goal:'完成一次离线验收',plan:'按测试夹具独立核验'}))
   const {messageId}=await call('send',pid,tid,managerId,'请确认交接')
   const read=()=>call('read',pid,tid)
   const before=await until(async()=>{
@@ -189,8 +228,9 @@ test('cold race, caller exit, repeated delivery, crash isolation, recovery, stop
     return read.phase==='delivery_ready'&&read
   })
   assert.equal(done.l2,true)
-  assert.equal(done.attempts.length,7)
-  assert.equal(done.steps.filter(s=>s.kind==='delivery'&&s.state==='succeeded').length,1)
+  assert.equal(done.attempts.length,6)
+  assert.equal(done.steps.filter(s=>s.kind==='delivery').length,0)
+  assert.equal(done.reviews[0].route,'direct')
   assert.equal(done.reviews.length,1)
   assert.ok(done.steps.every(s=>s.state==='succeeded'))
   assert.equal((await call('--id','client-exit','task',pid,'实现离线验证')).taskId,task.taskId)
@@ -517,4 +557,93 @@ test('live wire examples carry authentication, operation scope and correctly typ
       checkShape(result.data,spec.operations[request.op].output)
     }
   }
+})
+
+test('实例仅原 Project 经用户确认添加，重放和过期数量都不会增开会话',async t=>{
+  const {call,as,folder}=rig(t)
+  const {projectId:pid}=await call('open',folder('审核双实例'))
+  const {taskId:tid}=await as('甲','lead',pid,JSON.stringify({goal:'测试一次交付',plan:'按既有验收清单复验'}))
+  const before=await call('instances',pid)
+  const review=before.members.find(m=>m.position==='review')
+  assert.equal(review.instanceCount,1)
+  const args=['instance-add',pid,tid,review.name,'2']
+  await assert.rejects(as('甲',...args),{code:'USER_APPROVAL_REQUIRED'})
+  args.push('--user-approved')
+  await assert.rejects(as('乙',...args),{code:'PROJECT_REQUIRED'})
+  const added=await as('甲','--id','review-2',...args)
+  assert.deepEqual(await as('甲','--id','review-2',...args),added)
+  await assert.rejects(as('甲',...args),{code:'STALE_INSTANCE_COUNT'})
+  assert.equal((await call('wait',pid,tid)).phase,'delivery_ready')
+  const {members,instanceCapacity}=await call('instances',pid)
+  const current=members.find(m=>m.id===review.id)
+  assert.equal(current.instanceCount,2)
+  assert.equal(current.bindingRev,review.bindingRev)
+  assert.equal(current.instances[0].sessionId,review.instances[0].sessionId)
+  assert.equal(current.instances[1].sessionId,added.sessionId)
+  assert.ok(members.every(m=>m.id===review.id||m.instanceCount===1))
+  assert.deepEqual(instanceCapacity,[])
+  const list=await call('sessions',pid,review.id)
+  assert.equal(list.sessions.find(s=>s.sessionId===added.sessionId).instanceOf,current.instances[0].sessionId)
+  const preview={memberId:review.id,choice:{action:'select',sessionId:added.sessionId},expectedRouteRev:list.routeRev,bindingRev:review.bindingRev}
+  await assert.rejects(call('rpc','sessions.preview',JSON.stringify(preview),pid),{code:'INSTANCE_ONLY'})
+  await call('restart',pid)
+  assert.deepEqual((await call('instances',pid)).members.find(m=>m.id===review.id).instances,current.instances)
+})
+
+test('Claude 双实例交错调用时只使用指定 ID，保留本机权限配置',async t=>{
+  const dir=fs.mkdtempSync('/private/tmp/skylore-claude-args-')
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const exe=path.join(dir,'claude-offline')
+  fs.writeFileSync(exe,'#!/usr/bin/env node\nprocess.stdin.resume();process.stdin.on("end",()=>console.log(JSON.stringify(process.argv.slice(2))))\n',{mode:0o700})
+  const {call}=require('../../src/connect')
+  const run=async(id,resumeClaude=false)=>JSON.parse(await call({kind:'claude',exe},{
+    cwd:dir,messages:[{role:'user',content:'仅校验离线参数'}],access:'full',signal:AbortSignal.timeout(5000),
+    claudeSessionId:id,resumeClaude
+  }))
+  const ids=[require('node:crypto').randomUUID(),require('node:crypto').randomUUID()]
+  const first=await Promise.all(ids.map(id=>run(id)))
+  const second=await Promise.all([...ids].reverse().map(id=>run(id,true)))
+  const flags=['--permission-mode','bypassPermissions','--output-format','text']
+  for(let i=0;i<2;i++){
+    assert.deepEqual(first[i],['-p','--session-id',ids[i],...flags])
+    assert.deepEqual(second[1-i],['-p','--resume',ids[i],...flags])
+  }
+  assert.deepEqual(await run(),['-p',...flags])
+})
+
+test('原 Codex 对话自动绑定，交付仅唤醒一次，重启不会重发，项目不保存对话明文',async t=>{
+  const {home,folder,call}=rig(t)
+  const root=folder('自动唤醒')
+  const {projectId:pid}=await call('open',root)
+  const thread=require('node:crypto').randomUUID()
+  const invoke=async(id,...args)=>{
+    const env={...process.env,CODEX_THREAD_ID:id}
+    delete env.SKYLORE_CONVERSATION_ID;delete env.CLAUDE_CODE_SESSION_ID
+    let raw
+    try{raw=(await run(process.execPath,[cli,'--home',home,'--headless','--fixture',...args],{env})).stdout}
+    catch(e){raw=e.stdout}
+    return JSON.parse(raw)
+  }
+  const reply=await invoke(thread,'lead',pid,JSON.stringify({goal:'独立核验原会话唤醒',plan:'核实本机回执，保留原会话'}))
+  assert.equal(reply.ok,true)
+  assert.equal(reply.data.wakeError,undefined)
+  const tid=reply.data.taskId
+  const get=()=>call('wake-status',pid,tid)
+  assert.deepEqual(await get(),{enabled:true,provider:'codex',latest:[]})
+  const wrong=await invoke(require('node:crypto').randomUUID(),'wake-bind',pid,tid)
+  assert.equal(wrong.error,'WRONG_CONVERSATION')
+  assert.equal((await call('wait',pid,tid)).phase,'delivery_ready')
+  const result=await until(async()=>{const r=await get();return r.latest.length&&r.latest[0].state==='fixture'&&r})
+  assert.deepEqual(result.latest.map(x=>x.kind),['completed'])
+  assert.equal((await invoke(thread,'wake-bind',pid,tid)).ok,true)
+  await call('quit')
+  await call('start')
+  await sleep(750)
+  assert.deepEqual(await get(),result)
+  const file=path.join(home,'project-wakes',pid+'.'+tid+'.json')
+  assert.equal(fs.statSync(file).mode&0o777,0o600)
+  assert.equal(JSON.stringify(await call('status')).includes(thread),false)
+  assert.equal(JSON.stringify(await call('read',pid,tid)).includes(thread),false)
+  for(const part of ['team-v2.json','team-v2.json.journal'])
+    assert.equal(fs.readFileSync(path.join(root,'.skylore',part)).includes(thread),false)
 })

@@ -186,7 +186,8 @@ function project(root,m,work,tasks,events){
     const header=number+' · 计划 '+(Number.isSafeInteger(t.planRev)?t.planRev:1)+' · '+(t.paused?'已暂停':ref(t.phase))
     const rows=steps.map(s=>'- ['+(s.state==='succeeded'?'x':' ')+'] '+line(s,180,done)+' · 步骤 '+ref(s.stepId)+
       (s.kind==='work'&&s.acceptance?' · 验收 '+label(s.revisedAcceptance||s.acceptance,96):''))
-    put(where,name,['# '+header,'',...rows].join('\n'))
+    const direction=t.plan?['已定技术方向 · '+label(t.plan,480),'']:[]
+    put(where,name,['# '+header,'',...direction,...rows].join('\n'))
     const target='plans/'+(done?'completed/':'')+name
     if(done&&checkedFile(path.join(plans,name),false))put(plans,name,'已归档到 [完成计划](completed/'+name+')')
     const focus=steps.find(s=>!['superseded','succeeded','terminated'].includes(s.state))||steps[0]

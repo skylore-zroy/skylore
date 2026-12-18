@@ -34,7 +34,7 @@ function establish(b,t,s,text,meta){
 }
 function fields(t){
   return {...(t.adoption?{legacyManifestHash:t.adoption.manifestHash}:{}),taskId:t.taskId,planRev:t.planRev,contractRev:t.contractRev,...require('./plan-history').requirements(t),goalRef:t.inboxId,prerequisites:t.prerequisites,domains:t.domains,decisions:t.decisions,
-    requiresDecision:t.designPending,contractFrozen:t.contractFrozen}
+    ...(t.plan?{plan:t.plan}:{}),requiresDecision:t.designPending,contractFrozen:t.contractFrozen}
 }
 // Build a request-only view. Keep the sealed values and every source row
 // unchanged for dispatch validation and replay. Only prose fields take part:
@@ -57,7 +57,7 @@ function requestText(required){
   }
   // Prefer a complete task acceptance, even when it came from a plain brief.
   list('acceptance')
-  fields(view,'required',['goal','assignment','originalAssignment'])
+  fields(view,'required',['goal','plan','assignment','originalAssignment'])
   for(const key of ['prerequisites','pending','supplements'])list(key)
   fields(view.continuation,'required.continuation',['partial','reason'])
   view.decisions?.forEach((d,i)=>fields(d,'required.decisions['+i+']',['question','answer','decision','reason']))

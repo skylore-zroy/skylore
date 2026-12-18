@@ -12,6 +12,7 @@ function mayFork(b,s,link){
   if(!link||!s.retryOf)return false
   const prev=b.attempts.find(a=>a.attemptId===s.retryOf)
   return unsent(prev)&&prev.reason==='CODEX_WRITER_BUSY'&&prev.stepId===s.stepId&&
+    prev.taskId===s.taskId&&(!prev.memberId||prev.memberId===s.ownerId)&&(!s.instanceSessionId||prev.sessionId===s.instanceSessionId)&&
     prev.bindingRev===s.bindingRev&&prev.planRev===s.planRev&&s.keys?.includes('thread:'+link.id)&&
     (!s.mailbox||s.mailbox.route===digest(link.id))
 }
@@ -34,13 +35,15 @@ function delivered(b,s,a){
 // Keep the logical room, its original binding revision and the old thread as
 // a selectable bookmark. Only this verified automatic fork inherits the route.
 function branch(ctx,s,a,m,parent,thread){
-  const {p,b,db}=ctx,room=core.boundRoom(p,m),old=room?.codexThread
+  const {p,b,db}=ctx,seat=require('./instances').physical(m,s),room=core.boundRoom(p,seat),old=room?.codexThread
   need(!a.dispatchAt&&old&&old.id===parent.id&&old.id===thread.forkedFromId&&old.cwd===thread.cwd&&
     thread.through&&!thread.skipped&&thread.id!==old.id&&!core.nativeOwner(db,thread.id)&&
     mayFork(b,s,old),'BINDING_CHANGED')
   const origin=room.v2Route?.current===old.id?room.v2Route.origin:old.id
   const bookmark=core.addRoom(p,Array.from(old.title||room.name||m.name).slice(0,20).join(''),m.id)
   bookmark.codexThread=old
+  if(room.l0Native){bookmark.l0Native=room.l0Native;delete room.l0Native}
+  if(p.l0&&Array.isArray(m.sessions))m.sessions.push({sessionId:bookmark.id,roomId:bookmark.id,providerId:'codex',model:old.model||'',contextMode:'resume',createdAt:bookmark.createdAt})
   delete room.codexThread
   core.saveNative(db,p,room,m,thread)
   room.v2Route={origin,current:thread.id}

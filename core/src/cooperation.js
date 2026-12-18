@@ -326,11 +326,11 @@ function record(p,room,request,row){
  if(row.stage==='handoff')enqueue(request.agentId,'summary')
  if(row.stage==='summary')proposal(p,room,request,row)
 }
-function parse(text,maxControl=8199){
+function parse(text,maxControl=8199,recover){
  const match=/(?:^|\n)```skylore[ \t]*\r?\n([^\n]*(?:\n(?!```)[^\n]*)*)\r?\n```\s*$/i.exec(text)
  if(!match)return {text,meta:{}}
  let meta
- try{if(match[1].length<=maxControl)meta=JSON.parse(match[1])}catch{}
+ try{if(match[1].length<=maxControl)meta=JSON.parse(match[1])}catch{meta=recover?.(match[1])}
  if(!meta||typeof meta!=='object'||Array.isArray(meta))return {text,meta:{}}
  return {text:text.slice(0,match.index).trim(),meta}
 }

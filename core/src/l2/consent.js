@@ -52,6 +52,7 @@ function decide(ctx,t,{id:requestId,approve}){
     const row=message(p,b,p.plannerId,s.title,{taskId:t.taskId,stepId:s.stepId,channel:'assignment',
       recipientIds:[m.id],deliveries:[{deliveryId:id(),at:now(),recipientId:m.id,state:'not_sent'}]})
     s.assignmentId=row.messageId
+    delete s.instanceSessionId
     s.ownerId=m.id;s.access=core.memberAccess(p,m);s.bindingRev=r.bindingRev;s.stepRev++
     event(b,'step.assigned',{stepId:s.stepId,taskId:t.taskId,previous:r.from,memberId:m.id,transferId:r.id})
   }

@@ -539,7 +539,7 @@ class Host{
         return queued.every(s=>{
           if(!s.mailbox||!s.retryOf||s.activeAttemptId||!flow.allowed(t,s)||!flow.ready(b,t,s))return false
           const a=b.attempts.find(x=>x.attemptId===s.retryOf),m=p.members.find(x=>x.id===s.ownerId)
-          const room=m&&core.boundRoom(p,m)
+          const room=m&&core.boundRoom(p,require('./instances').physical(m,s))
           return m&&room?.codexThread&&s.mailbox.route===digest(room.codexThread.id)&&
             mailbox.unsent(a)&&a.hostId===t.executor&&a.ownerRev===t.executorRev&&a.stepId===s.stepId&&
             a.taskId===t.taskId&&guidance.current(t,s)&&a.planRev===s.planRev&&a.bindingRev===s.bindingRev&&

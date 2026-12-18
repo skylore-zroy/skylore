@@ -193,7 +193,7 @@ function operation({p,b,db},{op,payload:x,commandId,profiles,fixture}){
     const sessions=m.sessions.map(s=>{
       const r=roomFor(p,m,s),throughTurnId=boundary(b,r)
       const {sessionId,providerId,model,contextMode,createdAt}=s
-      return {sessionId,name:r.name,providerId,...(model?{model}:{}),contextMode,createdAt,current:s===active,...(throughTurnId?{throughTurnId}:{})}
+      return {sessionId,name:r.name,providerId,...(model?{model}:{}),contextMode,createdAt,...(s.instanceOf?{instanceOf:s.instanceOf,instanceNumber:s.instanceNumber}:{}),current:s===active,...(throughTurnId?{throughTurnId}:{})}
     })
     return {...base,...(previous?{previousSessionId:previous}:{}),sessions,sessionIds:sessions.map(s=>s.sessionId),
       references:available.map(n=>({entryId:n.id,revision:n.revision,title:n.text.slice(0,80)})),
@@ -238,6 +238,7 @@ function operation({p,b,db},{op,payload:x,commandId,profiles,fixture}){
     need(c.action==='select'||c.action==='switchBack','INVALID_INPUT')
     if(c.action==='switchBack')need(previous&&(!c.sessionId||previous===c.sessionId),'INVALID_INPUT')
     target=one(m.sessions,'sessionId',c.action==='switchBack'?previous:c.sessionId)
+    need(!target.instanceOf,'INSTANCE_ONLY')
     need(target!==active,'ALREADY_SELECTED')
     provider=resolve(profiles,fixture,target.providerId,target.model||undefined).provider
     const saved=roomFor(p,m,target)

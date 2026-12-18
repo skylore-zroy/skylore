@@ -8,6 +8,7 @@ const mailbox=require('../v2/mailbox')
 const guidance=require('../v2/guidance')
 const control=require('../v2/member-control')
 const state=require('./state')
+const {physical,extras}=require('../v2/instances')
 
 function route(ctx,taskId){
   const task=taskId&&ctx.b.tasks.find(t=>t.taskId===taskId)
@@ -18,7 +19,7 @@ function route(ctx,taskId){
   const db={...ctx.db,projects:ctx.db.projects.map(row=>row===ctx.p?p:row)}
   return {...ctx,p,db}
 }
-function policy(config,profiles,workspace){
+function policy(config,profiles,workspace,capacitySince=()=>0){
   const {workerEpoch,instanceId}=config
   return {
     route,notes:state.notes,nativeProof:state.nativeProof,
@@ -37,12 +38,22 @@ function policy(config,profiles,workspace){
       if(t.caller)request.source='caller'
       else Object.assign(request,{sessionId:pin.sessionId,routeRev:pin.routeRev})
     },
-    claimed({b},s,a,t,m,profile){
+    claimed({p,b},s,a,t,m,profile){
       const pin=one(t.roster,'id',m.id)
       need(t.l0Grant?.workerEpoch===workerEpoch&&b.l0Worker?.instanceId===instanceId,'OWNER_CHANGED')
       need(pin.sessionId&&pin.profileHash===digest(profile),'BINDING_CHANGED')
-      Object.assign(a,{workerEpoch,instanceId,sessionId:pin.sessionId,routeRev:pin.routeRev,
-        memberId:m.id,roomId:m.boundRoomId,providerId:m.provider,model:m.codexModel||profile.model||null})
+      if(t.l2&&m.id===p.plannerId&&!s.l2Mail){
+        const advice=require('../v2/capacity').advise(p,b,Date.now(),capacitySince())
+        if(advice.length)a.capacityAdvice=advice
+      }
+      const seat=physical(m,s),slots=extras(m)
+      a.instanceNumber=slots.find(x=>x.sessionId===s.instanceSessionId)?.instanceNumber||1
+      if(profile.kind==='claude'&&slots.length){
+        a.claudeSessionId=seat.currentSessionId
+        a.resumeClaude=b.attempts.some(x=>x.claudeSessionId===a.claudeSessionId&&x.status==='succeeded')
+      }
+      Object.assign(a,{workerEpoch,instanceId,sessionId:s.instanceSessionId||pin.sessionId,routeRev:pin.routeRev,
+        memberId:m.id,roomId:seat.boundRoomId,providerId:m.provider,model:m.codexModel||profile.model||null})
       const inbox=one(b.inbox,'inboxId',t.inboxId)
       const assignment=s.assignmentId&&one(b.messages,'messageId',s.assignmentId)
       s.deliveryId??=assignment?.deliveries?.[0]?.deliveryId||s.stepId
@@ -85,10 +96,10 @@ function ready(ctx,t,s,profiles){
   if(!check(b,t,s))return false
   if(!s.mailbox)return true
   const a=b.attempts.find(x=>x.attemptId===s.retryOf)
-  const thread=core.boundRoom(p,m)?.codexThread
+  const thread=core.boundRoom(p,physical(m,s))?.codexThread
   return thread&&s.mailbox.route===digest(thread.id)&&mailbox.unsent(a)&&mayMarkUnsent(b,a)&&
     a.stepId===s.stepId&&a.taskId===t.taskId&&a.planRev===s.planRev&&
-    a.bindingRev===s.bindingRev&&a.sessionId===pin.sessionId&&a.workerEpoch<=t.l0Grant.workerEpoch
+    a.bindingRev===s.bindingRev&&a.sessionId===(s.instanceSessionId||pin.sessionId)&&a.workerEpoch<=t.l0Grant.workerEpoch
 }
 // Per-project kernel lock has already excluded all older writers. Persist
 // claims, negative delivery evidence and ownership transfer in one transaction.
@@ -126,6 +137,8 @@ function recover(host,config,profiles,workspace){
         event(b,'recovery.attempt',{taskId:t.taskId,stepId:s.stepId,attemptId:a.attemptId,
           workerEpoch,action:unsent?'not_sent':'reconcile'})
       }
+      if(authorized&&t.l2&&t.caller&&t.hold?.requiresUser&&!t.paused&&!t.adoption)
+        require('../l2/review').restore(route(ctx,t.taskId),t)
       if(!authorized||t.paused||t.adoption||t.hold?.requiresUser&&!t.hold.userAnswer||
         ['answered','delivered','delivery_ready'].includes(t.phase)||steps.some(s=>flow.active(s)&&(!t.l2||s.state!=='reconciling')))continue
       const queued=flow.stepsOf(b,t).filter(s=>s.state==='queued')
