@@ -1,32 +1,40 @@
-# Skylore 1.0
+# Skylore
 
-本仓库提供 Skylore 的安装包、内置更新文件和使用说明。当前版本为 **1.0.0-beta.1**，供 Windows x64 试用。
+当前测试版为 [1.0.0-beta.5](https://github.com/skylore-zroy/skylore/tree/beta)。支持 Windows x64 和 Apple Silicon Mac。此仓库的默认分支提供使用说明，程序和插件放在 [beta 分支](https://github.com/skylore-zroy/skylore/tree/beta)。
 
-**[下载 Windows x64 安装包](https://github.com/skylore-zroy/skylore/releases/download/v1.0.0-beta.1/Skylore-1.0.0-beta.1-windows-x64.zip)** · [发布说明](https://github.com/skylore-zroy/skylore/releases/tag/v1.0.0-beta.1) · [SHA256SUMS](https://github.com/skylore-zroy/skylore/releases/download/v1.0.0-beta.1/SHA256SUMS)
+## 首次安装
 
-请直接下载上方 ZIP。GitHub 自动生成的 Source code 和 Code → Download ZIP 只有说明文档。Releases 中的独立 Windows x64 和 macOS arm64 程序及 .sig 签名供内置更新器使用。
+安装 Git，在终端执行以下命令。请保留克隆的目录，以后从这里更新。GitHub 的 Download ZIP 不包含用于更新的 Git 记录。
 
-## 首次运行
-
-1. 用 PowerShell 运行 `Get-FileHash .\Skylore-1.0.0-beta.1-windows-x64.zip`，与上面的 SHA256SUMS 核对。此预览版未做 Windows Authenticode 签名，遇到系统拦截请保留安全防护。
-2. 将整个 ZIP 解压到当前用户可写的本地文件夹，双击 `Check.cmd`。看到三项 PASS 后，双击 `Start.cmd` 打开本地看板。不要在压缩包内直接启动。
-3. 初次打开的 local 项目为空。保留解压后的文件夹，数据位于 `%LOCALAPPDATA%\Skylore\v1`。
-
-Skylore 核心使用 Rust，运行看板无需安装 Rust、Git 或 Node.js。DSH、Claude 等客户端需另行安装和配置，部分客户端或适配脚本可能依赖 Node.js。此预览包的 Windows 原生 Codex 会话暂未支持，Claude 和 DSH 的端到端接入仍待实机验证。自检通过仅代表本地基础功能通过。
-
-## 更新
-
-从看板打开「更新」，选择测试版通道并检查更新。只有更高版本的正式发布资产才会触发升级。同一版本号的不同构建不会互相覆盖。下载后会校验平台、版本和 Ed25519 签名，并在隔离目录自检。按提示重新从原入口打开看板。更新不会安装或升级第三方 AI 客户端。
-
-## 排查 GitHub 连接
-
-更新器通过 Windows 系统 curl.exe 匿名访问公开 Releases，无需私有仓库权限。检查版本和下载文件使用不同地址。在 PowerShell 分别运行以下命令可测试版本列表和小型签名文件的访问情况。
-
-```powershell
-& "$env:SystemRoot\System32\curl.exe" -q -fsSL --connect-timeout 10 --max-time 30 -A "Skylore-Updater/1" -o NUL -w "%{http_code}" "https://api.github.com/repos/skylore-zroy/skylore/releases?per_page=30"
-& "$env:SystemRoot\System32\curl.exe" -q -fsSL --connect-timeout 10 --max-time 30 -A "Skylore-Updater/1" -o NUL -w "%{http_code}" "https://github.com/skylore-zroy/skylore/releases/download/v1.0.0-beta.1/skylore-windows-x64.exe.sig"
+```sh
+git clone --branch beta https://github.com/skylore-zroy/skylore.git
+cd skylore
 ```
 
-两项都返回 200，表示当前可以读取列表和签名。若没有新版，请核对通道和版本。若超时或返回 000，请检查终端网络、代理和下载重定向能否访问。若返回 403 或 429，请稍后重试并检查网络访问策略。不要关闭证书验证。下载大文件、验签和安装仍需分别成功。
+| 系统 | 首次安装 | 以后启动 |
+| --- | --- | --- |
+| Windows x64 | 双击 `Install.cmd` | 双击 `Start.cmd` |
+| macOS arm64 | 打开 `Install.command` | 打开 `Start.command` |
 
-反馈时请提供系统版本、Skylore 版本、失败步骤及脱敏后的错误信息。请勿公开项目内容、完整日志、会话、密钥或本地看板地址。
+安装仅需执行一次。请确认来源，保留系统安全防护。第三方 AI 客户端需要单独安装和配置。
+
+## 已安装 Git 版
+
+在原克隆目录中执行以下命令，再重新打开 Start。
+
+```sh
+git branch --show-current
+git pull --ff-only
+```
+
+如果第一条显示 `main`，请先用 `git fetch origin` 和 `git switch beta` 切换到程序分支，再拉取。已安装在 beta 分支的用户不必重新安装。首次切换到 Git 版的用户需要先运行 Install。
+
+项目和会话数据保留在用户目录。请勿将个人资料放入发行仓库。若拉取失败，请先保留本地修改，勿强制覆盖。更多说明见[更新和回退](https://github.com/skylore-zroy/skylore/blob/beta/README.md#更新)。
+
+## 本次更新
+
+- 统一看板入口，改进后台服务版本交接和面板脚本检查。
+- 支持任务归档与恢复，团队任务流过滤历史任务。
+- 改进 Windows 私有数据目录的创建与检查。
+
+旧安装包用户如需通过 Git 更新，请按上方步骤克隆并安装一次。运行中的会话无需强制关闭。若看板仍显示旧版，请关闭旧看板，等待后台空闲退出后从 Start 重新打开。
