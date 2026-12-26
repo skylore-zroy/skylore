@@ -3,11 +3,11 @@
 支持 Apple Silicon macOS 和 Windows x64。请安装 Git，首次使用从官方仓库克隆。保留此目录，勿用 GitHub 的源代码压缩包替代克隆。
 
 ```sh
-git clone https://github.com/skylore-zroy/skylore.git
+git clone --branch beta https://github.com/skylore-zroy/skylore.git
 cd skylore
 ```
 
-如需参加测试，在首次安装前执行 `git switch beta`。正式版使用 `main`。仅在对应通道已经发布后安装。
+当前 Git 发行版在 `beta` 分支。已克隆默认分支的用户请先执行 `git switch beta`，确认目录内有 Install 和 Start 文件后再安装。
 
 | 系统 | 首次安装一次 | 日常启动 |
 | --- | --- | --- |

@@ -8,11 +8,8 @@ if [ ! -f "$installed" ] || [ ! -x "$installed" ]; then
   echo "请先在发行仓库根目录运行 Install.command。" >&2
   exit 1
 fi
-if ! "$installed" init; then
-  echo "Skylore 初始化失败，未启动看板。" >&2
-  exit 1
-fi
 if ! "$installed" board; then
   echo "Skylore 看板启动失败。" >&2
+  echo "本机有多个项目时，请在交互终端运行 Skylore 按提示选择，或用 --project <名称> 指定项目。" >&2
   exit 1
 fi

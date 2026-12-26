@@ -32,6 +32,9 @@ const deployTools=[
     annotations:{...fixed,readOnlyHint:false,destructiveHint:true},_meta:{ui}}
 ]
 const tools=[
+  {name:'skylore_task_archive',title:'归档或恢复任务',description:'Change task visibility in this project after a user click.',
+    inputSchema:schema({panel,project:{type:'string'},task:{type:'string',minLength:1},archived:{type:'boolean'}}),
+    annotations:{...fixed,readOnlyHint:false},_meta:{ui}},
   {name:'skylore_feedback',title:'反馈给 Project',description:'Submit one private note or an explicit acceptance on an open user item after an explicit click.',
     inputSchema:{type:'object',properties:schema({panel,project:{type:'string'},report:{type:'string'},request:{type:'string'},body:{type:'string',maxLength:4000},acceptance:{type:'boolean'}}).properties,
       additionalProperties:false,required:['panel','project','report','request','body']},
@@ -55,6 +58,8 @@ const denied={isError:true,content:[{type:'text',text:'连接未确认，请重�
 const deniedHost={isError:true,content:[{type:'text',text:'当前 Codex 宿主未提供会话标识，无法确认 Project 看板。请在 Codex 桌面应用的会话中打开，并确认插件为最新版本。'}]}
 const deniedBinding={isError:true,content:[{type:'text',text:'当前 Codex 会话没有可确认的唯一 Project 看板。请在已绑定的 Project 会话中打开，或在本会话内执行 skylore --project <Project> project-thread bind 完成绑定。'}]}
 const deniedStale={isError:true,_meta:{skylore:{state:'stale'}},content:[{type:'text',text:'看板连接已失效：当前会话的 Project 绑定已变化或已打开新看板，请重新打开 Skylore 1.0 看板。'}]}
+const deniedVersion={isError:true,_meta:{skylore:{state:'version'}},content:[{type:'text',
+  text:'看板服务版本不一致，请关闭旧看板，稍后从当前安装重新打开 Skylore 1.0 看板。无需结束任务。'}]}
 const exact=(obj,...keys)=>!!obj && typeof obj==='object'&&!Array.isArray(obj)&&
   Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k))
 // The Git bundle opts in at build time. Never take executable paths from webview input.
@@ -71,8 +76,17 @@ async function locate(signal,project,home,client){
   // The local package verifier runs node --check. Reuse the plugin's Node
   // runtime without inheriting arbitrary PATH entries from the shell.
   if(client==='codex' && process.execPath.endsWith('/node')&&!process.execPath.includes(':'))env.PATH+=':'+dirname(process.execPath)
-  const {stdout}=await run(executable(home),['--project',project,'board','--url-only'],
-    {cwd:home,env,signal,timeout:13000,maxBuffer:1024})
+  let stdout
+  try{
+    ({stdout}=await run(executable(home),['--project',project,'board','--url-only'],
+      {cwd:home,env,signal,timeout:13000,maxBuffer:1024}))
+  }catch(error){
+    // The version guard fails the lookup before any URL exists. Surface it as
+    // a user-visible mismatch, never as raw stderr, an address or a retry.
+    if(typeof error?.stderr==='string'&&error.stderr.includes('SKYLORE_BOARD_VERSION_MISMATCH'))
+      throw Object.assign(Error('board version mismatch'),{versionMismatch:true})
+    throw error
+  }
   const url=stdout.trim()
   if(!/^http:\/\/127\.0\.0\.1:[0-9]{1,5}\/#[a-f0-9]{64}$/.test(url))throw Error('No local viewer')
   const [base,key]=url.split('#')
@@ -179,6 +193,10 @@ export function viewer({client='codex'}={}){
          (a.acceptance===true?a.body==='':a.body.trim().length>0)){
         route='feedback'
         body=JSON.stringify({project:s.project,report:a.report,request:a.request,body:a.body,...(a.acceptance===true?{acceptance:true}:{})})
+      }else if(p.name==='skylore_task_archive'&&exact(a,'panel','project','task','archived')&&
+          a.project===s.project&&typeof a.task==='string'&&s.tasks?.has(a.task)&&typeof a.archived==='boolean'){
+        route='task-archive'
+        body=JSON.stringify({project:s.project,task:a.task,archived:a.archived})
       }else if(p.name==='skylore_workspace'&&exact(a,'panel','workspace')&&typeof a.workspace==='string'&&s.workspaces?.has(a.workspace)){
         route='workspace'
         body=JSON.stringify({workspace:a.workspace})
@@ -205,9 +223,13 @@ export function viewer({client='codex'}={}){
       try{
         const {base,key}=await s.host
         r=await fetch(base+route,{method:'POST',headers:{'X-Skylore':key},body,redirect:'error',signal:abort})
-      }catch{
+      }catch(error){
         // A failed lookup is never cached; the next call tries again.
         s.host=null
+        // The CLI refuses a listener whose version it cannot confirm. Map that
+        // to the explicit user-visible mismatch instead of a bare denial; the
+        // raw stderr, address and key never reach the model or the panel.
+        if(error?.versionMismatch)return deniedVersion
         return denied
       }
       if(!r.ok){if(r.status===403)s.host=null;return denied}
@@ -228,6 +250,8 @@ export function viewer({client='codex'}={}){
       }
       if(route==='view'){
         if(result.project!==s.project)return denied
+        s.tasks=new Set([...(result.organization?.tasks||[]).map(t=>t.id),...(result.events||[]).map(e=>e.task),
+          ...(result.progress||[]).map(p=>p.task),...(result.archived_tasks||[])].filter(Boolean))
         s.items=new Set((result.attention||[]).filter(i=>i.target==='user').map(i=>i.report))
         s.workspaces=new Set((result.organization?.workspaces||[]).map(w=>w.id))
         s.history=new Map(result.members.flatMap(m=>(m.conversations||[]).filter(c=>c.native_open?.available).map(c=>[JSON.stringify([m.id,c.reference]),c.revision])))

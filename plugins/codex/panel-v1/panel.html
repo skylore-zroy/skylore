@@ -287,21 +287,15 @@ button.mail-link{max-width:100%;padding:3px 0;background:none;border:0;color:inh
 .native-btn:disabled{opacity:.5}
 .text-only-tag{font-size:11px;color:var(--muted);border:1px dashed var(--border);border-radius:5px;padding:2px 7px}
 
-/* Shared organization, attention and session views */
+/* Shared organization and session views */
 nav{flex-wrap:wrap;row-gap:0}nav button{white-space:nowrap}
-#pendingCount:not(:empty){background:var(--brand);color:white;border-radius:10px;padding:0 6px;font-size:12px}
-.split{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
-.split>*{min-width:0}.split h2,#organization h2,#inboxView h2{margin:0 0 14px}
-.decision{border-top:3px solid var(--brand)}.decision>strong,.batch strong{display:block;margin:12px 0 6px}
-.decision p,.batch p,.fact{white-space:pre-wrap;margin:6px 0}.fact{color:var(--sub)}
-.batch>div{border-top:1px solid var(--rule);margin-top:10px}
-.feedback-form textarea{width:100%;min-height:92px;padding:12px;border:1px solid var(--border);border-radius:8px;resize:vertical;font:inherit;color:inherit}
-.feedback-form button{margin-top:10px}.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+#organization h2{margin:0 0 14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .chip{background:var(--wash);border-radius:20px;max-width:100%;overflow-wrap:anywhere}
 .org-card{margin:0 0 12px}.org-card .sub,.org-card .mono{margin:8px 0 12px}.task-link{display:flex;justify-content:flex-start;width:100%;text-align:left}
 .session-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .member .session-detail{grid-column:1/-1;min-width:0}.session-detail p{margin:6px 0}.member>*{min-width:0}
-@media(max-width:720px){.split{grid-template-columns:minmax(0,1fr)}nav{gap:0 14px}nav button{padding:10px 0;font-size:13px}.session-actions{justify-content:flex-start}header{flex-wrap:wrap}#project{display:inline-block!important;max-width:45%}}
+@media(max-width:720px){nav{gap:0 14px}nav button{padding:10px 0;font-size:13px}.session-actions{justify-content:flex-start}header{flex-wrap:wrap}#project{display:inline-block!important;max-width:45%}}
 
 #dual.flow-suspended *,#dual.flow-suspended *::before,#dual.flow-suspended *::after{animation:none!important;transition:none!important}
 
@@ -444,25 +438,18 @@ nav{flex-wrap:wrap;row-gap:0}nav button{white-space:nowrap}
 #updateDialog .dep-note{font-size:12px;color:var(--sub);margin:10px 0 0}
 @media(max-width:460px){.dep-facts{grid-template-columns:1fr}.dep-facts dt{margin-top:3px}.dep-head b{font-size:13px}}
 
-/* T29 用户验收 */
-.entry-accept{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-.entry-accept .entry{grid-column:1}
-.entry-accept .accept-btn{grid-column:2;grid-row:1;align-self:center;border:1px solid var(--brand);border-radius:8px;color:var(--brand);font-size:13px;padding:8px 14px;min-height:0;white-space:nowrap}
-.entry-accept .accept-btn:hover:not(:disabled){background:var(--wash)}
-.entry-accept .accept-btn:disabled{opacity:.5}
-.ts-actions .accept-btn{border:1px solid var(--brand);border-radius:8px;color:var(--brand);font-size:13px;padding:6px 13px;min-height:0}
-.ts-actions .accept-btn:hover:not(:disabled){background:var(--wash)}
-.ts-actions .accept-btn:disabled{opacity:.5}
-.acceptance-dialog{border:1px solid var(--border);border-radius:12px;padding:0;max-width:420px;width:calc(100% - 40px)}
-.acceptance-dialog::backdrop{background:rgba(15,30,50,.45)}
-.acceptance-form{padding:20px}
-.acceptance-title{margin:0;font-size:16px;color:var(--ink)}
-.acceptance-desc{margin:10px 0 0;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
-.acceptance-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
-.acceptance-actions button{border:1px solid var(--border);border-radius:8px;font-size:13px;padding:7px 14px;min-height:0;background:none}
-.acceptance-actions button.primary{background:var(--brand);color:white;border-color:var(--brand)}
-.acceptance-actions button.primary:hover:not(:disabled){background:#164598}
-@media(max-width:720px){.entry-accept{grid-template-columns:1fr}.entry-accept .accept-btn{grid-column:1;grid-row:2;justify-self:start}}
+/* Task visibility */
+.task-list-header{flex-wrap:wrap}
+.task-list-header #search{min-width:0;max-width:100%}
+.task-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.task-row+.task-row{border-top:1px solid var(--rule)}
+.task-row .entry{min-width:0;overflow-wrap:anywhere}
+.task-archive-btn,#archiveFilter{flex:none;border:1px solid var(--border);border-radius:8px;color:var(--brand);font-size:13px;padding:7px 12px;min-height:32px;background:var(--paper);white-space:nowrap}
+.task-row .task-archive-btn{margin-right:12px}
+.t09-progress-row .task-archive-btn{margin-left:auto;padding:3px 9px;min-height:28px}
+.task-archive-btn:hover:not(:disabled),#archiveFilter:hover,#archiveFilter[aria-pressed=true]{background:var(--wash);border-color:var(--brand)}
+.task-archive-btn:disabled{opacity:.5}
+@media(max-width:520px){.task-list-header #search{width:100%}.task-list-header .flex{display:none}.ts-head{flex-wrap:wrap}.task-row .entry{padding:12px}.task-row .task-archive-btn{margin-right:8px;padding:6px 9px}}
 @media(max-width:430px){header,nav{padding:0 10px;gap:8px}nav{justify-content:space-between}
 .metric{padding:0 6px;font-size:12px}.metric strong{font-size:19px}
 #stats{padding:14px 0}.brand{font-size:16px}#project{display:inline-block}
@@ -1687,7 +1674,7 @@ header #versions{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;
   <div class="row"><button id="deployCancel" autofocus>取消</button><button class="primary" id="deployApprove"></button></div>
 </dialog>
 
-<nav><button data-page="overview">项目总览</button><button data-page="members">会话管理</button><button data-page="structure">团队与工作区</button><button data-page="attention">需要我处理 <span id="pendingCount"></span></button></nav>
+<nav><button data-page="overview">项目总览</button><button data-page="members">会话管理</button><button data-page="structure">团队与工作区</button></nav>
 <main>
 <div id="alerts"></div>
 <div id="overview">
@@ -1697,7 +1684,7 @@ header #versions{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;
 <p class="sub flow-caption">任务进度和队列来自成员上报。点击成员查看会话，点击任务查看摘要；历史记录见下方任务目录。</p>
 <section id="taskSummary" hidden aria-labelledby="taskSummaryTitle"></section>
 <div id="progressView"></div>
-<div class="row"><h2>任务目录</h2><span class="flex"></span><input id="search" type="search" aria-label="搜索任务" placeholder="任务编号、标题或成员"></div>
+<div class="row task-list-header"><h2>任务目录</h2><button id="archiveFilter" type="button" aria-controls="tasks" aria-pressed="false">已归档 · 0</button><span class="flex"></span><input id="search" type="search" aria-label="搜索任务" placeholder="任务编号、标题或成员"></div>
 <div id="tasks"></div>
 </div>
 <div id="members" hidden>
@@ -1705,7 +1692,6 @@ header #versions{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;
 <div class="row"><span class="sub">打开原现场或按原生 ID 恢复。不会代发消息。</span><span class="flex"></span><select id="memberScope" aria-label="筛选会话"></select></div>
 <div id="sessions"></div></div>
 <div id="structure" hidden><h1>团队与工作区</h1><p class="sub">同一任务可以跨组协作，项目总数按任务编号去重。</p><div id="organization"></div></div>
-<div id="attention" hidden><h1>待决事项与反馈</h1><div id="inboxView"></div></div>
 </main><div role="alert" id="toast" hidden></div><script>'use strict';
 /* =====================================================================
  * T05-04 · 可复用的看板状态映射、稳定配色与筛选逻辑
@@ -4070,7 +4056,9 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
   }
 
   /* ---------- 活动判定：点亮任务 + 成员最近有效活动 + 整体终结 ---------- */
-  /* 返回 {lit:Set, finished:Set, memberActivity:Map(id->{taskId,status,step})} */
+  /* 返回 {lit, finished, memberActivity, execTasks}
+     execTasks：成员最新有效上报含执行态的任务集合（含整体终结任务），
+     供 T36 重开恢复判定（后端 active 解除终结后，重新开工的执行上报可再点亮）。 */
   function deriveActivity(reports, valid, overall) {
     const byTask = new Map();
     for (const r of reports) {
@@ -4080,27 +4068,28 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
     }
     const lit = new Set(), finished = new Set();
     const memberActivity = new Map(); // member -> {taskId,status,step,at_ms}（跨任务取最新）
+    const execTasks = new Set();
     for (const [task, rs] of byTask) {
-      const ov = overall.get(task);
-      if (ov && ov.status === 'delivered') { finished.add(task); continue; } // 整体终结压掉更早活动
-      /* 各成员最近有效上报（未更正） */
+      /* 各成员最近有效上报（未更正）——整体终结任务也先算，供重开恢复判定 */
       const latestByMember = new Map();
       for (const r of rs) {
         const prev = latestByMember.get(r.from);
         if (!prev || (r.at_ms || 0) >= (prev.at_ms || 0)) latestByMember.set(r.from, r);
       }
       const statuses = [...latestByMember.values()].map(r => normStatus(r.status));
+      if (statuses.some(s => EXEC.has(s))) execTasks.add(task);
+      const ov = overall.get(task);
+      if (ov && ov.status === 'delivered') { finished.add(task); continue; } // 整体终结压掉更早活动
       const hasOpen = statuses.some(s => EXEC.has(s));
       const allDelivered = statuses.length > 0 && statuses.every(s => s === 'delivered');
       if (ov && EXEC.has(ov.status)) {
         lit.add(task);                                   // 更新的整体状态替代旧的（活动中）
       } else if (hasOpen) {
         lit.add(task);                                   // 有效活动分支点亮
-      } else if (allDelivered) {
-        /* 全部已交付：任务熄灭，不猜测，不点亮 */
-      } else if (statuses.some(s => s === 'delivered')) {
-        lit.add(task);                                   // 有人已交付但另有 unknown 分支：保守点亮，详情可查
       }
+      /* 其余分支（全部已交付；已交付+无执行态的 unknown 残留）不点亮：
+         T36 无人在跑不复活历史，等待用户/待核对等分支不常驻任务列，
+         详情仍见任务目录与原上报。 */
       /* 成员卡：仅点亮任务的最近有效活动写入成员（delivered 不点亮卡）。
          T09：整体报告（details.overall 的 project/user 上报）永不点亮作者——
          overall 只影响任务列与终结判定，作者卡保持空闲/回退值。 */
@@ -4120,7 +4109,7 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
         }
       }
     }
-    return { lit, finished, memberActivity };
+    return { lit, finished, memberActivity, execTasks };
   }
 
   /* ---------- 显式排队边（唯一排队来源；取消/更正后消失） ---------- */
@@ -4331,12 +4320,17 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
 
     const { reports, valid } = effectiveIndex(events);
     const overall = overallByTask(reports, valid);
-    const { lit, finished, memberActivity } = deriveActivity(reports, valid, overall);
+    const { lit, finished, memberActivity, execTasks } = deriveActivity(reports, valid, overall);
     const paused = pausedScopes(snap, memberIds);
     // progress 已由后端按有效报告处理更正、暂停、终结和重开。编排只影响任务列表。
     // 后端分区对出现的任务优先——history 归历史，paused 静止，active 覆盖前端
     // 推断的旧终结（重开恢复）。未出现在 progress 的任务才回退前端 overall 判定。
-    const activeTaskIds = new Set();
+    // T36：active 分区只在「实际运行中」才点亮任务——须有成员执行证据（最新有效
+    // 执行上报，或运行事实 working 挂可靠任务），或在跑的排队/交接边。单纯登记、
+    // 等待用户的 unknown 分支、旧事件不再把无人任务常驻任务列与下拉；历史不复活，
+    // 重开 + 重新开工能恢复（execTasks 判定）。后端每个任务只出一行分区，
+    // 先按行归位 finished/paused，再算边与运行事实，最后决定 active 点亮。
+    const activeRows = [];
     for (const row of Array.isArray(snap.progress) ? snap.progress : []) {
       if (typeof row?.task !== 'string' || !row.task.trim()) continue;
       if (row.section === 'history') { finished.add(row.task); lit.delete(row.task); }
@@ -4344,15 +4338,25 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
       if (row.section === 'active') {
         finished.delete(row.task);
         paused.taskPaused.delete(row.task);
-        if (!paused.taskPaused.has(row.task)) {
-          activeTaskIds.add(row.task);
-          lit.add(row.task);
-        }
+        activeRows.push(row.task);
       }
     }
     const queues = queueEdges(reports, valid, memberIds, memberActivity, finished);
     const handoffs = handoffEdges(events, memberIds).filter(e => !finished.has(e.taskId));
     const native = nativeActivity(snap, memberIds);
+    const activeTaskIds = new Set();
+    const evidenceTaskIds = new Set(execTasks);
+    for (const e of [...queues, ...handoffs]) evidenceTaskIds.add(e.taskId);
+    for (const nat of native.values()) {
+      // 运行事实只有 working 挂可靠任务（T09 契约），即视为实际运行证据。
+      if (nat.taskId && nat.status === 'active') evidenceTaskIds.add(nat.taskId);
+    }
+    for (const task of activeRows) {
+      if (!paused.taskPaused.has(task) && evidenceTaskIds.has(task)) {
+        activeTaskIds.add(task);
+        lit.add(task);
+      }
+    }
 
     /* 成员卡填充：T09 运行事实（members[].activity）优先——working 有可靠任务
        关联才点亮该任务；needs_input/error/sleeping 与空闲分开；unknown 不猜任务。
@@ -4425,9 +4429,13 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
  * 归组只是展示归属，不推断在执行（执行态由 LiveState 按有效上报/activity 派生）。
  *
  * 成员范围（去重后取并集，不靠历史信件拉入无关成员）：
- *   1) organization.tasks[].members 直属登记实例；
- *   2) organization.instances[].groups 与任务 groups 反向关联的组员（未开工的
- *      组员也入图，显示真实状态=idle）；
+ *   1) organization.tasks[].members 直属登记实例——仅当该实例对当前范围任务有
+ *      实际参工证据（有效上报/邮件/排队边）或任务当前实际运行（有任一成员的
+ *      执行证据）时入图：单纯登记、旧直属成员不再凭登记常驻扇区（T36）。
+ *   2) organization.instances[].groups 与任务 groups 反向关联的组员——仅当该
+ *      任务当前实际运行（有任一成员的执行证据）时入图；未开工任务不凭归组把
+ *      组员提前拉入（T36）。组员未开工仍按登记入图（任务运行中时），显示真实
+ *      状态=idle；
  *   3) 实际参工证据：该任务有效公开上报的作者与 details.owner（整体意见
  *      details.overall===true 只计 owner，不算作者本人——沿用 T10 口径），
  *      以及该任务 mail 的收发双方（真实传递证据）。
@@ -4487,12 +4495,49 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
       }
       add(r.from);
       add(r.details && r.details.owner);
+      /* T36：排队声明的接收方（waiting_for，无则 owner 已含）也是真实参与者，
+         否则 team 范围裁剪会丢在途排队边。 */
+      if (typeof r.details?.waiting_for === 'string') add(r.details.waiting_for);
     }
     for (const e of (snapshot && snapshot.events) || []) {
       if (!e || e.kind !== 'mail' || e.task !== taskId) continue;
       add(e.from); add(e.to);
     }
     return out;
+  }
+
+  /* T36 实际运行判定：任务是否有「执行态」证据——最新有效上报为执行态
+     （进行中/排队中/暂停/阻塞），或 mail 交接传递。已交付/验收通过/待核对等
+     非执行态不算运行；仅登记未开工的任务不凭登记复活。 */
+  const EXEC_STATUSES = new Set(['active', 'queued', 'blocked', 'paused']);
+  const STATUS_ALIASES = {
+    '进行中': 'active', '执行中': 'active', '排队中': 'queued', '排队': 'queued',
+    '暂停': 'paused', '阻塞': 'blocked',
+  };
+  const normOf = raw => typeof raw === 'string'
+    ? (EXEC_STATUSES.has(raw.trim().toLowerCase()) ? raw.trim().toLowerCase()
+      : STATUS_ALIASES[raw.trim()] || null) : null;
+  function runningOf(snapshot, taskId) {
+    const reports = effectiveReports(snapshot && snapshot.events)
+      .filter(r => r.task === taskId);
+    /* 各作者最新有效上报（沿用 evidenceOf 口径：overall 报告只算 owner） */
+    const latest = new Map();
+    for (const r of reports) {
+      const who = (r.details && r.details.overall === true)
+        ? (r.details && r.details.owner) : r.from;
+      if (!who || who === USER) continue;
+      const prev = latest.get(who);
+      if (!prev || (r.at_ms || 0) >= (prev.at_ms || 0)) latest.set(who, r);
+    }
+    for (const r of latest.values()) {
+      if (r.details?.overall === true) continue;         // 整体结论不是执行证据
+      if (EXEC_STATUSES.has(normOf(r.status))) return true;
+    }
+    /* mail 传递也算在途证据 */
+    for (const e of (snapshot && snapshot.events) || []) {
+      if (e && e.kind === 'mail' && e.task === taskId) return true;
+    }
+    return false;
   }
 
   /* ---------- 主入口：scopeFor(snapshot, taskId) ----------
@@ -4517,27 +4562,33 @@ else if (typeof globalThis !== 'undefined') globalThis.SkyloreState = SkyloreSta
     const registered = new Set(members.map(m => m && m.id).filter(Boolean));
 
     /* 任务集合：单任务或全部任务的并集。全部 = 登记任务（organization.tasks）
-       ∪ 事件中实际出现的任务（未登记任务按参工证据入图，不凭空拉组员）。 */
+       ∪ 事件中实际出现的任务（未登记任务按参工证据入图，不凭空拉组员）。
+       T36：登记任务仅当有参工证据（实际运行）才进范围；从未开工的历史登记
+       任务不复活进图。 */
     const taskIds = taskId ? [taskId]
       : [...new Set([
           ...(Array.isArray(snap.organization && snap.organization.tasks)
             ? snap.organization.tasks.map(t => t && t.id).filter(Boolean) : []),
           ...(snap.events || []).filter(e => e && e.task).map(e => e.task),
-        ])];
+        ])].filter(id => evidenceOf(snap, id).size > 0);
 
     const picked = new Set();
     const touchedGroups = new Set();
     for (const id of taskIds) {
       const info = taskInfoOf(snap, id);
-      if (info) {
-        for (const m of info.members) picked.add(m);    // 1) 直属登记
-        for (const gid of info.groups) {                // 2) 组反向关联
+      /* T36 实际运行判定：任务有执行态证据（最新有效执行上报或 mail 交接）。
+         仅登记未开工不拉组员与直属成员入图；已交付/等待核对不凭登记复活。 */
+      const running = runningOf(snap, id);
+      if (info && running) {
+        for (const m of info.members) picked.add(m);    // 1) 直属登记（仅运行中）
+        for (const gid of info.groups) {                // 2) 组反向关联（仅运行中）
           touchedGroups.add(gid);
           for (const [inst, gids] of instGroups) {
             if (gids.includes(gid)) picked.add(inst);
           }
         }
       }
+      if (info) for (const gid of info.groups) touchedGroups.add(gid); // 任务归组仍进相关组
       for (const id2 of evidenceOf(snap, id)) picked.add(id2);   // 3) 参工证据（登记与否都算）
     }
     /* 全局 Project 始终保留；user 不入图（与 FlowCore 一致）。
@@ -9131,7 +9182,6 @@ function el(tag,text,cls){
 const sub=text=>el('small',text);
 const span=text=>el('span',text);
 const tag=text=>el('span',text,'tag');
-const panel=(cls='')=>el('section',null,'panel '+cls);
 const date=ms=>ms?new Date(ms).toLocaleString('zh-CN',{hour12:false}):'时间未知';
 const named=(a,b)=>{const e=el('b',a);e.append(sub(b));return e};
 const empty=(title,help)=>{const n=el('div',null,'empty');n.append(el('strong',title),span(help));return n;};
@@ -9151,8 +9201,8 @@ function call(route,body){
   const reading=route==='view'||route.startsWith('wait/')||route==='reconnect'
   if(panelOffline&&!reading)return Promise.reject(Error('连接恢复后，请核对状态并重新确认操作'))
   const deploy=route==='deploy', status=deploy&&body?.op==='status'
-  if((['open','feedback','workspace'].includes(route)||(deploy&&!status))&&!navigator.userActivation?.isActive)return Promise.reject(Error('请手动点击操作按钮'))
-  const name=route==='reconnect'?'skylore_reconnect':deploy?(status?'skylore_deploy_status':'skylore_deploy'):({open:'skylore_attach',feedback:'skylore_feedback',workspace:'skylore_workspace'})[route]||'skylore_sync'
+  if((['open','feedback','workspace','task-archive'].includes(route)||(deploy&&!status))&&!navigator.userActivation?.isActive)return Promise.reject(Error('请手动点击操作按钮'))
+  const name=route==='reconnect'?'skylore_reconnect':deploy?(status?'skylore_deploy_status':'skylore_deploy'):({open:'skylore_attach',feedback:'skylore_feedback','task-archive':'skylore_task_archive',workspace:'skylore_workspace'})[route]||'skylore_sync'
   const args=route==='reconnect'?{panel:panelId,binding:panelBinding}:status?{panel:panelId}:body?{panel:panelId,...body}:{panel:panelId,route}
   return new Promise((resolve,reject)=>{
     const id=++nextId
@@ -9211,9 +9261,14 @@ function startPanel(){
       // Some desktop hosts forward only the error text for a failed tool.
       if(meta?.state==='stale'||[hostText(m.result),m.error?.message].some(text=>
         typeof text==='string'&&text.includes('当前会话的 Project 绑定已变化')))error.stale=true
+      // The host refuses a listener whose version it cannot confirm. Stop the
+      // reconnect loop; only closing the old board and reopening from the
+      // current install resolves this.
+      if(meta?.state==='version'||hostText(m.result).includes('看板服务版本不一致'))error.versionMismatch=true
       item.reject(error)
       // Only the read loop reconnects. A failed write is never replayed.
       if(error.stale&&typeof bindingChanged==='function')bindingChanged()
+      if(error.versionMismatch&&typeof versionMismatch==='function')versionMismatch()
     }
     else item.resolve(data)
   })
@@ -9365,6 +9420,7 @@ function conclusions(list){
   return all.filter(x=>x.details?.overall&&['project','user'].includes(x.from)&&!superseded.has(x.id));
 }
 function show(next){
+  if(!['overview','members','structure'].includes(next))next='overview';
   if(page==='overview'&&next!==page)stopTeamFlow();
   if(next!=='overview'&&summaryState){
     summaryState=null;summaryFocusPending=false;summaryRecordFocusPending=false;
@@ -9378,7 +9434,6 @@ function show(next){
   }
   if(data) render();
 }
-const drafts=new Map();
 const action=(text,fn,cls='')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
 function setMemberScope(task){
   const select=$('memberScope');if(!select)return;
@@ -9395,161 +9450,45 @@ function showMember(id,task){
   pendingFocusMember=id;
   dual.selected={kind:'member',id};show('members');
 }
-function reportFacts(box,r){
-  const d=r.details||{};
-  box.append(el('strong',[r.task,r.status||'进度上报'].filter(Boolean).join(' · ')));
-  if(r.body)box.append(el('p',r.body));
-  for(const [label,value] of [['影响',d.impact],['下一步',d.next],['负责人',d.owner],['等待',d.waiting_for]])
-    if(value)box.append(el('p',label+' · '+value,'fact'));
-  box.append(el('div',[r.from,date(r.at_ms),d.version,d.round&&'第 '+d.round+' 轮'].filter(Boolean).join(' · '),'trace'));
-  for(const e of Array.isArray(d.evidence)?d.evidence:[])box.append(el('div','证据 · '+e,'trace'));
-}
-function feedbackForm(box,r){
-  const project=data.project,key=JSON.stringify([project,r.id]);
-  const draft=drafts.get(key)||{body:'',request:crypto.randomUUID()};
-  const form=el('div',null,'feedback-form'),note=el('div',draft.note||'仅发至本项目 Project 信箱，不代表验收、授权或解决。','trace');
-  const field=el('textarea');field.setAttribute('aria-label','私密反馈');field.placeholder='补充你的判断或需要核实的问题';field.maxLength=4000;field.value=draft.body;
-  const send=action('发送反馈',async()=>{
-    if(draft.busy||!field.value.trim())return;
-    draft.busy=true;draft.note='正在提交…';send.disabled=true;field.disabled=true;note.textContent=draft.note;
+// Archive is a reversible project-local visibility setting, independent of
+// delivery, acceptance, permissions, and the original task records.
+let archivedTasks=new Set(), archiveView=false;
+const archiveBusy=new Set();
+function archiveButton(task){
+  const project=data.project, archived=archivedTasks.has(task);
+  const label=archived?'恢复':'归档';
+  const button=action(label,async()=>{
+    if(data.project!==project||archiveBusy.has(task)||archivedTasks.has(task)!==archived)return;
+    archiveBusy.add(task);
+    button.disabled=true;
     try{
-      const receipt=await call('feedback',{project,report:r.id,request:draft.request,body:draft.body});
-      if(!receipt.stored)throw Error();
-      drafts.delete(key);toast('反馈已入箱 · Project');await refresh();
-    }catch{
-      draft.note='入箱未确认，草稿已保留。原文重试不会重复投递。';
-      note.textContent=draft.note;send.disabled=false;field.disabled=false;toast(draft.note);
-    }finally{draft.busy=false;if(drafts.has(key)&&page==='attention')attention()}
-  },'primary');
-  field.oninput=()=>{
-    if(draft.note){draft.request=crypto.randomUUID();draft.note='';note.textContent='已编辑，将作为新反馈提交。'}
-    draft.body=field.value;send.disabled=!draft.body.trim();
-  };
-  field.disabled=!!draft.busy;send.disabled=!!draft.busy||!draft.body.trim();
-  form.append(field,note,send);
-  const toggle=action('反馈给 Project',()=>{drafts.set(key,draft);form.hidden=false;toggle.hidden=true;field.focus()});
-  form.hidden=!drafts.has(key);toggle.hidden=!form.hidden;
-  box.append(toggle,form);
-}
-/* T29 验收：只认当前任务最新有效 Project 总体报告（整体意见、未被更正）。
-   服务端 status=待验收+needs=user+step=acceptance 才出现按钮；已按 report 幂等验收的
-   版本不再重复显示；仅明确点击确认才代表本轮验收通过。 */
-function acceptanceInfo(taskEvents,taskId){
-  const sets=validReportSets(taskEvents||[]);
-  /* 最新有效总体报告按 at_ms 取，并列时取数组靠后者；事件数组顺序不保证时间序。 */
-  const latest=sets.all.filter(x=>x.from==='project'&&x.details?.overall)
-    .reduce((a,x)=>!a||x.at_ms>=a.at_ms?x:a,null);
-  if(!latest)return null;
-  const d=latest.details||{};
-  if(latest.status!=='待验收'||d.needs!=='user'||d.step!=='acceptance')return null;
-  const accepted=(data.events||[]).filter(e=>e.kind==='report'&&e.from==='user'
-    &&e.details?.accepts===latest.id&&e.details?.version===d.version).at(-1);
-  return {report:latest,version:d.version||'',accepted:accepted?{id:accepted.id,at_ms:accepted.at_ms}:null};
-}
-function acceptanceConfirm(taskId,info){
-  const dlg=el('dialog',null,'acceptance-dialog');
-  dlg.setAttribute('aria-labelledby','acceptanceTitle');
-  const form=el('form',null,'acceptance-form');form.method='dialog';
-  const title=el('h2','确认验收通过','acceptance-title');title.id='acceptanceTitle';
-  form.append(title,
-    el('p','将记录：任务 '+taskId+' · 版本 '+(info.version||'未知')+' 已由你验收通过。','acceptance-desc'));
-  const buttons=el('div',null,'acceptance-actions');
-  const cancel=action('取消',()=>{dlg.close('cancel')});
-  const confirm=action('验收通过',()=>{dlg.close('confirm')},'primary');
-  cancel.type='button';confirm.type='button';
-  buttons.append(cancel,confirm);form.append(buttons);dlg.append(form);document.body.append(dlg);
-  cancel.focus();
-  return new Promise(resolve=>{
-    dlg.onclose=()=>{dlg.remove();resolve(dlg.returnValue==='confirm')};
-    dlg.oncancel=e=>{e.preventDefault();dlg.close('cancel')};
-    dlg.showModal();
-  });
-}
-async function sendAcceptance(taskId,info,btn){
-  if(btn){btn.disabled=true;btn.textContent='正在记录…'}
-  try{
-    const receipt=await call('feedback',{project:data.project,report:info.report.id,
-      request:crypto.randomUUID(),body:'',acceptance:true});
-    if(!receipt.stored)throw Error();
-    toast(receipt.notify===false?'已记录验收 · 未通知 Project，请核对连接':'已记录验收 · 已通知 Project');
-    await refresh();
-  }catch(e){
-    if(btn){btn.disabled=false;btn.textContent='验收通过'}
-    toast(e&&e.message||'验收未确认，请刷新后核对');
-  }
-}
-async function requestAcceptance(taskId,info,btn){
-  const ok=await acceptanceConfirm(taskId,info);
-  if(ok)await sendAcceptance(taskId,info,btn);
-}
-function acceptanceButton(taskId,info){
-  const b=action('验收通过',()=>requestAcceptance(taskId,info,b),'accept-btn');
-  b.dataset.task=taskId;b.dataset.role='accept';
-  return b;
-}
-function attention(){
-  const target=$('inboxView'),byId=new Map(reports(data.events).map(r=>[r.id,r]));
-  const focused=document.activeElement,caret=focused.tagName==='TEXTAREA'?[focused.closest('section')?.dataset.item,focused.selectionStart,focused.selectionEnd]:null;
-  target.replaceChildren();
-  const columns=el('div',null,'split');
-  for(const [kind,title] of [['user','需要我处理'],['project','等待 Project']]){
-    const col=el('div'),rows=(data.attention||[]).filter(x=>x.target===kind&&!x.resolution);
-    col.append(el('h2',title+' · '+rows.length));
-    if(!rows.length)col.append(empty('暂无待决事项','仅列出明确上报的事项。'));
-    for(const item of rows.reverse()){
-      const r=byId.get(item.report);if(!r)continue;
-      const box=panel('decision');box.dataset.item=r.id;
-      box.append(tag(item.seen?'已读 · 待解决':'尚无已读记录'));
-      reportFacts(box,r);
-      const links=el('div',null,'row');
-      const view=action('查看原记录',()=>openReport(r.id,r.task,view));
-      view.dataset.report=r.id;view.dataset.role='pending';
-      links.append(view);
-      if(data.members.some(m=>m.id===r.from)){
-        const memberLink=action('查看会话',()=>showMember(r.from,r.task));
-        memberLink.dataset.member=r.from;memberLink.dataset.role='session';
-        links.append(memberLink);
-      }
-      box.append(links);
-      if(kind==='user'){
-        if(data.events.some(e=>e.board_feedback===r.id))box.append(el('div','已有反馈入箱 · 仍待解决','trace'));
-        feedbackForm(box,r);
-      }
-      col.append(box);
+      const r=await call('task-archive',{project,task,archived:!archived});
+      if(data.project!==project)return;
+      if(r?.project!==project||r.task!==task||r.archived!==!archived)throw Error('归档状态未确认，请刷新后核对');
+      if(summaryState?.taskId===task)closeSummary();
+      if(activeFilter===task)activeFilter='';
+      toast(archived?task+' 已恢复到任务目录':task+' 已归档，可在“已归档”中恢复。任务状态不变。');
+    }catch(e){
+      toast(e.message||'操作未确认，请刷新核对');
+    }finally{
+      archiveBusy.delete(task);
+      if(data.project===project)await refresh();
     }
-    columns.append(col);
-  }
-  target.append(columns);
-  const done=(data.attention||[]).filter(x=>x.resolution);
-  if(done.length){
-    const archive=el('details',null,'panel');archive.append(el('summary','已解决 · '+done.length));
-    for(const x of done){
-      const r=byId.get(x.report);if(!r)continue;
-      const link=action([r.task,r.status||r.body,'查看解决记录'].join(' · '),()=>openReport(x.resolution,r.task,link));
-      link.dataset.report=x.resolution||'';link.dataset.role='resolution';
-      archive.append(link);
-    }
-    target.append(archive);
-  }
-  const batches=data.feedback_groups||[];
-  target.append(el('h2','集中反馈 · '+batches.length));
-  for(const batch of [...batches].reverse()){
-    const box=panel('batch');
-    box.append(el('h3',[batch.task||'未关联任务',batch.version||'版本未知',batch.round&&'第 '+batch.round+' 轮','→ '+batch.to].filter(Boolean).join(' · ')));
-    for(const id of batch.reports){
-      const r=byId.get(id);if(!r)continue;
-      const line=el('div');reportFacts(line,r);
-      const locate=action('查看任务记录',()=>openReport(id,r.task,locate));
-      locate.dataset.report=id;locate.dataset.role='batch';
-      line.append(locate);box.append(line);
-    }
-    target.append(box);
-  }
-  if(!batches.length)target.append(empty('暂无集中反馈','按任务、版本、轮次和接收人汇总公开意见。'));
-  if(caret){
-    const field=[...target.querySelectorAll('section')].find(n=>n.dataset.item===caret[0])?.querySelector('textarea');
-    if(field){field.focus({preventScroll:true});field.setSelectionRange(caret[1],caret[2])}
-  }
+  },'task-archive-btn');
+  button.dataset.task=task;
+  button.dataset.role=archived?'restore':'archive';
+  button.title=archived?'恢复到任务目录，保留原状态':'从任务目录和任务流隐藏，保留记录，不停止执行';
+  button.setAttribute('aria-label',label+'任务 '+task);
+  button.disabled=archiveBusy.has(task)||!!data.archive_unavailable;
+  return button;
+}
+function visibleFlowSnapshot(snapshot){
+  if(!archivedTasks.size)return snapshot;
+  const keep=e=>!archivedTasks.has(e.task);
+  return {...snapshot,events:snapshot.events.filter(keep),progress:(snapshot.progress||[]).filter(keep),
+    organization:{...snapshot.organization,tasks:(snapshot.organization?.tasks||[]).filter(t=>!archivedTasks.has(t.id))},
+    members:snapshot.members.map(m=>archivedTasks.has(m.activity?.task)
+      ?{...m,activity:{...m.activity,task:null}}:m)};
 }
 /* T08：会话管理与团队与工作区由 board/management.js 渲染；宿主只提供静默数据与显式动作。 */
 async function hostReadGit(workspaceId){
@@ -9730,18 +9669,6 @@ function summaryOverallSection(taskEvents,taskId){
   const actions=el('div',null,'ts-actions');
   const link=action('查看记录',()=>openReport(latest.id,latest.task||taskId,link),'ts-link');
   link.dataset.report=latest.id;link.dataset.role='overall';actions.append(link);
-  /* T29：详情明显位置的验收入口与已验收事实。 */
-  const info=acceptanceInfo(taskEvents,taskId);
-  if(info){
-    if(info.accepted){
-      card.append(el('div','已验收 · 待备包'+(info.version?' · 版本 '+info.version:''),'ts-trace'));
-      const seen=action('查看验收记录',()=>openReport(info.accepted.id,taskId,seen),'ts-link');
-      seen.dataset.report=info.accepted.id;seen.dataset.role='acceptance';
-      actions.append(seen);
-    }else{
-      actions.append(acceptanceButton(taskId,info,'ts-link accept-btn'));
-    }
-  }
   card.append(actions);
   wrap.append(card);
   const older=overalls.slice(0,-1);
@@ -9766,7 +9693,7 @@ function summaryPendingSection(taskId){
     const ev=findEventById(item.report);if(!ev)continue;
     const row=el('div',null,'ts-pending-row');
     const text=el('div',null,'ts-pending-text');
-    text.append(el('strong',(item.target==='user'?'需要我处理':'等待 Project')+' · '+(ev.status||'待决')));
+    text.append(el('strong',ev.status||'上报记录'));
     text.append(el('div',[displayName(ev.from||''),ev.body].filter(Boolean).join(' · '),'ts-trace'));
     row.append(text);
     const meta=el('div',null,'ts-actions');
@@ -9779,8 +9706,6 @@ function summaryPendingSection(taskId){
     row.append(meta);list.append(row);
   }
   wrap.append(list);
-  const all=action('在需要我处理中查看',()=>show('attention'),'ts-link');
-  wrap.append(el('div',null,'ts-actions'));wrap.lastChild.append(all);
   return wrap;
 }
 function summaryMembersSection(taskEvents,taskId){
@@ -9927,7 +9852,9 @@ function renderSummary(){
   if(taskId)titleWrap.append(el('span',taskId,'ts-id'));
   if(metaText)titleWrap.append(el('span',metaText,'ts-meta'));
   if(!taskId&&recordEv&&recordEv.kind==='mail'&&recordEv.task)titleWrap.append(el('span',recordEv.task,'ts-id'));
-  head.append(titleWrap,action('关闭摘要',closeSummary,'ts-close'));
+  head.append(titleWrap);
+  if(taskId&&groups.has(taskId))head.append(archiveButton(taskId));
+  head.append(action('关闭摘要',closeSummary,'ts-close'));
   box.append(head);
   if(summaryState.record){
     const section=el('section',null,'ts-section');
@@ -10105,12 +10032,15 @@ function setPlanned(on){
   return next;
 }
 function renderTeamFlow(){
+  if(data)renderVisibleFlow(visibleFlowSnapshot(data));
+}
+function renderVisibleFlow(data){
   const root=$('dual');
   if(!root || document.hidden || !$('health').className)return;
   /* 皮肤属性渲染前设置（brief 固定接口） */
   applySkinAttribute(currentSkin());
   flowShowGroups=currentShowGroups();
-  const events=data.events.filter(e=>e.kind!=='mail').concat(incoming);
+  const events=data.events.filter(e=>e.kind!=='mail').concat(incoming.filter(e=>!archivedTasks.has(e.task)));
   /* 成员范围只决定显示哪些卡片，任务选择独立控制执行动效与路径。 */
   const vm=window.LiveState.prepare({...data,events},activeFilter,liveColors);
   window.__lastFlowVm=vm;   // 换肤后布局稳定重测用
@@ -10263,7 +10193,13 @@ function disconnectFlow(){
 }
 
 function overview(){
-  const stats=[['任务',groups.size],['成员实例',data.members.length],['已入箱',data.events.filter(e=>e.kind==='mail').length],['自主上报',reports(data.events).length]];
+  const toggle=$('archiveFilter');
+  if(toggle){
+    toggle.textContent=archiveView?'返回任务目录':'已归档 · '+archivedTasks.size;
+    toggle.setAttribute('aria-pressed',String(archiveView));
+    toggle.onclick=()=>{archiveView=!archiveView;$('search').value='';overview()};
+  }
+  const stats=[['任务',groups.size-archivedTasks.size],['成员实例',data.members.length],['已入箱',data.events.filter(e=>e.kind==='mail').length],['自主上报',reports(data.events).length]];
   $('stats').replaceChildren(...stats.map(([k,v])=>{
     const metric=el('div',k,'metric');metric.append(el('strong',v));return metric;
   }));
@@ -10271,8 +10207,14 @@ function overview(){
   const h=el('div',null,'entry heading');
   for(const v of ['任务','涉及实例','整体结论','最近记录',''])h.append(span(v));
   const filter=$('search').value.trim().toLowerCase();
-  T09Board.renderOverview($('progressView'),filter);
+  const progress=$('progressView');
+  T09Board.renderOverview(progress,filter);
+  if(progress){
+    progress.hidden=archiveView;
+    for(const row of progress.querySelectorAll('.t09-progress-row'))row.append(archiveButton(row.dataset.task));
+  }
   for(const [id,items] of groups){
+    if(archivedTasks.has(id)!==archiveView)continue;
     const title=orgTask(id)?.title||items.find(e=>e.details?.title)?.details.title;
     const members=users(items);
     if(![id,title,...members].join(' ').toLowerCase().includes(filter))continue;
@@ -10283,15 +10225,13 @@ function overview(){
       el('time',date(last?.at_ms)),span('›'));
     b.dataset.task=id;b.dataset.role='task-entry';
     b.onclick=()=>openSummary(id,null,{element:b,page:'overview'});
-    /* T29：任务卡旁的验收入口；行容器不用嵌套按钮。 */
-    const info=acceptanceInfo(items,id);
-    if(info&&!info.accepted){
-      const wrap=el('div',null,'entry-accept');
-      wrap.append(b,acceptanceButton(id,info));
-      list.append(wrap);
-    }else list.append(b);
+    const wrap=el('div',null,'task-row');
+    wrap.append(b,archiveButton(id));
+    list.append(wrap);
   }
-  if(!list.childElementCount)list.append(empty(groups.size?'没有匹配的任务':'暂时没有任务',groups.size?'换一个关键词试试。':'收到有关联任务的信件或上报后，这里会自动更新。'));
+  if(!list.childElementCount)list.append(filter?empty('没有匹配的任务','换一个关键词试试。'):
+    archiveView?empty('暂无归档任务','归档后可以在这里查看并恢复。'):
+    empty('暂时没有任务',archivedTasks.size?'可在“已归档”中查看和恢复任务。':'收到有关联任务的信件或上报后，这里会自动更新。'));
   renderSummary();
   renderTeamFlow();
 }
@@ -10374,29 +10314,33 @@ async function openSession(m,b,native){
   }catch(e){toast(e.message)}finally{opening=false;refresh()}
 }
 function render(){
-  if(page==='overview')overview();
-  else if(page==='attention')attention();
-  else if(page==='members'||page==='structure')renderManagement(page);
+  if(page==='members'||page==='structure')renderManagement(page);
   else overview();
 }
 function applySnapshot(d){
+    if(data?.project!==d.project)archiveView=false;
+    archivedTasks=new Set(d.archived_tasks||[]);
+    if(archivedTasks.has(activeFilter))activeFilter='';
     observeMail(d);
     data=d;rev=d.revision;groups=new Map();
-    T09Board.consumeSnapshot(d);
+    T09Board.consumeSnapshot({...d,progress:(d.progress||[]).filter(p=>!archivedTasks.has(p.task))});
+    for(const id of archivedTasks)groups.set(id,[]);
+    for(const row of d.progress||[])if(row.task)groups.set(row.task,[]);
     for(const e of data.events)if(e.task){
       if(!groups.has(e.task))groups.set(e.task,[]);
       groups.get(e.task).push(e);
     }
     for(const t of d.organization?.tasks||[])if(!groups.has(t.id))groups.set(t.id,[]);
     groups=new Map([...groups].sort((a,b)=>(b[1].at(-1)?.at_ms||0)-(a[1].at(-1)?.at_ms||0)));
-    $('pendingCount').textContent=(d.attention||[]).filter(i=>!i.resolution&&i.target==='user').length||'';
-    $('project').textContent=d.project;$('updated').textContent='更新于 '+date(Date.now());
+    $('project').textContent=d.project;
+    $('updated').textContent=(d.board_version?'看板 '+d.board_version+' · ':'')+'更新于 '+date(Date.now());
     $('health').textContent='已连接';$('health').className='ok';
     if(!pref)$('terminal').value=d.terminal;
     const tasks=[...groups].map(([id,items])=>[id,[id,orgTask(id)?.title||items.find(e=>e.details?.title)?.details.title].filter(Boolean).join(' · ')]);
     options('memberScope',[['','全部成员'],...tasks]);
     const historyTasks=new Set((d.progress||[]).filter(p=>p.section==='history').map(p=>p.task));
     const notes=d.paused.filter(s=>s.all||!s.task||!historyTasks.has(s.task)).map(s=>'已暂停新唤醒 · '+scope(s));
+    if(d.archive_unavailable)notes.push("归档记录暂不可读，当前显示所有任务。");
     for(const issue of d.organization?.issues||[])notes.push(issue.detail||issue.kind||'组织登记存在待核对项');
     if(d.skipped)notes.push(d.skipped+' 条记录暂不可读');
     $('alerts').replaceChildren(...notes.map(msg=>el('div',msg,'warning')));
@@ -10437,9 +10381,24 @@ function bindingChanged(){
   for(const n of document.querySelectorAll('main,nav,#project,#versions'))n.hidden=true
   connectionLabel('绑定已变化，请重新打开看板',false)
 }
+// The CLI refused the local listener: its version cannot be confirmed. No
+// retry or reconnect can fix this; the old board must be closed and reopened
+// from the current install. Retained data stays hidden, nothing is replayed.
+function versionMismatch(){
+  if(closed||halted)return
+  stopReconnect()
+  expirePending()
+  panelOffline=true
+  disconnectFlow()
+  for(const d of document.querySelectorAll('dialog[open]'))d.close()
+  for(const n of document.querySelectorAll('main,nav,#project,#versions'))n.hidden=true
+  connectionLabel('看板服务版本不一致，请关闭旧看板，稍后从当前安装重新打开',false)
+  toast('看板服务版本不一致，请关闭旧看板，稍后从当前安装重新打开 Skylore 1.0 看板。无需结束任务。')
+}
 function readFailed(error){
   if(closed||halted)return
   if(error.stale)return bindingChanged()
+  if(error.versionMismatch)return versionMismatch()
   if(!panelOffline)expirePending()
   panelOffline=true
   previousMail=null
