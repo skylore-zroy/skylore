@@ -1,5 +1,7 @@
 # Skylore
 
+**[中文使用指南](USER_GUIDE.md)** · [第一次发任务](USER_GUIDE.md#跑通第一项任务) · [看板与会话](USER_GUIDE.md#读懂看板) · [排查问题](USER_GUIDE.md#排查问题)
+
 当前测试版为 [1.0.0-beta.5](https://github.com/skylore-zroy/skylore/tree/beta)。支持 Windows x64 和 Apple Silicon Mac。此仓库的默认分支提供使用说明，程序和插件放在 [beta 分支](https://github.com/skylore-zroy/skylore/tree/beta)。
 
 ## 首次安装
